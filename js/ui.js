@@ -519,7 +519,7 @@
           <span class="q-index">#${app.quizIndex + 1} / ${app.quizList.length}</span>
           <span class="tag ${q.isHomeworkCore === false ? 'cobalt' : 'hw'}">CH 0${q.chapter} · ${q.isHomeworkCore === false ? '课本拓展 · ' : '作业核心 · '}${esc(q.sourceLabel)}</span>
           <span class="tag cobalt">${typeLabel}</span>
-          ${q.variantTag ? `<span class="tag">${esc(q.variantTag)}</span>` : ''}
+          ${q.variantTag && !String(q.sourceLabel || '').includes(q.variantTag) ? `<span class="tag">${esc(q.variantTag)}</span>` : ''}
           <span class="mono" style="font-size:12px;color:var(--muted)" title="难度">${diffStars}</span>
         </div>
         <div class="q-meta-right">

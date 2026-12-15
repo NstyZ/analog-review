@@ -271,10 +271,14 @@
       ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.2;
       ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, pad.t + ph); ctx.lineTo(pad.l + pw, pad.t + ph); ctx.stroke();
       ctx.fillStyle = '#94a3b8'; ctx.font = '10px "JetBrains Mono", monospace';
-      ctx.fillText('iC/mA', 4, pad.t + 6);
+      ctx.fillText('iC/mA', 4, pad.t - 5);
       ctx.fillText('uCE/V', w - 38, h - 6);
       for (let v = 0; v <= maxV; v += 4) ctx.fillText(String(v), toX(v) - 4, pad.t + ph + 14);
-      for (let i = 1; i <= maxI; i += Math.max(1, Math.floor(maxI / 4))) ctx.fillText(String(i), 14, toY(i) + 3);
+      const iStep = Math.max(1, Math.ceil(maxI / 4));
+      for (let i = iStep; i <= maxI; i += iStep) {
+        const yy = toY(i);
+        if (yy > pad.t + 10) ctx.fillText(String(i), 10, yy + 3);
+      }
 
       // Output characteristics (Ib = 10, 20, 30, 40 uA)
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.45)'; ctx.lineWidth = 1;
