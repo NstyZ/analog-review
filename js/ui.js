@@ -45,6 +45,7 @@
     // Quiz Workbench State
     quizFilter: {
       chapter: 'all',
+      source: 'all', // all | hw | supp
       type: 'all',
       variant: 'all',
       status: 'all', // all | todo | wrong | star
@@ -184,7 +185,8 @@
     const chGrid = $('#chapterGrid');
     chGrid.innerHTML = chapters.map(ch => {
       const cs = stats.byChapter[ch.id] || { total: 0, attempted: 0, correct: 0 };
-      const chCores = coreProblems.filter(c => c.chapter === ch.id).length;
+      const chHwCores = coreProblems.filter(c => c.chapter === ch.id && c.hwTag !== '课本拓展').length;
+      const chSuppCores = coreProblems.filter(c => c.chapter === ch.id && c.hwTag === '课本拓展').length;
       const pct = cs.total ? Math.round((cs.correct / cs.total) * 100) : 0;
       return `
         <article class="ch-card">
@@ -196,7 +198,7 @@
           <p class="ch-summary">${esc(ch.summary)}</p>
           <div class="ch-progress-bar"><i style="width:${pct}%"></i></div>
           <div class="ch-meta">
-            <span>${chCores} 道母题 · ${cs.total} 改编题</span>
+            <span>${chHwCores} 作业+${chSuppCores} 拓展 · ${cs.total} 题</span>
             <span>掌握 ${pct}%</span>
           </div>
           <div class="ch-actions">
@@ -221,7 +223,9 @@
     const { coreProblems, questions } = getData();
     const q = app.coreSearch.trim().toLowerCase();
     const filtered = coreProblems.filter(cp => {
-      if (app.coreBatchFilter.startsWith('ch:')) {
+      if (app.coreBatchFilter === 'homework') {
+        if (cp.hwTag === '课本拓展') return false;
+      } else if (app.coreBatchFilter.startsWith('ch:')) {
         if (cp.chapter !== Number(app.coreBatchFilter.slice(3))) return false;
       } else if (app.coreBatchFilter !== 'all') {
         if (cp.hwTag !== app.coreBatchFilter) return false;
@@ -233,7 +237,9 @@
       return true;
     });
 
-    $('#coreCountLabel').textContent = `显示 ${filtered.length} / ${coreProblems.length} 道重点母题`;
+    const hwTotal = coreProblems.filter(c => c.hwTag !== '课本拓展').length;
+    const suppTotal = coreProblems.length - hwTotal;
+    $('#coreCountLabel').textContent = `显示 ${filtered.length} / ${coreProblems.length} 道母题（${hwTotal} 道布置作业核心 [主] + ${suppTotal} 道课本精选拓展 [辅]）`;
     const listEl = $('#coreList');
     if (!filtered.length) {
       listEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:42px;color:var(--muted);border:1.5px dashed var(--line-2);border-radius:18px">没有找到匹配的作业母题</div>`;
@@ -252,9 +258,9 @@
         <article class="core-card" data-core-card="${esc(cp.id)}">
           <div class="core-head">
             <div class="core-badges">
-              <span class="tag hw">CH 0${cp.chapter} · ${esc(cp.code)}</span>
-              <span class="tag">${esc(cp.hwTag)}</span>
-              <span class="tag ${prog.pct >= 60 ? 'ok' : 'cobalt'}">改编 ${prog.total} 题 · 已掌握 ${prog.correct}/${prog.total}</span>
+              <span class="tag ${cp.hwTag === '课本拓展' ? 'cobalt' : 'hw'}">CH 0${cp.chapter} · ${esc(cp.code)}</span>
+              <span class="tag ${cp.hwTag === '课本拓展' ? 'cobalt' : ''}">${esc(cp.hwTag)}</span>
+              <span class="tag ${prog.pct >= 60 ? 'ok' : ''}">改编 ${prog.total} 题 · 已掌握 ${prog.correct}/${prog.total}</span>
             </div>
             <h3 class="core-title">${esc(cp.title)}</h3>
           </div>
@@ -298,7 +304,7 @@
      ========================================================================== */
   function startFilteredQuiz(overrides = {}, customList = null) {
     Object.assign(app.quizFilter, {
-      chapter: 'all', type: 'all', variant: 'all', status: 'all', coreId: 'all', search: ''
+      chapter: 'all', source: 'all', type: 'all', variant: 'all', status: 'all', coreId: 'all', search: ''
     }, overrides);
     app.quizSessionAnswers = {};
     app.multiTemp = [];
@@ -318,6 +324,8 @@
 
     let list = questions.filter(q => {
       if (f.chapter !== 'all' && q.chapter !== Number(f.chapter)) return false;
+      if (f.source === 'hw' && q.isHomeworkCore === false) return false;
+      if (f.source === 'supp' && q.isHomeworkCore !== false) return false;
       if (f.type !== 'all' && q.type !== f.type) return false;
       if (f.variant !== 'all' && q.variantTag !== f.variant) return false;
       if (f.coreId !== 'all' && q.sourceId !== f.coreId) return false;
@@ -341,6 +349,7 @@
     const { coreProblems } = getData();
     // Sync filter controls
     $('#fChapter').value = String(app.quizFilter.chapter);
+    if ($('#fSource')) $('#fSource').value = app.quizFilter.source;
     $('#fType').value = app.quizFilter.type;
     $('#fVariant').value = app.quizFilter.variant;
     $('#fStatus').value = app.quizFilter.status;
@@ -508,7 +517,7 @@
       <div class="q-header">
         <div class="q-meta-left">
           <span class="q-index">#${app.quizIndex + 1} / ${app.quizList.length}</span>
-          <span class="tag hw">CH 0${q.chapter} · ${esc(q.sourceLabel)}</span>
+          <span class="tag ${q.isHomeworkCore === false ? 'cobalt' : 'hw'}">CH 0${q.chapter} · ${q.isHomeworkCore === false ? '课本拓展 · ' : '作业核心 · '}${esc(q.sourceLabel)}</span>
           <span class="tag cobalt">${typeLabel}</span>
           ${q.variantTag ? `<span class="tag">${esc(q.variantTag)}</span>` : ''}
           <span class="mono" style="font-size:12px;color:var(--muted)" title="难度">${diffStars}</span>
@@ -669,7 +678,8 @@
             <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700">
               考查范围
               <select class="select-ctrl" id="examScope">
-                <option value="all" selected>第 1–7 章全覆盖</option>
+                <option value="all" selected>第 1–7 章全覆盖（75% 作业重点 + 25% 课本拓展）</option>
+                <option value="hw-only">仅考 46 道布置作业核心（100% 作业重点）</option>
                 <option value="hw1">第一次作业（第 1–3 章）</option>
                 <option value="hw2">第二次作业（第 5–7 章）</option>
               </select>
@@ -695,8 +705,9 @@
         const count = Number($('#examCount').value);
         const scope = $('#examScope').value;
         const chs = scope === 'hw1' ? [1, 2, 3] : scope === 'hw2' ? [5, 6, 7] : [1, 2, 3, 4, 5, 6, 7];
+        const hwOnly = scope === 'hw-only';
         const dur = count === 20 ? 25 * 60 : count === 30 ? 45 * 60 : 70 * 60;
-        const paper = AnalogEngine.generateExamPaper(getData().questions, count, chs);
+        const paper = AnalogEngine.generateExamPaper(getData().questions, count, chs, hwOnly);
         app.exam = {
           questions: paper,
           answers: {},
@@ -1063,6 +1074,7 @@
     // Quiz Filters
     const onQuizFilterChange = () => {
       app.quizFilter.chapter = $('#fChapter').value;
+      if ($('#fSource')) app.quizFilter.source = $('#fSource').value;
       app.quizFilter.type = $('#fType').value;
       app.quizFilter.variant = $('#fVariant').value;
       app.quizFilter.status = $('#fStatus').value;
@@ -1070,7 +1082,7 @@
       applyQuizFilters(false);
       renderQuizWorkbench();
     };
-    ['#fChapter', '#fType', '#fVariant', '#fStatus'].forEach(id => $(id).addEventListener('change', onQuizFilterChange));
+    ['#fChapter', '#fSource', '#fType', '#fVariant', '#fStatus'].forEach(id => { if ($(id)) $(id).addEventListener('change', onQuizFilterChange); });
     $('#fSearch').addEventListener('input', onQuizFilterChange);
     $('#btnShuffleQuiz').addEventListener('click', () => {
       applyQuizFilters(true);

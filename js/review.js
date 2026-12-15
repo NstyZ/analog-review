@@ -85,16 +85,18 @@
         </div>
       ` : '';
 
+      const chHwCount = chCores.filter(c => c.hwTag !== '课本拓展').length;
+      const chSuppCount = chCores.length - chHwCount;
       const coresHtml = chCores.length ? `
         <div class="note-cores">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
-            <h4 style="margin:0;font-size:15px">📌 本章作业重点母题全解（${chCores.length} 题）</h4>
+            <h4 style="margin:0;font-size:15px">📌 本章母题全解（${chHwCount} 道作业核心 + ${chSuppCount} 道课本拓展）</h4>
             <a class="btn btn-primary btn-sm no-print" href="index.html?ch=${n.chapter}">刷第 ${n.chapter} 章改编题库 →</a>
           </div>
           ${chCores.map(cp => `
             <details class="note-core-item">
               <summary class="note-core-summary">
-                <span><span class="tag hw" style="margin-right:8px">${esc(cp.code)}</span>${esc(cp.title)}</span>
+                <span><span class="tag ${cp.hwTag === '课本拓展' ? 'cobalt' : 'hw'}" style="margin-right:8px">${esc(cp.hwTag === '课本拓展' ? '拓展 · ' + cp.code : cp.code)}</span>${esc(cp.title)}</span>
                 <span style="font-size:12px;color:var(--muted)">展开精解 ▾</span>
               </summary>
               <div class="note-core-detail">

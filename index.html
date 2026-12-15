@@ -38,7 +38,7 @@
       </a>
 
       <nav class="nav-tabs" aria-label="主导航">
-        <button class="nav-tab active" data-view="overview" type="button">总览与46母题</button>
+        <button class="nav-tab active" data-view="overview" type="button">总览与母题库</button>
         <button class="nav-tab" data-view="quiz" type="button">刷题工作台</button>
         <button class="nav-tab" data-view="labs" type="button">模电实验室</button>
         <button class="nav-tab" data-view="exam" type="button">模拟考试</button>
@@ -71,8 +71,8 @@
     <div class="hero-grid">
       <div class="hero-card">
         <div class="hero-kicker"><span class="led"></span>童诗白 · 华成英《模拟电子技术基础（第五版）》</div>
-        <h1>把 <em>46</em> 道作业母题<br>刷成考场肌肉记忆</h1>
-        <p class="hero-lead">紧扣第 1–7 章全部布置作业与自测重点，逐题核对原书高清电路图与官方答案（含教材印刷勘误标注），将每道综合大题多维拆解为单选、多选、判断、故障诊断与分步填空计算题，并内置 4 套实时双踪示波器实验台。</p>
+        <h1>以 <em>46</em> 道作业母题为主线<br>辅以课本高频拓展题</h1>
+        <p class="hero-lead">紧扣第 1–7 章全部布置作业与自测重点（46 道作业核心母题 · 308 道高频变式为主），并精选 20 道课本必考经典拓展母题（含二极管导通判断、共射改错、密勒频响、自激稳定性、文氏电桥与通用滤波器等），配 72 张原书高清电路图与 4 套实时双踪示波器实验台。</p>
         <div class="hero-actions">
           <button class="btn btn-primary" id="btnStartCoreDrill" type="button">进入全题库刷题 →</button>
           <button class="btn btn-secondary" id="btnWeakSprint" type="button">⚡ 智能薄弱题冲刺</button>
@@ -98,7 +98,7 @@
           <div class="readout amber"><b id="statTotalQ">--</b><span>改编总题数</span></div>
           <div class="readout cyan"><b id="statDoneQ">0</b><span>累计已刷</span></div>
           <div class="readout green"><b id="statAcc">--</b><span>当前正确率</span></div>
-          <div class="readout"><b id="statCores">0/46</b><span>母题掌握</span></div>
+          <div class="readout"><b id="statCores">0/66</b><span>母题掌握</span></div>
         </div>
       </aside>
     </div>
@@ -137,7 +137,7 @@
 
     <div class="sec-head" id="coreSection">
       <div>
-        <h2>46 道作业重点母题全解 & 变式集群</h2>
+        <h2>66 道课本母题全解 & 变式集群（46 作业核心 + 20 课本拓展）</h2>
         <p id="coreCountLabel">加载中…</p>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -146,10 +146,12 @@
     </div>
 
     <div class="filter-pills">
-      <button class="pill-btn active" data-core-filter="all" type="button">全部 46 母题</button>
+      <button class="pill-btn active" data-core-filter="all" type="button">全部 66 母题</button>
+      <button class="pill-btn" data-core-filter="homework" type="button">★ 布置作业核心 (46题·主)</button>
       <button class="pill-btn" data-core-filter="第一次作业" type="button">第一次作业 (Ch1–3)</button>
       <button class="pill-btn" data-core-filter="自行练习" type="button">第四章自练 (Ch4)</button>
       <button class="pill-btn" data-core-filter="第二次作业" type="button">第二次作业 (Ch5–7)</button>
+      <button class="pill-btn" data-core-filter="课本拓展" type="button">课本精选拓展 (20题·辅)</button>
       <button class="pill-btn" data-core-filter="ch:1" type="button">第1章</button>
       <button class="pill-btn" data-core-filter="ch:2" type="button">第2章</button>
       <button class="pill-btn" data-core-filter="ch:3" type="button">第3章</button>
@@ -176,6 +178,11 @@
           <option value="5">第5章 放大电路中的反馈</option>
           <option value="6">第6章 信号的运算和处理</option>
           <option value="7">第7章 波形的发生和信号的转换</option>
+        </select>
+        <select class="select-ctrl" id="fSource" aria-label="筛选题目来源">
+          <option value="all">全部来源（作业主 + 拓展辅）</option>
+          <option value="hw">★ 仅刷布置作业核心 (重点)</option>
+          <option value="supp">课本精选拓展题</option>
         </select>
         <select class="select-ctrl" id="fType" aria-label="筛选题型">
           <option value="all">全部题型</option>
@@ -277,6 +284,8 @@
 <script src="js/data/q_ch5.js"></script>
 <script src="js/data/q_ch6.js"></script>
 <script src="js/data/q_ch7.js"></script>
+<script src="js/data/supplements_ch1_4.js"></script>
+<script src="js/data/supplements_ch5_7.js"></script>
 <!-- Core Engine, Labs & UI -->
 <script src="js/engine.js"></script>
 <script src="js/labs.js"></script>

@@ -220,50 +220,55 @@
     return scored.slice(0, limit).map(x => x.q);
   }
 
-  function generateExamPaper(questions, totalCount = 30, chaptersSelected = [1, 2, 3, 4, 5, 6, 7]) {
-    const pool = questions.filter(q => chaptersSelected.includes(q.chapter));
+  function generateExamPaper(questions, totalCount = 30, chaptersSelected = [1, 2, 3, 4, 5, 6, 7], homeworkOnly = false) {
+    const pool = questions.filter(q => chaptersSelected.includes(q.chapter) && (!homeworkOnly || q.isHomeworkCore !== false));
     if (pool.length <= totalCount) return shuffle(pool);
 
-    // Balanced chapter distribution weighted by chapter pool size
-    const byCh = {};
-    chaptersSelected.forEach(c => { byCh[c] = shuffle(pool.filter(q => q.chapter === c)); });
+    // Weighted selection: ~75% homework core (主), ~25% textbook supplements (辅) when both exist
+    const hwPool = pool.filter(q => q.isHomeworkCore !== false);
+    const suppPool = pool.filter(q => q.isHomeworkCore === false);
+    const targetSupp = (!homeworkOnly && suppPool.length > 0) ? Math.min(suppPool.length, Math.round(totalCount * 0.25)) : 0;
+    const targetHw = totalCount - targetSupp;
 
-    const picked = [];
-    const used = new Set();
-
-    // First ensure representation from every selected chapter
-    const perChBase = Math.max(1, Math.floor(totalCount / chaptersSelected.length));
-    for (const c of chaptersSelected) {
-      const list = byCh[c] || [];
-      // Mix types within chapter
-      const singles = list.filter(q => q.type === 'single');
-      const fills = list.filter(q => q.type === 'fill');
-      const multis = list.filter(q => q.type === 'multi');
-      const judges = list.filter(q => q.type === 'judge');
-      const interleaved = [];
-      const maxLen = Math.max(singles.length, fills.length, multis.length, judges.length);
-      for (let i = 0; i < maxLen; i++) {
-        if (singles[i]) interleaved.push(singles[i]);
-        if (fills[i]) interleaved.push(fills[i]);
-        if (judges[i]) interleaved.push(judges[i]);
-        if (multis[i]) interleaved.push(multis[i]);
+    function pickBalanced(subPool, count) {
+      if (subPool.length <= count) return shuffle(subPool);
+      const byCh = {};
+      chaptersSelected.forEach(c => { byCh[c] = shuffle(subPool.filter(q => q.chapter === c)); });
+      const res = [];
+      const used = new Set();
+      const perChBase = Math.max(1, Math.floor(count / chaptersSelected.length));
+      for (const c of chaptersSelected) {
+        const list = byCh[c] || [];
+        const singles = list.filter(q => q.type === 'single');
+        const fills = list.filter(q => q.type === 'fill');
+        const multis = list.filter(q => q.type === 'multi');
+        const judges = list.filter(q => q.type === 'judge');
+        const interleaved = [];
+        const maxLen = Math.max(singles.length, fills.length, multis.length, judges.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (singles[i]) interleaved.push(singles[i]);
+          if (fills[i]) interleaved.push(fills[i]);
+          if (judges[i]) interleaved.push(judges[i]);
+          if (multis[i]) interleaved.push(multis[i]);
+        }
+        for (const q of interleaved.slice(0, perChBase)) {
+          if (!used.has(q.id) && res.length < count) {
+            res.push(q);
+            used.add(q.id);
+          }
+        }
       }
-      for (const q of interleaved.slice(0, perChBase)) {
-        if (!used.has(q.id) && picked.length < totalCount) {
-          picked.push(q);
+      for (const q of shuffle(subPool)) {
+        if (res.length >= count) break;
+        if (!used.has(q.id)) {
+          res.push(q);
           used.add(q.id);
         }
       }
+      return res;
     }
 
-    // Fill remainder from pool
-    for (const q of shuffle(pool)) {
-      if (picked.length >= totalCount) break;
-      if (!used.has(q.id)) {
-        picked.push(q);
-        used.add(q.id);
-      }
-    }
+    const picked = pickBalanced(hwPool, targetHw).concat(pickBalanced(suppPool, targetSupp));
 
     // Order nicely: single -> judge -> multi -> fill (like real final exam!)
     const typeRank = { single: 1, judge: 2, multi: 3, fill: 4 };
