@@ -1,0 +1,181 @@
+/* ==========================================================================
+   Analog Electronics Precision Lab · Design Tokens
+   Theme: Blueprint Drafting (Light) & Phosphor Oscilloscope Bench (Dark)
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg: #f4f1ea;
+  --bg-elev: #ebe7dd;
+  --panel: #ffffff;
+  --panel-2: #faf8f4;
+  --panel-inset: #f2efe8;
+  --glass: rgba(244, 241, 234, 0.84);
+
+  /* Typography & Ink */
+  --ink: #111827;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --faint: #94a3b8;
+
+  /* Lines & Grid */
+  --line: rgba(17, 24, 39, 0.085);
+  --line-2: rgba(17, 24, 39, 0.16);
+  --grid-color: rgba(17, 24, 39, 0.042);
+
+  /* Signal & PCB Copper Accents */
+  --accent: #c85a17;          /* Copper trace amber-terracotta */
+  --accent-hover: #a8480e;
+  --accent-soft: rgba(200, 90, 23, 0.10);
+  --accent-border: rgba(200, 90, 23, 0.28);
+
+  --ch1: #c85a17;             /* Scope CH1 — Copper Amber */
+  --ch2: #1d4ed8;             /* Scope CH2 — Precision Cobalt */
+  --ch2-soft: rgba(29, 78, 216, 0.10);
+  --ok: #0f766e;              /* Pass / Trigger Lock */
+  --ok-soft: rgba(15, 118, 110, 0.11);
+  --err: #dc2626;             /* Fault / Clipping */
+  --err-soft: rgba(220, 38, 38, 0.10);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.12);
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 2px 6px rgba(15, 23, 42, 0.05), 0 14px 32px -14px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 4px 10px rgba(15, 23, 42, 0.06), 0 28px 64px -20px rgba(15, 23, 42, 0.22);
+
+  /* Circuit Diagram Rendering */
+  --circuit-bg: #ffffff;
+  --circuit-border: rgba(17, 24, 39, 0.12);
+  --circuit-filter: none;
+
+  /* Oscilloscope Canvas Screen */
+  --scope-bg: #0c1219;
+  --scope-grid: rgba(56, 189, 248, 0.13);
+  --scope-axis: rgba(148, 163, 184, 0.42);
+  --scope-ch1: #f59e0b;
+  --scope-ch2: #38bdf8;
+  --scope-ch3: #34d399;
+  --scope-danger: #f87171;
+  --scope-text: #cbd5e1;
+
+  /* Typography Stacks */
+  --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Radii & Motion */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #090d14;
+  --bg-elev: #0f1520;
+  --panel: #121a27;
+  --panel-2: #0d131d;
+  --panel-inset: #0a0f18;
+  --glass: rgba(9, 13, 20, 0.84);
+
+  --ink: #eef2f7;
+  --ink-2: #cbd5e1;
+  --muted: #8b9bb4;
+  --faint: #586882;
+
+  --line: rgba(148, 163, 184, 0.10);
+  --line-2: rgba(148, 163, 184, 0.20);
+  --grid-color: rgba(148, 163, 184, 0.045);
+
+  --accent: #f59e0b;
+  --accent-hover: #fbbf24;
+  --accent-soft: rgba(245, 158, 11, 0.13);
+  --accent-border: rgba(245, 158, 11, 0.34);
+
+  --ch1: #f59e0b;
+  --ch2: #38bdf8;
+  --ch2-soft: rgba(56, 189, 248, 0.13);
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --err: #f87171;
+  --err-soft: rgba(248, 113, 113, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4), 0 16px 36px -14px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 6px 14px rgba(0, 0, 0, 0.45), 0 32px 64px -20px rgba(0, 0, 0, 0.8);
+
+  /* Luminous Phosphor Blueprint Schematics in Dark Mode */
+  --circuit-bg: #0c1320;
+  --circuit-border: rgba(56, 189, 248, 0.22);
+  --circuit-filter: invert(1) brightness(1.06) contrast(1.08);
+}
+
+/* Base Reset */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+  color: var(--ink);
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle Engineering Drafting Grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, #000 35%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 75% at 50% 0%, #000 35%, transparent 88%);
+}
+
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+img { max-width: 100%; display: block; }
+::selection { background: var(--accent); color: #fff; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid var(--line-2);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.serif { font-family: var(--serif); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* KaTeX Polish */
+.katex { font-size: 1.03em; }
+.katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
