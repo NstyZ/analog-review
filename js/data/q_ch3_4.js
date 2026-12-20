@@ -54,7 +54,7 @@
     "variantTag": "参数变式",
     "type": "fill",
     "difficulty": 1,
-    "stem": "接上题，当两输入端信号为 $u_{I1} = 12\\text{ mV}$、$u_{I2} = 4\\text{ mV}$ 时，求差模输入电压 $u_{Id}$（单位：$\\text{mV}$）。",
+    "stem": "在差分放大电路中，当两输入端信号为 $u_{I1} = 12\\text{ mV}$、$u_{I2} = 4\\text{ mV}$ 时，求差模输入电压 $u_{Id}$（单位：$\\text{mV}$）。",
     "answer": {
       "display": "8 mV",
       "unit": "mV",
@@ -212,7 +212,7 @@
     "difficulty": 1,
     "stem": "判断：集成运放的中间级常采用复合管构成共射放大电路，这既能显著提高中间级输入电阻以减轻对前级差分级的负载效应，又能增大电压放大倍数。",
     "answer": true,
-    "explanation": "正确。复合管等效电流放大系数 $\\beta \\approx \\beta_1 \\beta_2$ 极大，对应输入电阻 $r_{be}$ 显著提高，从而减少对前级（输入级）的电流汲取，同时提升本级跨导与电压增益。",
+    "explanation": "正确。复合管等效电流放大系数 $\\beta \\approx \\beta_1 \\beta_2$ 极大，对应输入电阻 $r_{be}$ 显著提高，从而大幅减轻对前级（输入级）的负载效应，显著提高整体级联电压放大倍数。",
     "keyFormula": "$\\beta_{\\text{复合}} \\approx \\beta_1 \\beta_2$"
   },
   {
@@ -549,7 +549,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P3.6），已知单端输出差模放大倍数 $A_d = -175$，共模放大倍数 $A_c \\approx 0$，当输入 $u_{I1} = 20\\text{ mV}$、$u_{I2} = 10\\text{ mV}$ 时，求输出端电压的动态变化量 $\\Delta u_O$（单位：$\\text{V}$，注意正负号，保留两位小数）。",
+    "stem": "在图 P3.6 中，已知单端输出差模放大倍数 $A_d = -175$，共模放大倍数 $A_c \\approx 0$，当输入 $u_{I1} = 20\\text{ mV}$、$u_{I2} = 10\\text{ mV}$ 时，求输出端电压的动态变化量 $\\Delta u_O$（单位：$\\text{V}$，注意正负号，保留两位小数）。",
     "images": [
       "assets/circuits/p3_6.png"
     ],
@@ -782,7 +782,7 @@
       ]
     },
     "explanation": "低频表达式分母为 $1 - \\mathrm{j}\\frac{f_L}{f}$，附加相移 $\\Delta\\varphi_L = +\\arctan\\frac{f_L}{f}$。当 $f \\ll f_L$ 时，附加超前相移趋近于 $+90^\\circ$，故总相移趋近于：\n$$\\varphi = -180^\\circ + 90^\\circ = -90^\\circ$$",
-    "keyFormula": "$f \\ll f_L \\Rightarrow \\Delta\\varphi_L \\to +90^\\circ,\\; \\varphi \\to -90^\\circ$"
+    "keyFormula": "$\\varphi = \\varphi_m + \\arctan\\frac{f_L}{f}$"
   },
   {
     "id": "c4-q09",
@@ -806,7 +806,7 @@
       ]
     },
     "explanation": "高频表达式分母为 $1 + \\mathrm{j}\\frac{f}{f_H}$，附加相移 $\\Delta\\varphi_H = -\\arctan\\frac{f}{f_H}$。当 $f \\gg f_H$ 时，附加滞后相移趋近于 $-90^\\circ$，故总相移趋近于：\n$$\\varphi = -180^\\circ - 90^\\circ = -270^\\circ$$",
-    "keyFormula": "$f \\gg f_H \\Rightarrow \\Delta\\varphi_H \\to -90^\\circ,\\; \\varphi \\to -270^\\circ$"
+    "keyFormula": "$\\varphi = \\varphi_m - \\arctan\\frac{f}{f_H}$"
   },
   {
     "id": "c4-q10",
@@ -888,7 +888,7 @@
       ]
     },
     "explanation": "由 $20\\lg|\\dot{A}_{um}| = 60\\text{ dB}$ 得 $\\lg|\\dot{A}_{um}| = 3$，因此：\n$$|\\dot{A}_{um}| = 10^3 = 1000$$",
-    "keyFormula": "$20\\lg|\\dot{A}_{um}| = 60\\text{ dB} \\Rightarrow |\\dot{A}_{um}| = 10^3$"
+    "keyFormula": "$20\\lg|\\dot{A}_{um}| = G_m \\Rightarrow |\\dot{A}_{um}| = 10^{G_m/20}$"
   },
   {
     "id": "c4-q14",
@@ -915,7 +915,7 @@
       ]
     },
     "explanation": "由图 T4.3 可见，低频段以 $+20\\text{ dB/十倍频}$ 斜率上升，在 $f = 10\\text{ Hz}$ 处与中频水平线 $60\\text{ dB}$ 相交，故下限截止频率 $f_L = 10\\text{ Hz}$。",
-    "keyFormula": "$f_L = 10\\text{ Hz}$"
+    "keyFormula": "低频折线（$+20\\text{ dB/十倍频}$）与中频水平线的交点即为 $f_L$"
   },
   {
     "id": "c4-q15",
@@ -944,7 +944,7 @@
       ]
     },
     "explanation": "高频段有两个转折频率：$f_{H1} = 10^4\\text{ Hz} = 10\\text{ kHz}$（斜率变为 $-20\\text{ dB/十倍频}$）和 $f_{H2} = 10^5\\text{ Hz} = 100\\text{ kHz}$（斜率变为 $-40\\text{ dB/十倍频}$）。因 $f_{H2} = 10 f_{H1} \\gg f_{H1}$，上限截止频率主要由较低极点决定，即 $f_H \\approx 10\\text{ kHz}$。",
-    "keyFormula": "$f_{H2} \\ge 4 f_{H1} \\Rightarrow f_H \\approx f_{H1} = 10^4\\text{ Hz}$"
+    "keyFormula": "$f_{H2} \\ge 4 f_{H1} \\Rightarrow f_H \\approx f_{H1}$"
   },
   {
     "id": "c4-q16",
@@ -996,7 +996,7 @@
       ]
     },
     "explanation": "分段按折线斜率计算：\n- 在 $f = 10^4\\text{ Hz}$ 处：增益为 $60\\text{ dB}$；\n- 从 $10^4\\text{ Hz}$ 到 $10^5\\text{ Hz}$（1 个十倍频），斜率 $-20\\text{ dB/dec}$，增益降为 $60 - 20 = 40\\text{ dB}$；\n- 从 $10^5\\text{ Hz}$ 到 $10^6\\text{ Hz}$（1 个十倍频），斜率 $-40\\text{ dB/dec}$，增益再降 $40\\text{ dB}$，变为 $40 - 40 = 0\\text{ dB}$！",
-    "keyFormula": "$60\\text{ dB} - 20\\text{ dB} - 40\\text{ dB} = 0\\text{ dB}$"
+    "keyFormula": "$\\Delta G = \\text{斜率} \\times \\lg(f_2 / f_1)$（分段累加）"
   },
   {
     "id": "c4-q18",
@@ -1041,7 +1041,7 @@
       ]
     },
     "explanation": "由中频对数增益 $20\\lg|\\dot{A}_{um}| = 30\\text{ dB}$ 得：$|\\dot{A}_{um}| = 10^{30/20} = 10^{1.5} = 10\\sqrt{10} \\approx 31.6$。再由相频图读出中频段 $\\varphi = -180^\\circ$，可知为反相放大，故：\n$$\\dot{A}_{um} = -31.6$$",
-    "keyFormula": "$20\\lg|\\dot{A}_{um}| = 30\\text{ dB},\\; \\varphi_m = -180^\\circ \\Rightarrow \\dot{A}_{um} = -31.6$"
+    "keyFormula": "$|\\dot{A}_{um}| = 10^{G_m/20}$，正负号由中频相移 $\\varphi_m$ 决定"
   },
   {
     "id": "c4-q20",
@@ -1124,7 +1124,7 @@
     "variantTag": "参数变式",
     "type": "fill",
     "difficulty": 2,
-    "stem": "在图 P4.2 所示的单高频极点放大电路中，中频增益幅值 $|\\dot{A}_{um}| = 31.6$，上限截止频率 $f_H = 10^5\\text{ Hz}$。求该电路的增益带宽积 $GBW = |\\dot{A}_{um}| \\cdot f_H$（亦即高频折线穿越 $0\\text{ dB}$ 处的单位增益频率 $f_T$，单位：$\\text{MHz}$，保留两位小数）。",
+    "stem": "在图 P4.2 所示的单高频极点放大电路中，中频增益幅值 $|\\dot{A}_{um}| = 31.6$，上限截止频率 $f_H = 10^5\\text{ Hz}$。求该电路的增益带宽积 $GBW = |\\dot{A}_{um}| \\cdot f_H$（亦即高频折线穿越 $0\\text{ dB}$ 处的单位增益频率 $f_u$，单位：$\\text{MHz}$，保留两位小数）。",
     "images": [
       "assets/circuits/p4_2.png"
     ],

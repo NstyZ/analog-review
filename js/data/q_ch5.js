@@ -16,12 +16,12 @@
       stem: "放大电路的“开环”与“闭环”最本质的区别在于：",
       images: [],
       options: [
-        "是否接入负载电阻 $R_L$",
         "是否存在从输出端回到输入端的反馈通路",
+        "是否接入负载电阻 $R_L$",
         "输入端是否采用直接耦合方式",
         "电路是否包含集成运算放大器"
       ],
-      answer: 1,
+      answer: 0,
       explanation: "开环是指放大电路中不存在反馈通路（信号仅单向从输入传向输出）；闭环是指电路中存在从输出端返回输入端的反馈通路，形成闭合环路。是否接负载或采用何种器件均不是开环与闭环的判据。",
       keyFormula: "$\\text{闭环} \\iff \\text{存在反馈通路}\\;(\\dot{F} \\neq 0)$"
     },
@@ -225,11 +225,11 @@
       images: [],
       options: [
         "$R_{if} \\approx 100\\text{ k}\\Omega$，$R_{of} \\approx 20\\ \\Omega$",
-        "$R_{if} \\approx 40\\ \\Omega$，$R_{of} \\approx 50\\text{ k}\\Omega$",
         "$R_{if} \\approx 100\\text{ k}\\Omega$，$R_{of} \\approx 50\\text{ k}\\Omega$",
+        "$R_{if} \\approx 40\\ \\Omega$，$R_{of} \\approx 50\\text{ k}\\Omega$",
         "$R_{if} \\approx 40\\ \\Omega$，$R_{of} \\approx 20\\ \\Omega$"
       ],
-      answer: 1,
+      answer: 2,
       explanation: "电流并联负反馈中：并联使输入电阻减小，$R_{if} \\approx \\frac{R_i}{1+AF} = \\frac{2000}{50} = 40\\ \\Omega$；电流使输出电阻增大，$R_{of} \\approx (1+AF)R_o = 50 \\times 1\\text{ k}\\Omega = 50\\text{ k}\\Omega$。",
       keyFormula: "$R_{if} = \\frac{R_i}{1+AF},\\quad R_{of} = (1+AF)R_o$"
     },
@@ -397,11 +397,11 @@
       imageCaption: "图 P5.4(b)",
       options: [
         "仅直流正反馈",
-        "交、直流正反馈",
+        "仅交流负反馈",
         "交、直流负反馈",
-        "仅交流负反馈"
+        "交、直流正反馈"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "全电路无电容，交、直流通路相同。用瞬时极性法：设 $\\dot{U}_i(+)$ 加在 $A_1(+)$ $\\to$ $A_1$ 输出 $(+)$ $\\to$ 经 $R_3$ 至 $A_2(-)$ 为 $(+)$ $\\to$ $A_2$ 输出 $\\dot{U}_o$ 为 $(-)$ $\\to$ 经 $R_2, R_1$ 分压回到 $A_1(-)$ 为 $(-)$。由于 $A_1(+)$ 为 $(+)$ 而 $A_1(-)$ 为 $(-)$，净输入 $u_{+1}-u_{-1}$ 增大！故经 $R_2$ 的级间反馈为**交、直流正反馈**（注意：$A_2$ 自身经 $R_4$ 有局部交、直流负反馈）。",
       keyFormula: "$\\dot{U}_i(+) \\to u_{O1}(+) \\to \\dot{U}_o(-) \\to u_{-1}(-) \\Rightarrow \\text{正反馈}$"
     },
@@ -507,11 +507,11 @@
       imageCaption: "图 P5.4(f)",
       options: [
         "仅直流负反馈，交流通路中反馈被电容 $C$ 切断",
-        "交、直流负反馈；直流闭环增益为 $1+R_2/R_1$，交流因 $C$ 短路 $R_2$ 而构成电压跟随器（$A_{uf,\\text{AC}}=1$）",
+        "仅交流负反馈，直流开环工作",
         "交、直流正反馈，电容 $C$ 用于加速正反馈",
-        "仅交流负反馈，直流开环工作"
+        "交、直流负反馈；直流闭环增益为 $1+R_2/R_1$，交流因 $C$ 短路 $R_2$ 而构成电压跟随器（$A_{uf,\\text{AC}}=1$）"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "直流通路中 $C$ 开路，输出经 $R_2, R_1$ 分压回 $A(-)$，为直流电压串联负反馈，$A_{uf,\\text{DC}} = 1 + R_2/R_1$；交流通路中 $C$ 短路 $R_2$，使输出端直接与 $A(-)$ 相连，形成反馈系数 $F=1$ 的最深交流电压串联负反馈（电压跟随器，$A_{uf,\\text{AC}} = 1$）。故为**交、直流负反馈**。",
       keyFormula: "$A_{uf,\\text{DC}} = 1+\\frac{R_2}{R_1},\\quad A_{uf,\\text{AC}} = 1$"
     },
@@ -534,7 +534,7 @@
         "交、直流负反馈（电流并联负反馈）"
       ],
       answer: 1,
-      explanation: "本题的关键在于认清 $T$ 是 **PNP 共射管**（基极输入、集电极输出，具有**反相**放大作用）！用瞬时极性法：设 $A(-)$ 端输入 $u_I(+)$ $\\to$ 运放输出 $u_{OA}(-)$ $\\to$ $T$ 基极 $(-)$ $\\to$ PNP 管 $|u_{BE}|$ 增大、$i_C$ 增大，集电极电位 $u_C$ 升高为 $(+)$ $\\to$ 经 $R_2, R_1$ 分压回到 $A(+)$ 为 $(+)$。$A(-)$ 与 $A(+)$ 同向升高，使净输入 $|u_+ - u_-|$ 减小，故为**交、直流电压串联负反馈**！",
+      explanation: "本题的关键在于认清 $T$ 是 **PNP 共射管**（基极输入、集电极输出，具有**反相**放大作用）！用瞬时极性法：设 $A(-)$ 端输入 $u_I(+)$ $\\to$ 运放输出 $u_{OA}(-)$ $\\to$ $T$ 基极 $(-)$ $\\to$ PNP 管 $|u_{BE}|$ 增大、$i_C$ 增大，集电极电位 $u_C$ 升高为 $(+)$ $\\to$ 经 $R_2, R_1$ 分压回到 $A(+)$ 为 $(+)$。$A(-)$ 与 $A(+)$ 同向升高，使净输入 $|u_+ - u_-|$ 减小，故为**交、直流电压串联负反馈**！（注：教材图 P5.4(g) 中反馈网络电阻与 $T$ 集电极负载电阻均标注为 $R_1$，读图时注意区分。）",
       keyFormula: "$u_- (+) \\to u_{OA}(-) \\xrightarrow{\\text{PNP共射反相}} u_C(+) \\to u_+(+) \\Rightarrow \\text{负反馈}$"
     },
     {
@@ -693,7 +693,7 @@
         "电流并联负反馈"
       ],
       answer: 2,
-      explanation: "① 极性：$u_I(+) \\to u_{B1}(+) \\to u_{C1}(-) \\to u_{C2}(+) \\to u_{B3}(+) \\to u_{E3}(+)$（同时 $u_O=u_{C3}(-)$）；$u_{E3}(+)$ 经 $R_4$ 使 $u_{E1}(+)$，减小 $u_{BE1}=u_{B1}-u_{E1}$，为负反馈。② 输出取样：输出在 $T_3$ 集电极，反馈取自 $T_3$ 发射极电阻 $R_9$，令 $u_O=0$ 时 $i_{E3}\\approx i_{C3}$ 及反馈仍存在，为**电流反馈**。③ 输入比较：$u_I$ 加在 $T_1$ 基极，反馈电压 $u_{E1}$ 加在 $T_1$ 发射极（异端比较），为**串联反馈**。故为**电流串联负反馈**。",
+      explanation: "① 极性：$u_I(+) \\to u_{B1}(+) \\to u_{C1}(-) \\to u_{B2}(-) \\to u_{C2}(+) \\to u_{B3}(+) \\to u_{E3}(+)$（同时 $u_O=u_{C3}(-)$）；$u_{E3}(+)$ 经 $R_4$ 使 $u_{E1}(+)$，减小 $u_{BE1}=u_{B1}-u_{E1}$，为负反馈。② 输出取样：输出在 $T_3$ 集电极，反馈取自 $T_3$ 发射极电阻 $R_9$，令 $u_O=0$ 时 $i_{E3}\\approx i_{C3}$ 及反馈仍存在，为**电流反馈**。③ 输入比较：$u_I$ 加在 $T_1$ 基极，反馈电压 $u_{E1}$ 加在 $T_1$ 发射极（异端比较），为**串联反馈**。故为**电流串联负反馈**。",
       keyFormula: "$R_4\\text{ 连 }e_3\\text{—}e_1,\\; u_{BE1}=u_I-u_{E1} \\Rightarrow \\text{电流串联负反馈}$"
     },
     {
@@ -709,12 +709,12 @@
       images: ["assets/circuits/p5_5f.png"],
       imageCaption: "图 P5.5(f)",
       options: [
-        "引入级间交流电压并联负反馈，以降低输出电阻",
         "仅引入级间直流负反馈以稳定静态工作点，交流反馈被 $C_2$ 旁路接地",
+        "引入级间交流电压并联负反馈，以降低输出电阻",
         "引入交流正反馈以提高电压放大倍数",
         "仅起高通滤波作用，与反馈无关"
       ],
-      answer: 1,
+      answer: 0,
       explanation: "由于 $R_3$ 与 $R_7$ 的公共节点经大容量电容 $C_2$ 接地，对直流信号 $C_2$ 开路，$T_3$ 集电极直流电位经 $R_7, R_3$ 反馈回 $T_1$ 基极（三级反相，故为**直流电压并联负反馈**，强力稳定全电路静态工作点）；而对交流信号 $C_2$ 短路接地，彻底阻断了该支路的交流反馈，避免与底部 $R_4$ 的交流电流串联负反馈互相干扰。",
       keyFormula: "$R_3, R_7\\text{ 中点经 }C_2\\text{ 交流接地} \\Rightarrow \\text{仅直流负反馈（稳 }Q\\text{ 点）}$"
     },
@@ -760,7 +760,8 @@
       type: "multi",
       difficulty: 2,
       stem: "在习题 5.7 涉及的四个电路图 P5.5(a)、(b)、(e)、(f) 中，引入的交流负反馈能够**显著增大输入电阻**的电路有哪些？",
-      images: [],
+      images: ["assets/circuits/p5_5.png"],
+      imageCaption: "图 P5.5(a)(b)(e)(f) 四种交流负反馈电路",
       options: [
         "图 P5.5(a)（单管 $R_f$ 跨接 $c$—$b$）",
         "图 P5.5(b)（JFET 差分 + PNP $T_3$，$R_4$ 回 $T_2$ 栅极）",
@@ -781,7 +782,8 @@
       type: "multi",
       difficulty: 2,
       stem: "在习题 5.7 的四个电路图 P5.5(a)、(b)、(e)、(f) 中，引入的交流负反馈能够**显著增大输出电阻**（使输出趋近恒流源）的电路有哪些？",
-      images: [],
+      images: ["assets/circuits/p5_5.png"],
+      imageCaption: "图 P5.5(a)(b)(e)(f) 四种交流负反馈电路",
       options: [
         "图 P5.5(a)（电压并联负反馈）",
         "图 P5.5(b)（电压串联负反馈）",
@@ -815,7 +817,7 @@
         "$\\frac{R_f}{R_c}$"
       ],
       answer: 1,
-      explanation: "图 P5.5(a) 为电压并联负反馈。深度负反馈下 $\\dot{I}_i \\approx \\dot{I}_f$ 且基极交流电位近似虚地（$\\dot{U}_b \\approx 0$）。由此得 $\\dot{I}_i \\approx \\frac{\\dot{U}_s}{R_s}$，$\\dot{I}_f \\approx -\\frac{\\dot{U}_o}{R_f}$（由输出指向基极的反相电流），联立即得 $\\dot{A}_{usf} = \\frac{\\dot{U}_o}{\\dot{U}_s} \\approx -\\frac{R_f}{R_s}$。",
+      explanation: "图 P5.5(a) 为电压并联负反馈。深度负反馈下 $\\dot{I}_i \\approx \\dot{I}_f$ 且基极交流电位近似虚地（$\\dot{U}_b \\approx 0$）。由此得 $\\dot{I}_i \\approx \\frac{\\dot{U}_s}{R_s}$，$\\dot{I}_f \\approx -\\frac{\\dot{U}_o}{R_f}$（参考方向由基极指向输出端，满足 $\\dot{I}_i \\approx \\dot{I}_f$），联立即得 $\\dot{A}_{usf} = \\frac{\\dot{U}_o}{\\dot{U}_s} \\approx -\\frac{R_f}{R_s}$。",
       keyFormula: "$\\dot{A}_{rf} \\approx -R_f,\\quad \\dot{A}_{usf} = \\frac{\\dot{U}_o}{\\dot{U}_s} \\approx -\\frac{R_f}{R_s}$"
     },
     {
@@ -854,11 +856,11 @@
       imageCaption: "图 P5.5(b)",
       options: [
         "$-\\frac{R_4}{R_1}$",
-        "$1 + \\frac{R_4}{R_1}$",
+        "$\\frac{R_4}{R_1 + R_4}$",
         "$1 + \\frac{R_5}{R_4}$",
-        "$\\frac{R_4}{R_1 + R_4}$"
+        "$1 + \\frac{R_4}{R_1}$"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "图 P5.5(b) 为电压串联负反馈。场效应管栅极无交流电流，故 $\\dot{U}_{g1} = \\dot{U}_i$。深度负反馈下净输入为零，即 $\\dot{U}_{g2} \\approx \\dot{U}_{g1} = \\dot{U}_i$。而反馈电压 $\\dot{U}_{g2} = \\frac{R_1}{R_1+R_4}\\dot{U}_o$，因此 $\\dot{A}_{uf} = \\frac{\\dot{U}_o}{\\dot{U}_i} \\approx \\frac{1}{F_u} = 1 + \\frac{R_4}{R_1}$。",
       keyFormula: "$F_u = \\frac{R_1}{R_1+R_4} \\Rightarrow \\dot{A}_{uf} \\approx 1 + \\frac{R_4}{R_1}$"
     },
@@ -1011,11 +1013,11 @@
       imageCaption: "图 P5.10",
       options: [
         "电压并联负反馈，$R_{if} \\to 0$",
-        "电压串联负反馈，$R_{if} \\to \\infty$",
+        "电压串联负反馈，$R_{if} = R_1 + R_2 = 110\\text{ k}\\Omega$",
         "电流串联负反馈，$R_{if} \\to \\infty$",
-        "电压串联负反馈，$R_{if} = R_1 + R_2 = 110\\text{ k}\\Omega$"
+        "电压串联负反馈，$R_{if} \\to \\infty$"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "该电路为典型的同相比例运算电路：输出电压 $u_O$ 经 $R_2, R_1$ 分压反馈至反相端，与同相端输入电压 $u_I$ 串联比较，故为**电压串联负反馈**。串联负反馈使输入电阻极大提高，理想运放条件下 $R_{if} \\to \\infty$。",
       keyFormula: "$\\text{同相比例电路} \\Rightarrow \\text{电压串联负反馈},\\; R_{if} \\to \\infty$"
     },
@@ -1061,7 +1063,7 @@
         aliases: ["1", "+1", "1V", "1 V", "+1V"]
       },
       explanation: "当 $R_1$ 开路（$R_1 \\to \\infty$）时，反相端对地断路，流过 $R_2$ 的电流为零（运放虚断），$R_2$ 上无压降，即 $u_O = u_- \\approx u_+ = u_I$。电路退化为**电压跟随器**（$A_{uf} = 1 + R_2/\\infty = 1$），故 $u_O = 1\\text{ V}$。",
-      keyFormula: "$R_1 \\to \\infty \\Rightarrow A_{uf} = 1 + \\frac{R_2}{\\infty} = 1\\;(\\text{电压跟随器})$"
+      keyFormula: "$R_1 \\to \\infty \\Rightarrow u_O = u_- \\approx u_+ = u_I$"
     },
     {
       id: "c5-q51",
@@ -1258,7 +1260,7 @@
         tolerance: 0.5,
         aliases: ["190", "190k", "190kΩ", "190 kΩ"]
       },
-      explanation: "理想运放同相比例电路的电压放大倍数为 $A_{uf} = 1 + \\frac{R_2}{R_1} = 20$，解得 $\\frac{R_2}{R_1} = 19$。已知 $R_1 = 10\\text{ k}\\Omega$，故 $R_2 = 19 \\times 10\\text{ k}\\Omega = 190\\text{ k}\\Omega$。（工程设计中还可在同相输入端串联平衡电阻 $R' = R_1 \\parallel R_2 \\approx 9.5\\text{ k}\\Omega$。）",
+      explanation: "理想运放同相比例电路的电压放大倍数为 $A_{uf} = 1 + \\frac{R_2}{R_1} = 20$，解得 $\\frac{R_2}{R_1} = 19$。已知 $R_1 = 10\\text{ k}\\Omega$，故 $R_2 = 19 \\times 10\\text{ k}\\Omega = 190\\text{ k}\\Omega$。（工程设计中还可在同相输入端串联平衡电阻 $R' = R_1 \\parallel R_2 = 9.5\\text{ k}\\Omega$。）",
       keyFormula: "$A_{uf} = 1 + \\frac{R_2}{R_1} \\Rightarrow R_2 = (A_{uf}-1)R_1$"
     },
     {

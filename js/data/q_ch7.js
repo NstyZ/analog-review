@@ -152,7 +152,7 @@
               ]
           },
           "explanation": "起振条件要求 $|\\dot{A}_u \\dot{F}| = A_u \\cdot \\frac{1}{3} > 1 \\Rightarrow A_u = 1 + \\frac{R_f}{R_1} > 3$（即 $R_f > 2R_1$）。",
-          "keyFormula": "$A_u = 1 + \\frac{R_f}{R_1} > 3$"
+          "keyFormula": "$|\\dot{A}_u\\dot{F}| > 1,\\; A_u = 1 + \\frac{R_f}{R_1}$"
       },
       {
           "id": "c7-q09",
@@ -179,7 +179,7 @@
               ]
           },
           "explanation": "$f_0 = \\frac{1}{2\\pi RC} = \\frac{1}{2\\pi \\times 10^4 \\times 10^{-8}} = \\frac{10^4}{2\\pi} \\approx 1591.5\\text{ Hz} \\approx 1.59\\text{ kHz}$。",
-          "keyFormula": "$f_0 = \\frac{1}{2\\pi RC} \\approx 1.59\\text{ kHz}$"
+          "keyFormula": "$f_0 = \\frac{1}{2\\pi RC}$"
       },
       {
           "id": "c7-q10",
@@ -377,7 +377,7 @@
               ]
           },
           "explanation": "$\\sqrt{LC} = \\sqrt{100\\times 10^{-6} \\times 100\\times 10^{-12}} = \\sqrt{10^{-14}} = 10^{-7}\\text{ s}$，故 $f_0 = \\frac{1}{2\\pi \\times 10^{-7}} = \\frac{10^7}{2\\pi} \\approx 1.59\\text{ MHz}$。",
-          "keyFormula": "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}} \\approx 1.59\\text{ MHz}$"
+          "keyFormula": "$f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$"
       },
       {
           "id": "c7-q19",
@@ -393,16 +393,16 @@
           "imageCaption": "",
           "options": [
               "RC 振荡电路适用于几赫至数百千赫的低频段，调频方便但频率稳定度较低",
-              "LC 振荡电路适用于几百千赫至数十兆赫的高频段，品质因数 $Q$ 高于 RC 网络",
+              "三种选频网络在各自的振荡特征频率点均一定呈感性",
               "石英晶体品质因数 $Q$ 极高（可达 $10^4\\sim 10^6$），频率稳定度最高，但频率不易大范围连续调节",
-              "三种选频网络在各自的振荡特征频率点均一定呈感性"
+              "LC 振荡电路适用于几百千赫至数十兆赫的高频段，品质因数 $Q$ 高于 RC 网络"
           ],
           "answer": [
               0,
-              1,
-              2
+              2,
+              3
           ],
-          "explanation": "A、B、C 准确总结了三种选频振荡电路的频段与优缺点对比。D 错误：RC 串并联在 $f_0$ 呈阻性、LC 并联在 $f_0$ 呈阻性、石英晶体在 $f_s$ 和 $f_p$ 呈阻性（仅在 $f_s<f<f_p$ 之间呈感性）。",
+          "explanation": "A、C、D 准确总结了三种选频振荡电路的频段与优缺点对比。B 错误：RC 串并联在 $f_0$ 呈阻性、LC 并联在 $f_0$ 呈阻性、石英晶体在 $f_s$ 和 $f_p$ 呈阻性（仅在 $f_s<f<f_p$ 之间呈感性）。",
           "keyFormula": "$Q_{\\text{石英}} \\gg Q_{\\text{LC}} > Q_{\\text{RC}}$"
       },
       {
@@ -426,7 +426,7 @@
               "同相单限比较器、反相滞回比较器、窗口比较器"
           ],
           "answer": 3,
-          "explanation": "图(a) 仅有一个阈值 $U_T = 2\\text{ V}$，且 $u_I > 2\\text{ V}$ 时输出正高电平 $+6\\text{ V}$，是**同相单限比较器**；图(b) 有双阈值 $U_{T1} = 0\\text{ V}, U_{T2} = 2\\text{ V}$，且 $u_I$ 大于 $2\\text{ V}$ 时输出低电平 $-6\\text{ V}$，呈逆时针还是顺时针迟滞？上跳在 $0\\text{ V}$、下跳在 $2\\text{ V}$（顺时针滞回），是**反相滞回比较器**；图(c) 在 $0 < u_I < 2\\text{ V}$ 区间输出 $0\\text{ V}$，区间外输出 $+6\\text{ V}$，是**窗口比较器**。",
+          "explanation": "图(a) 仅有一个阈值 $U_T = 2\\text{ V}$，且 $u_I > 2\\text{ V}$ 时输出正高电平 $+6\\text{ V}$，是**同相单限比较器**；图(b) 有双阈值 $U_{T1} = 0\\text{ V}, U_{T2} = 2\\text{ V}$，且 $u_I$ 大于 $2\\text{ V}$ 时输出低电平 $-6\\text{ V}$，上跳在 $0\\text{ V}$、下跳在 $2\\text{ V}$，呈顺时针滞回特性，是**反相滞回比较器**；图(c) 在 $0 < u_I < 2\\text{ V}$ 区间输出 $0\\text{ V}$，区间外输出 $+6\\text{ V}$，是**窗口比较器**。",
           "keyFormula": "$(a)\\text{同相单限},\\ (b)\\text{反相滞回},\\ (c)\\text{窗口比较器}$"
       },
       {
@@ -526,7 +526,7 @@
               ]
           },
           "explanation": "由图 P7.14(b) 读出两个阈值电压分别为 $U_{T1} = 0\\text{ V}$ 和 $U_{T2} = 2\\text{ V}$，故回差电压 $\\Delta U_T = 2 - 0 = 2\\text{ V}$。",
-          "keyFormula": "$\\Delta U_T = U_{T2} - U_{T1} = 2 - 0 = 2\\text{ V}$"
+          "keyFormula": "$\\Delta U_T = U_{T2} - U_{T1}$"
       },
       {
           "id": "c7-q25",
@@ -553,7 +553,7 @@
               ]
           },
           "explanation": "沿着图(d) 时间轴逐次追踪 $u_I$ 穿越 $0\\text{ V}$ 与 $2\\text{ V}$ 的时刻：① 上穿 $0\\text{ V}$（$+6\\to 0$）；② 第一峰上穿 $2\\text{ V}$（$0\\to +6$）；③ 第一峰后下穿 $2\\text{ V}$ 入波谷（$+6\\to 0$）；④ 第二峰前上穿 $2\\text{ V}$（$0\\to +6$）；⑤ 第二峰后下穿 $2\\text{ V}$（$+6\\to 0$）；⑥ 末尾下穿 $0\\text{ V}$（$0\\to +6$）。共 $6$ 次跳变！",
-          "keyFormula": "$\\text{穿越 } 0\\text{ V}\\text{ (2次)} + \\text{穿越 } 2\\text{ V}\\text{ (4次)} = 6\\text{ 次}$"
+          "keyFormula": "跳变次数 = 输入穿越 $U_{T1}$ 与 $U_{T2}$ 的总次数"
       },
       {
           "id": "c7-q26",
@@ -677,7 +677,7 @@
               ]
           },
           "explanation": "同相输入端由两只等值电阻 $R$ 构成分压正反馈，反馈系数 $F = \\frac{R}{R + R} = 0.5$，因此阈值电压 $\\pm U_T = \\pm F U_{OM} = \\pm 0.5 \\times 12 = \\pm 6\\text{ V}$。",
-          "keyFormula": "$\\pm U_T = \\pm \\frac{R}{R+R} U_{OM} = \\pm 6\\text{ V}$"
+          "keyFormula": "$\\pm U_T = \\pm \\frac{R}{R+R} U_{OM}$"
       },
       {
           "id": "c7-q31",
@@ -729,8 +729,8 @@
                   "0.110"
               ]
           },
-          "explanation": "$u_O = +12\\text{ V}$ 时 $C$ 经 $R_1$ 从 $-U_T$ 充至 $+U_T$，由三要素法得 $T_1 = R_1 C \\ln\\frac{1+F}{1-F} = R_1 C \\ln\\frac{1+0.5}{1-0.5} = R_1 C \\ln 3$。代入 $R_1 C = 10\\times 10^3 \\times 0.01\\times 10^{-6} = 10^{-4}\\text{ s} = 0.1\\text{ ms}$，得 $T_1 = 0.1 \\times 1.0986 \\approx 0.11\\text{ ms}$。（勘误提示：原教材第5版书后答案将小数点误印为 `1.1 ms`，那实际对应 $C = 0.1\\ \\mu\\text{F}$；严格按题面 $C = 0.01\\ \\mu\\text{F}$ 计算应为 $0.11\\text{ ms}$！）",
-          "keyFormula": "$T_1 = R_1 C \\ln\\frac{1+F}{1-F} = 0.1\\text{ ms}\\times \\ln 3 \\approx 0.11\\text{ ms}$"
+          "explanation": "$u_O = +12\\text{ V}$ 时 $C$ 经 $R_1$ 从 $-U_T$ 充至 $+U_T$，由三要素法得 $T_1 = R_1 C \\ln\\frac{1+F}{1-F} = R_1 C \\ln\\frac{1+0.5}{1-0.5} = R_1 C \\ln 3$。代入 $R_1 C = 10\\times 10^3 \\times 0.01\\times 10^{-6} = 10^{-4}\\text{ s} = 0.1\\text{ ms}$，得 $T_1 = 0.1 \\times 1.0986 \\approx 0.11\\text{ ms}$。（勘误提示：原教材第5版书后答案将小数点误印为 $1.1\\text{ ms}$，那实际对应 $C = 0.1\\ \\mu\\text{F}$；严格按题面 $C = 0.01\\ \\mu\\text{F}$ 计算应为 $0.11\\text{ ms}$！）",
+          "keyFormula": "$T_1 = R_1 C \\ln\\frac{1+F}{1-F}$"
       },
       {
           "id": "c7-q33",
@@ -758,8 +758,8 @@
                   "0.330"
               ]
           },
-          "explanation": "放电时间（负脉冲宽度）$T_2 = R_2 C \\ln 3 = 0.2\\text{ ms}\\times 1.0986 \\approx 0.22\\text{ ms}$，总周期 $T = T_1 + T_2 = (R_1 + R_2)C \\ln\\frac{1+F}{1-F} = 30\\text{ k}\\Omega \\times 0.01\\ \\mu\\text{F} \\times \\ln 3 = 0.3\\text{ ms} \\times 1.0986 \\approx 0.33\\text{ ms}$（频率约 $3.03\\text{ kHz}$）。（勘误提示：原书第5版书后答案误印为 `3.3 ms`，严格按题面 $C = 0.01\\ \\mu\\text{F}$ 应为 $0.33\\text{ ms}$！）",
-          "keyFormula": "$T = (R_1 + R_2)C \\ln\\frac{1+F}{1-F} \\approx 0.33\\text{ ms}$"
+          "explanation": "放电时间（负脉冲宽度）$T_2 = R_2 C \\ln 3 = 0.2\\text{ ms}\\times 1.0986 \\approx 0.22\\text{ ms}$，总周期 $T = T_1 + T_2 = (R_1 + R_2)C \\ln\\frac{1+F}{1-F} = 30\\text{ k}\\Omega \\times 0.01\\ \\mu\\text{F} \\times \\ln 3 = 0.3\\text{ ms} \\times 1.0986 \\approx 0.33\\text{ ms}$（频率约 $3.03\\text{ kHz}$）。（勘误提示：原书第5版书后答案误印为 $3.3\\text{ ms}$，严格按题面 $C = 0.01\\ \\mu\\text{F}$ 应为 $0.33\\text{ ms}$！）",
+          "keyFormula": "$T = (R_1 + R_2)C \\ln\\frac{1+F}{1-F}$"
       },
       {
           "id": "c7-q34",
@@ -810,7 +810,7 @@
               ]
           },
           "explanation": "稳态振荡时，电容电压 $u_C$ 在 $-6\\text{ V}$ 和 $+6\\text{ V}$ 之间按指数规律上升与下降，峰峰值为 $6 - (-6) = 12\\text{ V}$。",
-          "keyFormula": "$U_{C(\\text{p-p})} = 2U_T = 2 F U_{OM} = 12\\text{ V}$"
+          "keyFormula": "$U_{C(\\text{p-p})} = 2U_T = 2 F U_{OM}$"
       },
       {
           "id": "c7-q36",
@@ -862,7 +862,7 @@
               ]
           },
           "explanation": "周期 $T$ 与电容 $C$ 成正比：$T = (10+20)\\text{ k}\\Omega \\times 0.1\\ \\mu\\text{F} \\times \\ln 3 = 3\\text{ ms} \\times 1.0986 \\approx 3.3\\text{ ms}$。这也印证了第五版书后答案把 $C = 0.01\\ \\mu\\text{F}$ 误算成 $0.1\\ \\mu\\text{F}$ 的勘误来源！",
-          "keyFormula": "$T = 30\\text{ k}\\Omega \\times 0.1\\ \\mu\\text{F} \\times \\ln 3 \\approx 3.3\\text{ ms}$"
+          "keyFormula": "$T = (R_1 + R_2)C \\ln\\frac{1+F}{1-F}$"
       },
       {
           "id": "c7-q38",
@@ -923,15 +923,15 @@
           "options": [
               "电路由同相端正反馈构成的滞回比较器与反相端 RC 充放电延迟环节组合而成",
               "若用一只电位器替代 $R_1$ 和 $R_2$（动片接电容，两端分别接 $D_1$、$D_2$），则调节动片可在保持总阻值 $R_1+R_2$ 及周期 $T$ 基本不变的情况下连续改变占空比",
-              "增大同相端接地电阻（使反馈系数 $F$ 增大）会使回差增大，振荡周期 $T$ 变长、频率降低",
-              "电容两端电压 $u_C$ 的波形是严格的线性对称三角波"
+              "电容两端电压 $u_C$ 的波形是严格的线性对称三角波",
+              "增大同相端接地电阻（使反馈系数 $F$ 增大）会使回差增大，振荡周期 $T$ 变长、频率降低"
           ],
           "answer": [
               0,
               1,
-              2
+              3
           ],
-          "explanation": "A、B、C 均正确。D 错误：电容 $C$ 是通过电阻 $R_1, R_2$ 充放电，并非恒流源充放电，因此 $u_C$ 是按指数规律上升与下降的非线性曲线（且 $R_1 \\neq R_2$ 时不对称）；若要获得严格线性三角波，需用滞回比较器加积分电路级联构成。",
+          "explanation": "A、B、D 均正确。C 错误：电容 $C$ 是通过电阻 $R_1, R_2$ 充放电，并非恒流源充放电，因此 $u_C$ 是按指数规律上升与下降的非线性曲线（且 $R_1 \\neq R_2$ 时不对称）；若要获得严格线性三角波，需用滞回比较器加积分电路级联构成。",
           "keyFormula": "$T = (R_1+R_2)C\\ln\\frac{1+F}{1-F},\\quad \\delta = \\frac{R_1}{R_1+R_2}$"
       },
       {
@@ -1033,7 +1033,7 @@
               ]
           },
           "explanation": "当 $u_I = -2\\text{ V} < 0$ 时，由 $A_1$ 构成反相比例电路决定输出：$u_O = -\\frac{R_4}{R_1}u_I = -\\frac{20}{10}\\times(-2) = +4\\text{ V}$。（注：若输入 $+2\\text{ V}$，则由 $A_2$ 跟随输出 $+2\\text{ V}$，可见 $R_4 = R_1$ 才是对称绝对值电路的必要条件！）",
-          "keyFormula": "$u_I < 0 \\Rightarrow u_O = -\\frac{R_4}{R_1}u_I = +4\\text{ V}$"
+          "keyFormula": "$u_I < 0 \\Rightarrow u_O = -\\frac{R_4}{R_1}u_I$"
       },
       {
           "id": "c7-q45",
@@ -1133,7 +1133,7 @@
               ]
           },
           "explanation": "由 $u_O = \\frac{R_L}{R_1}|u_I|$，代入 $R_L/R_1 = 20/10 = 2$、$U_{Im} = 1.5\\text{ V}$，得输出全波整流峰值 $U_{Om} = 2 \\times 1.5 = 3\\text{ V}$。",
-          "keyFormula": "$U_{Om} = \\frac{R_L}{R_1} U_{Im} = \\frac{20}{10} \\times 1.5 = 3\\text{ V}$"
+          "keyFormula": "$U_{Om} = \\frac{R_L}{R_1} U_{Im}$"
       },
       {
           "id": "c7-q49",

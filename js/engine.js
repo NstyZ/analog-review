@@ -18,7 +18,16 @@
       const raw = localStorage.getItem(STORE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
-      return Object.assign(defaultState(), parsed);
+      const base = defaultState();
+      if (!parsed || typeof parsed !== 'object') return base;
+      return {
+        records: parsed.records && typeof parsed.records === 'object' ? parsed.records : {},
+        bookmarks: parsed.bookmarks && typeof parsed.bookmarks === 'object' ? parsed.bookmarks : {},
+        wrongBook: parsed.wrongBook && typeof parsed.wrongBook === 'object' ? parsed.wrongBook : {},
+        streak: Number.isFinite(parsed.streak) ? parsed.streak : 0,
+        bestStreak: Number.isFinite(parsed.bestStreak) ? parsed.bestStreak : 0,
+        examHistory: Array.isArray(parsed.examHistory) ? parsed.examHistory : [],
+      };
     } catch {
       return defaultState();
     }
@@ -43,16 +52,51 @@
       .replace(/\s+/g, '');
   }
 
-  function extractNumber(str) {
+  function parseNumericWithUnit(str) {
     const cleaned = String(str || '')
       .trim()
       .replace(/[−–—－]/g, '-')
       .replace(/[＋]/g, '+')
-      .replace(/,/g, '');
-    const m = cleaned.match(/^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+      .replace(/[×xX]\s*10\s*\^?\s*/g, 'e')
+      .replace(/[μµ]/g, 'u')
+      .replace(/ω|Ω|ohm/gi, 'ohm')
+      .replace(/,/g, '')
+      .replace(/\s+/g, '');
+    // Reject bare 10^k (handled cleanly below) or parse leading numeric expression
+    const powOnly = cleaned.match(/^([+-]?)10\^([+-]?\d+(?:\.\d+)?)([a-zA-Z%°℃]*)$/);
+    if (powOnly) {
+      const val = (powOnly[1] === '-' ? -1 : 1) * Math.pow(10, parseFloat(powOnly[2]));
+      return Number.isFinite(val) ? { val, unit: powOnly[3] } : null;
+    }
+    const m = cleaned.match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)([a-zA-Z%°℃]*)$/i);
     if (!m) return null;
-    const val = parseFloat(m[0]);
-    return Number.isFinite(val) ? val : null;
+    const val = parseFloat(m[1]);
+    return Number.isFinite(val) ? { val, unit: m[2] } : null;
+  }
+
+  function unitToScale(unitStr) {
+    const u = String(unitStr || '').trim().replace(/[μµ]/g, 'u').replace(/ω|Ω|ohm/gi, 'ohm');
+    if (!u) return null;
+    // Match SI prefix + base unit (case-sensitive for M vs m)
+    const map = [
+      ['GOhm', ['ohm', 1e9]], ['Gohm', ['ohm', 1e9]],
+      ['MOhm', ['ohm', 1e6]], ['Mohm', ['ohm', 1e6]],
+      ['kOhm', ['ohm', 1e3]], ['kohm', ['ohm', 1e3]],
+      ['ohm', ['ohm', 1]],
+      ['MA', ['A', 1e6]], ['kA', ['A', 1e3]], ['mA', ['A', 1e-3]], ['uA', ['A', 1e-6]], ['nA', ['A', 1e-9]], ['A', ['A', 1]],
+      ['MV', ['V', 1e6]], ['kV', ['V', 1e3]], ['mV', ['V', 1e-3]], ['uV', ['V', 1e-6]], ['V', ['V', 1]],
+      ['GHz', ['Hz', 1e9]], ['MHz', ['Hz', 1e6]], ['kHz', ['Hz', 1e3]], ['Hz', ['Hz', 1]],
+      ['ms', ['s', 1e-3]], ['us', ['s', 1e-6]], ['ns', ['s', 1e-9]], ['s', ['s', 1]],
+      ['mF', ['F', 1e-3]], ['uF', ['F', 1e-6]], ['nF', ['F', 1e-9]], ['pF', ['F', 1e-12]], ['F', ['F', 1]],
+      ['mS', ['S', 1e-3]], ['uS', ['S', 1e-6]], ['S', ['S', 1]],
+      ['dB', ['dB', 1]], ['%', ['%', 1]],
+    ];
+    for (const [key, res] of map) {
+      if (u === key || u.toLowerCase() === key.toLowerCase() && !['m','M'].includes(key[0])) {
+        return { base: res[0], scale: res[1] };
+      }
+    }
+    return null;
   }
 
   function gradeQuestion(q, userAnswer) {
@@ -81,10 +125,19 @@
         if (normalizeText(al) === normUser) return true;
       }
 
-      // 2. Numeric match with tolerance (handles unit suffix gracefully)
+      // 2. Numeric match with tolerance (auto-converts matching SI unit prefixes; rejects mismatched units)
       if (typeof ans.numValue === 'number' && Number.isFinite(ans.numValue)) {
-        const userNum = extractNumber(raw);
-        if (userNum !== null) {
+        const parsed = parseNumericWithUnit(raw);
+        if (parsed !== null) {
+          let userNum = parsed.val;
+          if (parsed.unit && ans.unit) {
+            const uMeta = unitToScale(parsed.unit);
+            const aMeta = unitToScale(ans.unit);
+            if (uMeta && aMeta) {
+              if (uMeta.base !== aMeta.base) return false;
+              userNum = parsed.val * (uMeta.scale / aMeta.scale);
+            }
+          }
           const tol = typeof ans.tolerance === 'number'
             ? ans.tolerance
             : Math.max(Math.abs(ans.numValue) * 0.035, 0.05);
@@ -146,7 +199,7 @@
       }
     }
 
-    // Core problem mastery: a core problem is "mastered" if >=50% of its linked questions were last answered correctly
+    // Core problem mastery: a core problem is "mastered" if >=60% of its linked questions were last answered correctly
     let masteredCores = 0;
     const coreProgress = {};
     for (const cp of coreProblems) {
@@ -237,7 +290,7 @@
       const res = [];
       const used = new Set();
       const perChBase = Math.max(1, Math.floor(count / chaptersSelected.length));
-      for (const c of chaptersSelected) {
+      for (const c of shuffle(chaptersSelected)) {
         const list = byCh[c] || [];
         const singles = list.filter(q => q.type === 'single');
         const fills = list.filter(q => q.type === 'fill');

@@ -246,7 +246,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题，图 T1.5 中 $V_{CC} = 15\\text{ V}$，$V_{BB} = 2\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$。若要求晶体管刚好达到临界饱和状态（取 $U_{CES} \\approx 0.7\\text{ V}$），基极电阻 $R_b$ 应调为多少（单位：$\\text{k}\\Omega$，保留一位或两位小数）？",
+    "stem": "在图 T1.5 中，$V_{CC} = 15\\text{ V}$，$V_{BB} = 2\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$。若要求晶体管刚好达到临界饱和状态（取 $U_{CES} \\approx 0.7\\text{ V}$），基极电阻 $R_b$ 应调为多少（单位：$\\text{k}\\Omega$，保留一位或两位小数）？",
     "images": [
       "assets/circuits/t1_5.png"
     ],
@@ -389,7 +389,7 @@
       "增大为原来的 $2$ 倍"
     ],
     "answer": 2,
-    "explanation": "无论结型场效应管还是增强型/耗尽型 MOS 管，恒流区转移特性均呈平方律关系 $i_D = K(u_{GS} - U_{\\text{th}})^2$，对其求导得低频跨导 $g_m = \\frac{\\mathrm{d}i_D}{\\mathrm{d}u_{GS}} = 2\\sqrt{K I_D} \\propto \\sqrt{I_D}$。因此 $I_D$ 变为原来的 $2$ 倍时，$g_m$ 增大为原来的 $\\sqrt{2}$ 倍。",
+    "explanation": "无论结型场效应管还是增强型/耗尽型 MOS 管，恒流区转移特性均呈平方律关系（增强型 MOS 管为 $i_D = K(u_{GS} - U_{\\text{th}})^2$，结型场效应管与耗尽型 MOS 管用夹断电压 $U_{GS(\\text{off})}$ 表示为 $i_D = I_{DSS}(1 - u_{GS}/U_{GS(\\text{off})})^2$），对其求导均可化为 $g_m = \\frac{\\mathrm{d}i_D}{\\mathrm{d}u_{GS}} \\propto \\sqrt{I_D}$。因此 $I_D$ 变为原来的 $2$ 倍时，$g_m$ 增大为原来的 $\\sqrt{2}$ 倍。",
     "keyFormula": "$g_m = \\frac{\\Delta i_D}{\\Delta u_{GS}} \\propto \\sqrt{I_D}$"
   },
   {
@@ -545,7 +545,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P1.4），已知静态电流 $I_D = 2.6\\text{ mA}$，常温下热电压 $U_T \\approx 26\\text{ mV}$，求二极管在该静态工作点处的交流动态电阻 $r_d$（单位：$\\Omega$）。",
+    "stem": "在图 P1.4 中，已知静态电流 $I_D = 2.6\\text{ mA}$，常温下热电压 $U_T \\approx 26\\text{ mV}$，求二极管在该静态工作点处的交流动态电阻 $r_d$（单位：$\\Omega$）。",
     "images": [
       "assets/circuits/p1_4.png"
     ],
@@ -800,7 +800,7 @@
     "images": [
       "assets/circuits/p1_10.png"
     ],
-    "imageCaption": "图 P1.10 晶体管工作状态判别电路",
+    "imageCaption": "图 P1.10 晶体管工作状态判别电路（可调直流电源标作 $u_I$）",
     "answer": {
       "display": "0.24 mA",
       "unit": "mA",
@@ -824,11 +824,11 @@
     "variantTag": "大题改单选",
     "type": "single",
     "difficulty": 1,
-    "stem": "在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$），当输入直流电压 $V_{BB} = 0\\text{ V}$ 时，晶体管的工作状态和输出电压 $u_O$ 分别为（ ）。",
+    "stem": "在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$），当输入直流电压 $V_{BB} = 0\\text{ V}$（图中可调直流电源标作 $u_I$）时，晶体管的工作状态和输出电压 $u_O$ 分别为（ ）。",
     "images": [
       "assets/circuits/p1_10.png"
     ],
-    "imageCaption": "图 P1.10 晶体管工作状态判别电路",
+    "imageCaption": "图 P1.10 晶体管工作状态判别电路（可调直流电源标作 $u_I$）",
     "options": [
       "截止区，$u_O = 12\\text{ V}$",
       "放大区，$u_O = 6\\text{ V}$",
@@ -848,11 +848,11 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$），当 $V_{BB} = 1\\text{ V}$ 时，求输出电压 $u_O$（单位：$\\text{V}$）。",
+    "stem": "在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$），当 $V_{BB} = 1\\text{ V}$（图中可调直流电源标作 $u_I$）时，求输出电压 $u_O$（单位：$\\text{V}$）。",
     "images": [
       "assets/circuits/p1_10.png"
     ],
-    "imageCaption": "图 P1.10 晶体管工作状态判别电路",
+    "imageCaption": "图 P1.10 晶体管工作状态判别电路（可调直流电源标作 $u_I$）",
     "answer": {
       "display": "9 V",
       "unit": "V",
@@ -876,11 +876,11 @@
     "variantTag": "大题改单选",
     "type": "single",
     "difficulty": 2,
-    "stem": "在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$），当 $V_{BB} = 3\\text{ V}$ 时，晶体管的工作状态及输出电压 $u_O$ 分别为（ ）。",
+    "stem": "在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$），当 $V_{BB} = 3\\text{ V}$（图中可调直流电源标作 $u_I$）时，晶体管的工作状态及输出电压 $u_O$ 分别为（ ）。",
     "images": [
       "assets/circuits/p1_10.png"
     ],
-    "imageCaption": "图 P1.10 晶体管工作状态判别电路",
+    "imageCaption": "图 P1.10 晶体管工作状态判别电路（可调直流电源标作 $u_I$）",
     "options": [
       "放大区，$u_O = -11\\text{ V}$",
       "饱和区，$u_O = U_{CES} \\approx 0\\text{ V}$（或 $0.3\\text{ V}$）",
@@ -900,11 +900,11 @@
     "variantTag": "参数变式",
     "type": "fill",
     "difficulty": 3,
-    "stem": "参数变式：在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$，忽略 $U_{CES}$），欲使晶体管刚好进入临界饱和状态，所需的最小输入电压 $V_{BB}$ 为多少（单位：$\\text{V}$）？",
+    "stem": "参数变式：在图 P1.10 电路中（$V_{CC} = 12\\text{ V}$，$R_c = 1\\text{ k}\\Omega$，$R_b = 5\\text{ k}\\Omega$，$U_{BE} = 0.7\\text{ V}$，$\\beta = 50$，忽略 $U_{CES}$），欲使晶体管刚好进入临界饱和状态，所需的最小输入电压 $V_{BB}$（图中可调直流电源标作 $u_I$）为多少（单位：$\\text{V}$）？",
     "images": [
       "assets/circuits/p1_10.png"
     ],
-    "imageCaption": "图 P1.10 晶体管工作状态判别电路",
+    "imageCaption": "图 P1.10 晶体管工作状态判别电路（可调直流电源标作 $u_I$）",
     "answer": {
       "display": "1.9 V",
       "unit": "V",
@@ -928,11 +928,11 @@
     "variantTag": "概念辨析",
     "type": "judge",
     "difficulty": 2,
-    "stem": "判断：在图 P1.10 电路中，当 $V_{BB} = 3\\text{ V}$ 时管子已处于深度饱和状态；此时若将管子更换为 $\\beta = 100$ 的同型号硅管，集电极电流 $I_C$ 将增大一倍，输出电压 $u_O$ 会变为负值。",
+    "stem": "判断：在图 P1.10 电路中，当 $V_{BB} = 3\\text{ V}$（图中可调直流电源标作 $u_I$）时管子已处于深度饱和状态；此时若将管子更换为 $\\beta = 100$ 的同型号硅管，集电极电流 $I_C$ 将增大一倍，输出电压 $u_O$ 会变为负值。",
     "images": [
       "assets/circuits/p1_10.png"
     ],
-    "imageCaption": "图 P1.10 晶体管工作状态判别电路",
+    "imageCaption": "图 P1.10 晶体管工作状态判别电路（可调直流电源标作 $u_I$）",
     "answer": false,
     "explanation": "错误。晶体管进入饱和区后失去电流放大控制能力，$I_C$ 不再等于 $\\beta I_B$，而是完全由外电路决定：$I_{CS} \\approx \\frac{V_{CC} - U_{CES}}{R_c}$，输出电压钳位在 $U_{CES} > 0$，绝不会随 $\\beta$ 增大而变为负值。",
     "keyFormula": "$\\text{饱和区：} I_{CS} \\approx \\frac{V_{CC} - U_{CES}}{R_c} \\text{（与 } \\beta \\text{ 无关）}$"
@@ -1026,7 +1026,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.4），当集电极直接接入 $R_L = 3\\text{ k}\\Omega$ 后，已知 $I_{BQ} = 20\\ \\mu\\text{A}$，$I_{CQ} = 2\\text{ mA}$，求此时新的静态管压降 $U_{CEQ}$（单位：$\\text{V}$）。",
+    "stem": "在图 P2.4 中（$V_{CC} = 12\\text{ V}$，$R_c = 3\\text{ k}\\Omega$），当集电极直接接入 $R_L = 3\\text{ k}\\Omega$ 后，已知 $I_{BQ} = 20\\ \\mu\\text{A}$，$I_{CQ} = 2\\text{ mA}$，求此时新的静态管压降 $U_{CEQ}$（单位：$\\text{V}$）。",
     "images": [
       "assets/circuits/p2_4.png"
     ],
@@ -1152,7 +1152,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.6），已知正常情况下 $I_B = 11.6\\ \\mu\\text{A}$，$\\beta = 120$，$V_{CC} = 15\\text{ V}$，$R_c = 5.1\\text{ k}\\Omega$，求静态集电极电位 $U_C$（单位：$\\text{V}$，保留一位小数）。",
+    "stem": "在图 P2.6 中，已知正常情况下 $I_B = 11.6\\ \\mu\\text{A}$，$\\beta = 120$，$V_{CC} = 15\\text{ V}$，$R_c = 5.1\\text{ k}\\Omega$，求静态集电极电位 $U_C$（单位：$\\text{V}$，保留一位小数）。",
     "images": [
       "assets/circuits/p2_6.png"
     ],
@@ -1327,7 +1327,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.7），已知 $I_{BQ} = 22\\ \\mu\\text{A}$，$\\beta = 80$，$r_{bb'} = 100\\ \\Omega$，常温 $U_T = 26\\text{ mV}$，求晶体管微变等效输入电阻 $r_{be}$（单位：$\\text{k}\\Omega$，保留一位小数）。",
+    "stem": "在图 P2.7 中，已知 $I_{BQ} = 22\\ \\mu\\text{A}$，$\\beta = 80$，$r_{bb'} = 100\\ \\Omega$，常温 $U_T = 26\\text{ mV}$，求晶体管微变等效输入电阻 $r_{be}$（单位：$\\text{k}\\Omega$，保留一位小数）。",
     "images": [
       "assets/circuits/p2_7.png"
     ],
@@ -1341,7 +1341,9 @@
         "1.3",
         "1.30",
         "1.3kΩ",
-        "1300"
+        "1.3kohm",
+        "1300Ω",
+        "1300ohm"
       ]
     },
     "explanation": "静态集电极电流 $I_{CQ} = \\beta I_{BQ} = 80 \\times 22\\ \\mu\\text{A} = 1.76\\text{ mA}$，$I_{EQ} \\approx I_{CQ} = 1.76\\text{ mA}$。代入 $r_{be}$ 公式：\n$$r_{be} = r_{bb'} + (1 + \\beta)\\frac{U_T}{I_{EQ}} = 100 + 81 \\times \\frac{26}{1.76} \\approx 100 + 1197 = 1297\\ \\Omega \\approx 1.3\\text{ k}\\Omega$$",
@@ -1436,7 +1438,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.7），当直接接入负载电阻 $R_L = 3\\text{ k}\\Omega$ 后（$\\beta = 80$，$R_c = 5\\text{ k}\\Omega$，$r_{be} = 1.3\\text{ k}\\Omega$），求带载电压放大倍数 $\\dot{A}_u$（注意正负号，取整数）。",
+    "stem": "在图 P2.7 中，当直接接入负载电阻 $R_L = 3\\text{ k}\\Omega$ 后（$\\beta = 80$，$R_c = 5\\text{ k}\\Omega$，$r_{be} = 1.3\\text{ k}\\Omega$），求带载电压放大倍数 $\\dot{A}_u$（注意正负号，取整数）。",
     "images": [
       "assets/circuits/p2_7.png"
     ],
@@ -1516,7 +1518,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.12），已知 $V_{CC} = 15\\text{ V}$，$R_e = 3\\text{ k}\\Omega$，$I_{EQ} \\approx 2.6\\text{ mA}$，求静态管压降 $U_{CEQ}$（单位：$\\text{V}$，保留一位小数）。",
+    "stem": "在图 P2.12 中，已知 $V_{CC} = 15\\text{ V}$，$R_e = 3\\text{ k}\\Omega$，$I_{EQ} \\approx 2.6\\text{ mA}$，求静态管压降 $U_{CEQ}$（单位：$\\text{V}$，保留一位小数）。",
     "images": [
       "assets/circuits/p2_12.png"
     ],
@@ -1607,19 +1609,20 @@
     ],
     "imageCaption": "图 P2.12 共集放大电路（射极跟随器）",
     "answer": {
-      "display": "37 Ω",
+      "display": "36 Ω",
       "unit": "Ω",
-      "numValue": 37,
+      "numValue": 36,
       "tolerance": 1.5,
       "aliases": [
-        "37",
-        "36.8",
+        "36",
+        "36.3",
         "36.4",
-        "37Ω",
-        "37ohm"
+        "36Ω",
+        "36ohm",
+        "37"
       ]
     },
-    "explanation": "共集电路输出电阻公式为 $R_o = R_e \\parallel \\frac{r_{be} + R'_s}{1 + \\beta}$，其中 $R'_s = R_b \\parallel R_s = 200 \\parallel 2 \\approx 1.98\\text{ k}\\Omega$。\n$$\\frac{r_{be} + R'_s}{1 + \\beta} = \\frac{1000 + 1980}{81} \\approx 36.8\\ \\Omega$$\n与 $R_e = 3000\\ \\Omega$ 并联得 $R_o = 3000 \\parallel 36.8 \\approx 36.4\\ \\Omega \\approx 37\\ \\Omega$。",
+    "explanation": "共集电路输出电阻公式为 $R_o = R_e \\parallel \\frac{r_{be} + R'_s}{1 + \\beta}$，其中 $R'_s = R_b \\parallel R_s = 200 \\parallel 2 \\approx 1.98\\text{ k}\\Omega$。\n$$\\frac{r_{be} + R'_s}{1 + \\beta} = \\frac{1000 + 1980.2}{81} \\approx 36.79\\ \\Omega$$\n与 $R_e = 3000\\ \\Omega$ 并联得 $R_o = 3000 \\parallel 36.79 \\approx 36.35\\ \\Omega \\approx 36\\ \\Omega$（注：教材 p.513 忽略 $R_b$ 与 $R_e$ 近似得 $(1000 + 2000)/81 \\approx 37\\ \\Omega$）。",
     "keyFormula": "$R_o = R_e \\parallel \\frac{r_{be} + (R_b \\parallel R_s)}{1 + \\beta}$"
   },
   {
@@ -1707,7 +1710,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.16），已知该 MOS 管转移特性方程为 $i_D = (u_{GS} - 2)^2\\text{ mA}$，静态工作点 $U_{GSQ} = 3\\text{ V}$，求该工作点处的低频跨导 $g_m$（单位：$\\text{mS}$）。",
+    "stem": "在图 P2.16 中，已知该 MOS 管转移特性方程为 $i_D = (u_{GS} - 2)^2\\text{ mA}$，静态工作点 $U_{GSQ} = 3\\text{ V}$，求该工作点处的低频跨导 $g_m$（单位：$\\text{mS}$）。",
     "images": [
       "assets/circuits/p2_16.png"
     ],
@@ -1735,7 +1738,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "接上题（图 P2.16），已知 $g_m = 2\\text{ mS}$，$R_d = 10\\text{ k}\\Omega$，求空载时的电压放大倍数 $\\dot{A}_u$（注意正负号）。",
+    "stem": "在图 P2.16 中，已知 $g_m = 2\\text{ mS}$，$R_d = 10\\text{ k}\\Omega$，求空载时的电压放大倍数 $\\dot{A}_u$（注意正负号）。",
     "images": [
       "assets/circuits/p2_16.png"
     ],
@@ -1818,9 +1821,9 @@
       "assets/circuits/p2_16.png"
     ],
     "imageCaption": "图 P2.16 N 沟道增强型 MOS 管共源放大电路",
-    "answer": true,
-    "explanation": "正确。MOS 管栅极与沟道间有二氧化硅绝缘层，栅极交流输入电阻几乎无穷大，因此图 P2.16 电路的输入电阻就是偏置电阻 $R_g = 10\\text{ M}\\Omega$。",
-    "keyFormula": "$R_i = R_g = 10\\text{ M}\\Omega$"
+    "answer": false,
+    "explanation": "错误。在图 P2.16(a) 中，$R_g = 10\\text{ M}\\Omega$ 是**串联**在输入电压源与绝缘栅极之间（而非并联在栅极与地之间）。由于 MOS 管栅极与沟道间有二氧化硅绝缘层，$r_{gs} \\to \\infty$，因此该电路的输入电阻 $R_i = R_g + r_{gs} \\to \\infty$（远高于 $10\\text{ M}\\Omega$）；只有当 $R_g$ 接在栅极与地之间（分流偏置）时，才有 $R_i = R_g$。",
+    "keyFormula": "$R_g \\text{ 与绝缘栅极串联} \\Rightarrow R_i = R_g + r_{gs} \\to \\infty$"
   },
   {
     "id": "c2-q35",
@@ -1949,6 +1952,10 @@
     "type": "single",
     "difficulty": 2,
     "stem": "若用两只电流放大系数分别为 $\\beta_1 = 50$、$\\beta_2 = 80$ 的双极型晶体管正确组成复合管（如标准达林顿管或图 P2.18(c)），则该复合管的等效电流放大系数 $\\beta$ 约为（ ）。",
+    "images": [
+      "assets/circuits/p2_18.png"
+    ],
+    "imageCaption": "图 P2.18 复合管连接方式判别（a）~（g）",
     "options": [
       "$65$",
       "$130$",

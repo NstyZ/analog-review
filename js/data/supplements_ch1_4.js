@@ -75,7 +75,7 @@
       importance: 3,
       prompt: "现有四个基本共射放大电路如图 P2.1(a)、(b)、(c)、(d) 所示，它们均存在接线错误而不能正常放大交流信号。试逐一指出各图中的错误，并说明应如何改正。",
       images: ["assets/circuits/p2_1.png"],
-      solution: "放大电路正常工作的三大前提：① 直流偏置使发射结正偏、集电结反偏；② 输入交流信号能有效加到基极-发射极之间（不被直流电源短路）；③ 集电极变化电流能转化为交流输出电压（输出端不被电源交流短路）且电解电容极性正确。\n\n1. 图 P2.1(a)（NPN 管）：\n- 错误：集电极电源极性接反（接了 $-V_{CC}$，使集电结正偏，无法放大）。\n- 改正：将集电极电源 **$-V_{CC}$ 改为 $+V_{CC}$**。\n\n2. 图 P2.1(b)（NPN 管）：\n- 错误：基极直接与 $+V_{CC}$ 相连，缺少基极偏置电阻 $R_b$（会导致基极电流过大烧毁发射结，且交流输入信号 $u_I$ 被 $+V_{CC}$ 对地交流短路）。\n- 改正：在 **$+V_{CC}$ 与基极之间串入基极偏置电阻 $R_b$**。\n\n3. 图 P2.1(c)（PNP 管）：\n- 错误 ①：$V_{BB}$ 上正下负，对 PNP 管使发射结反偏截止；\n- 错误 ②：交流信号源 $u_I$ 直接并联在基极与地之间，缺少耦合电容，其直流内阻会将基极直流电位短路到地。\n- 改正：**将 $V_{BB}$ 极性反接（上负下正）**，并在 **$u_I$ 与基极之间串入输入耦合电容 $C_1$**（若用电解电容应左正右负；亦可将 $u_I$ 串入 $R_b$ 与 $V_{BB}$ 支路）。\n\n4. 图 P2.1(d)（PNP 管）：\n- 错误 ①：集电极直接接 $-V_{CC}$，缺少集电极电阻 $R_c$，输出端交流对地短路，$u_O = 0$；\n- 错误 ②：基极直接接直流电源 $V_{BB}$，缺少基极电阻 $R_b$，交流输入信号被 $V_{BB}$ 对地短路；\n- 错误 ③：输入电解电容 $C_1$ 极性接反（PNP 基极直流电位 $U_{BQ} < 0$，低于左侧地电位，$C_1$ 应左正右负；注：输出电容右侧标 `+` 已符合 $0 > U_{CQ}$，极性正确）。\n- 改正：**集电极与 $-V_{CC}$ 间串入 $R_c$，基极与 $V_{BB}$ 间串入 $R_b$，并将 $C_1$ 极性反接为左正右负**。",
+      solution: "放大电路正常工作的三大前提：① 直流偏置使发射结正偏、集电结反偏；② 输入交流信号能有效加到基极-发射极之间（不被直流电源短路）；③ 集电极变化电流能转化为交流输出电压（输出端不被电源交流短路）且电解电容极性正确。\n\n1. 图 P2.1(a)（NPN 管）：\n- 错误：集电极电源极性接反（接了 $-V_{CC}$，使集电结正偏，无法放大）。\n- 改正：将集电极电源 **$-V_{CC}$ 改为 $+V_{CC}$**。\n\n2. 图 P2.1(b)（NPN 管）：\n- 错误：基极直接与 $+V_{CC}$ 相连，缺少基极偏置电阻 $R_b$（会导致基极电流过大烧毁发射结，且交流输入信号 $u_I$ 被 $+V_{CC}$ 对地交流短路）。\n- 改正：在 **$+V_{CC}$ 与基极之间串入基极偏置电阻 $R_b$**。\n\n3. 图 P2.1(c)（PNP 管）：\n- 错误 ①：$V_{BB}$ 上正下负，对 PNP 管使发射结反偏截止；\n- 错误 ②：交流信号源 $u_I$ 直接并联在基极与地之间，缺少耦合电容，其直流内阻会将基极直流电位短路到地。\n- 改正：**将 $V_{BB}$ 极性反接（上负下正）**，并在 **$u_I$ 与基极之间串入输入耦合电容 $C_1$**（若用电解电容应左正右负；亦可将 $u_I$ 串入 $R_b$ 与 $V_{BB}$ 支路）。\n\n4. 图 P2.1(d)（PNP 管）：\n- 错误 ①：集电极直接接 $-V_{CC}$，缺少集电极电阻 $R_c$，输出端交流对地短路，$u_O = 0$；\n- 错误 ②：基极直接接直流电源 $V_{BB}$，缺少基极电阻 $R_b$，交流输入信号被 $V_{BB}$ 对地短路；\n- 错误 ③：输入电解电容 $C_1$ 极性接反（PNP 基极直流电位 $U_{BQ} < 0$，低于左侧地电位，$C_1$ 应左正右负；注：输出电容右侧标“+”已符合 $0 > U_{CQ}$，极性正确）。\n- 改正：**集电极与 $-V_{CC}$ 间串入 $R_c$，基极与 $V_{BB}$ 间串入 $R_b$，并将 $C_1$ 极性反接为左正右负**。",
       pitfall: "检查图 P2.1(d) 时最容易忽略两处细节：① $V_{BB}$ 本身是上负下正，对 PNP 管极性是对的，错在缺 $R_b$；② 输出电解电容右正左负对 $-V_{CC}$ 供电的 PNP 管恰好是正确的，接反的只有 $C_1$！"
     },
     {
@@ -140,7 +140,7 @@
       isHomeworkCore: false,
       title: "带调零电位器的长尾式双端输出差分放大电路静态与动态计算",
       importance: 3,
-      prompt: "长尾式差分放大电路如图 P3.5 所示，已知 $V_{CC} = 12\\text{ V}$，$V_{EE} = -6\\text{ V}$，$R_c = 10\\text{ k}\\Omega$，$R_e = 5.1\\text{ k}\\Omega$，调零电位器 $R_w = 100\\ \\Omega$ 且滑动端位于中点。晶体管 $T_1$、$T_2$ 对称，$\\beta = 100$，$r_{bb'} = 100\\ \\Omega$，$U_{BEQ} = 0.7\\text{ V}$。试求：\n(1) 静态发射极电流 $I_{EQ}$ 及晶体管输入电阻 $r_{be}$；\n(2) 差模电压放大倍数 $A_d$ 和差模输入电阻 $R_i$。",
+      prompt: "长尾式差分放大电路如图 P3.5 所示，已知 $V_{CC} = 12\\text{ V}$，$-V_{EE} = -6\\text{ V}$（即 $V_{EE} = 6\\text{ V}$），$R_c = 10\\text{ k}\\Omega$，$R_e = 5.1\\text{ k}\\Omega$，调零电位器 $R_w = 100\\ \\Omega$ 且滑动端位于中点。晶体管 $T_1$、$T_2$ 对称，$\\beta = 100$，$r_{bb'} = 100\\ \\Omega$，$U_{BEQ} = 0.7\\text{ V}$。试求：\n(1) 静态发射极电流 $I_{EQ}$ 及晶体管输入电阻 $r_{be}$；\n(2) 差模电压放大倍数 $A_d$ 和差模输入电阻 $R_i$。",
       images: ["assets/circuits/p3_5.png"],
       solution: "(1) 静态工作点与 $r_{be}$：\n令输入信号 $u_I = 0$（两管基极直流接地），电位器 $R_w$ 在中点，每侧串联 $R_w / 2 = 50\\ \\Omega$，流过 $R_e$ 的总电流为 $2I_{EQ}$。由单侧基-射-尾电阻直流通路列 KVL：\n$$U_{BEQ} + I_{EQ}\\frac{R_w}{2} + 2I_{EQ}R_e = V_{EE}$$\n$$I_{EQ} = \\frac{V_{EE} - U_{BEQ}}{\\frac{R_w}{2} + 2R_e} = \\frac{6 - 0.7}{0.05 + 2 \\times 5.1} = \\frac{5.3}{10.25\\text{ k}\\Omega} \\approx 0.517\\text{ mA}$$\n晶体管微变输入电阻：\n$$r_{be} = r_{bb'} + (1 + \\beta)\\frac{U_T}{I_{EQ}} = 100 + 101 \\times \\frac{26}{0.517} \\approx 5.18\\text{ k}\\Omega$$\n\n(2) 差模增益 $A_d$ 与差模输入电阻 $R_i$：\n在纯差模输入下，电路完全对称，$R_w$ 的中点（滑动端）为**交流地**，$R_e$ 对差模信号无影响；但每侧发射极各串有未旁路电阻 $R_w / 2 = 50\\ \\Omega$。\n画差模半电路（双端输出时 $A_d$ 等于单边半电路共射增益）：\n$$A_d = -\\frac{\\beta R_c}{r_{be} + (1 + \\beta)\\frac{R_w}{2}} = -\\frac{100 \\times 10}{5.18 + 101 \\times 0.05} = -\\frac{1000}{5.18 + 5.05} \\approx -97.8 \\approx -98$$\n差模输入电阻为两侧半电路输入电阻之和：\n$$R_i = 2\\left[r_{be} + (1 + \\beta)\\frac{R_w}{2}\\right] = 2 \\times (5.18 + 5.05) \\approx 20.5\\text{ k}\\Omega$$",
       pitfall: "三大高频丢分点：① 算 $I_{EQ}$ 时把 $2R_e$ 漏乘 2；② 算 $A_d$ 时忘记 $R_w/2$ 要乘以 $(1 + \\beta)$（$50\\ \\Omega$ 看似很小，乘以 $101$ 后高达 $5.05\\text{ k}\\Omega$，与 $r_{be}$ 几乎一样大，令 $|A_d|$ 直接减半！）；③ 算 $R_i$ 时漏乘前面的系数 $2$。"
@@ -157,7 +157,7 @@
       importance: 3,
       prompt: "单管共射放大电路如图 T4.2 所示，已知 $V_{CC} = 12\\text{ V}$，$R_b = 500\\text{ k}\\Omega$，$R_c = 5\\text{ k}\\Omega$，$R_s = 1\\text{ k}\\Omega$，$C = 5\\ \\mu\\text{F}$；晶体管参数为 $U_{BEQ} = 0.7\\text{ V}$，$\\beta_0 = 80$，$r_{bb'} = 100\\ \\Omega$，$C_\\mu = 4\\text{ pF}$，$f_T = 50\\text{ MHz}$。试求：\n(1) 中频源电压放大倍数 $\\dot{A}_{usm}$ 及其分贝值 $20\\lg|\\dot{A}_{usm}|$；\n(2) 混合 $\\pi$ 模型参数 $C_\\pi$ 与折合到输入端的密勒等效电容 $C'_\\pi$；\n(3) 电路的下限截止频率 $f_L$ 与上限截止频率 $f_H$。",
       images: ["assets/circuits/t4_2.png"],
-      solution: "(1) 静态工作点与中频源电压增益：\n$$I_{BQ} = \\frac{V_{CC} - U_{BEQ}}{R_b} = \\frac{12 - 0.7}{500\\text{ k}\\Omega} = 22.6\\ \\mu\\text{A}, \\quad I_{EQ} = (1 + \\beta_0)I_{BQ} \\approx 1.83\\text{ mA}$$\n$$r_{b'e} = (1 + \\beta_0)\\frac{U_T}{I_{EQ}} = 81 \\times \\frac{26}{1.83} \\approx 1.15\\text{ k}\\Omega, \\quad r_{be} = r_{bb'} + r_{b'e} \\approx 1.25\\text{ k}\\Omega$$\n$$R_i = R_b \\parallel r_{be} \\approx 1.25\\text{ k}\\Omega$$\n$$\\dot{A}_{usm} = -\\frac{R_i}{R_s + R_i} \\cdot \\frac{\\beta_0 R_c}{r_{be}} = -\\frac{1.25}{1 + 1.25} \\times \\frac{80 \\times 5}{1.25} \\approx -178$$\n分贝值：\n$$20\\lg|\\dot{A}_{usm}| = 20\\lg(178) \\approx 45\\text{ dB}$$\n\n(2) 结电容 $C_\\pi$ 与密勒等效电容 $C'_\\pi$：\n$$g_m = \\frac{\\beta_0}{r_{b'e}} \\approx 69.5\\text{ mS}\\quad (\\text{按 } I_{EQ} \\approx 1.8\\text{ mA 取整估算约 } 68.4\\text{ mS})$$\n$$C_\\pi = \\frac{g_m}{2\\pi f_T} - C_\\mu \\approx 214 \\sim 217\\text{ pF}\\quad (\\text{官方参考值 } 214\\text{ pF})$$\n$$C'_\\pi = C_\\pi + (1 + g_m R_c)C_\\mu \\approx 214 + (1 + 69.2 \\times 5) \\times 4 \\approx 1602\\text{ pF}$$\n\n(3) 下限频率 $f_L$ 与上限频率 $f_H$：\n- 低频段仅有输入耦合电容 $C$ 起作用：\n$$f_L = \\frac{1}{2\\pi (R_s + R_i) C} = \\frac{1}{2\\pi (1 + 1.25)\\times 10^3 \\times 5\\times 10^{-6}} \\approx 14.2\\text{ Hz} \\approx 14\\text{ Hz}$$\n- 高频段 $C'_\\pi$ 两端看到的等效电阻为：\n$$R' = r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s) \\approx 1.15\\text{ k}\\Omega \\parallel (0.1 + 1)\\text{ k}\\Omega \\approx 562\\ \\Omega$$\n$$f_H = \\frac{1}{2\\pi R' C'_\\pi} \\approx \\frac{1}{2\\pi \\times 562 \\times 1602 \\times 10^{-12}} \\approx 175\\text{ kHz}$$",
+      solution: "(1) 静态工作点与中频源电压增益：\n$$I_{BQ} = \\frac{V_{CC} - U_{BEQ}}{R_b} = \\frac{12 - 0.7}{500\\text{ k}\\Omega} = 22.6\\ \\mu\\text{A}, \\quad I_{EQ} = (1 + \\beta_0)I_{BQ} \\approx 1.83\\text{ mA}$$\n$$r_{b'e} = (1 + \\beta_0)\\frac{U_T}{I_{EQ}} = 81 \\times \\frac{26}{1.83} \\approx 1.15\\text{ k}\\Omega, \\quad r_{be} = r_{bb'} + r_{b'e} \\approx 1.25\\text{ k}\\Omega$$\n$$R_i = R_b \\parallel r_{be} \\approx 1.25\\text{ k}\\Omega$$\n$$\\dot{A}_{usm} = -\\frac{R_i}{R_s + R_i} \\cdot \\frac{\\beta_0 R_c}{r_{be}} = -\\frac{1.25}{1 + 1.25} \\times \\frac{80 \\times 5}{1.25} \\approx -178$$\n分贝值：\n$$20\\lg|\\dot{A}_{usm}| = 20\\lg(178) \\approx 45\\text{ dB}$$\n\n(2) 结电容 $C_\\pi$ 与密勒等效电容 $C'_\\pi$：\n$$g_m = \\frac{\\beta_0}{r_{b'e}} \\approx 69.5\\text{ mS}\\quad (\\text{若按教材 } g_m = \\frac{I_{EQ}}{U_T} \\approx \\frac{1.8\\text{ mA}}{26\\text{ mV}} \\approx 69.2\\text{ mS})$$\n$$C_\\pi = \\frac{g_m}{2\\pi f_T} - C_\\mu \\approx 214 \\sim 217\\text{ pF}\\quad (\\text{官方参考值 } 214\\text{ pF})$$\n$$C'_\\pi = C_\\pi + (1 + g_m R_c)C_\\mu \\approx 214 + (1 + 69.2 \\times 5) \\times 4 \\approx 1602\\text{ pF}\\quad (\\text{采用 } g_m = I_{EQ}/U_T \\approx 69.2\\text{ mS})$$\n\n(3) 下限频率 $f_L$ 与上限频率 $f_H$：\n- 低频段仅有输入耦合电容 $C$ 起作用：\n$$f_L = \\frac{1}{2\\pi (R_s + R_i) C} = \\frac{1}{2\\pi (1 + 1.25)\\times 10^3 \\times 5\\times 10^{-6}} \\approx 14.2\\text{ Hz} \\approx 14\\text{ Hz}$$\n- 高频段 $C'_\\pi$ 两端看到的等效电阻为：\n$$R' = r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s) \\approx 1.15\\text{ k}\\Omega \\parallel (0.1 + 1)\\text{ k}\\Omega \\approx 562\\ \\Omega$$\n$$f_H = \\frac{1}{2\\pi R' C'_\\pi} \\approx \\frac{1}{2\\pi \\times 562 \\times 1602 \\times 10^{-12}} \\approx 176.8\\text{ kHz}\\quad (\\text{教材 p.514 取整约为 } 175\\text{ kHz})$$",
       pitfall: "密勒效应威力惊人：本题 $C_\\mu$ 仅 $4\\text{ pF}$，但因 $g_m R_c \\approx 346$，折合到输入端竟暴增为约 $1388\\text{ pF}$（远大于 $C_\\pi \\approx 214\\text{ pF}$），成为限制 $f_H$ 的绝对主力！另外高频等效电阻中切记用 $r_{b'e}$ 与 $(r_{bb'} + R_b \\parallel R_s)$ 并联，而非把 $r_{bb'}$ 留在右侧。"
     },
     {
@@ -194,12 +194,12 @@
       images: ["assets/circuits/t1_3.png"],
       imageCaption: "图 T1.3 六个二极管直流电路（$U_D = 0.7\\text{ V}$）",
       options: [
-        "$U_{O1} = 1.3\\text{ V},\\; U_{O2} = 0\\text{ V}$",
+        "$U_{O1} = 0.7\\text{ V},\\; U_{O2} = 2\\text{ V}$",
         "$U_{O1} = 2\\text{ V},\\; U_{O2} = 0\\text{ V}$",
         "$U_{O1} = 1.3\\text{ V},\\; U_{O2} = -1.3\\text{ V}$",
-        "$U_{O1} = 0.7\\text{ V},\\; U_{O2} = 2\\text{ V}$"
+        "$U_{O1} = 1.3\\text{ V},\\; U_{O2} = 0\\text{ V}$"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "在 $U_{O1}$ 电路中，$+2\\text{ V}$ 电源正偏加在二极管阳极，D 导通且压降为 $0.7\\text{ V}$，故电阻 $R$ 上电压 $U_{O1} = 2 - 0.7 = 1.3\\text{ V}$；在 $U_{O2}$ 电路中，D 反接处于截止状态，回路无电流，故 $U_{O2} = 0\\text{ V}$。",
       keyFormula: "$U_{O1} = 2 - U_D = 1.3\\text{ V},\\; U_{O2} = 0\\text{ V}$"
     },
@@ -223,7 +223,7 @@
         aliases: ["-1.3", "-1.3V", "-1.30"]
       },
       explanation: "先断开二极管 D，其阳极经电阻 $R$ 接左支路 $+2\\text{ V}$，阴极接右支路 $-2\\text{ V}$（电池上负下正），开路正向压差 $U_{\\text{开}} = 2 - (-2) = 4\\text{ V} > 0.7\\text{ V}$，故 D 导通。导通后输出端电位被右支路钳位为 $U_{O3} = -2 + 0.7 = -1.3\\text{ V}$。",
-      keyFormula: "$U_{O3} = -2\\text{ V} + U_D = -1.3\\text{ V}$"
+      keyFormula: "$U_{O3} = -2\\text{ V} + U_D$"
     },
     {
       id: "s1-q03",
@@ -299,13 +299,13 @@
       stem: "测得三只增强型 MOS 管参数及对地电位如下：$T_1$（$U_{GS(\\text{th})}=4\\text{ V}, U_S=-5\\text{ V}, U_G=1\\text{ V}, U_D=3\\text{ V}$）；$T_2$（$U_{GS(\\text{th})}=-4\\text{ V}, U_S=3\\text{ V}, U_G=3\\text{ V}, U_D=10\\text{ V}$）；$T_3$（$U_{GS(\\text{th})}=-4\\text{ V}, U_S=6\\text{ V}, U_G=0\\text{ V}, U_D=5\\text{ V}$）。则 $T_1$、$T_2$、$T_3$ 依次工作在（ ）。",
       options: [
         "可变电阻区、截止区、恒流区",
-        "恒流区、截止区、可变电阻区",
         "恒流区、恒流区、可变电阻区",
+        "恒流区、截止区、可变电阻区",
         "截止区、可变电阻区、恒流区"
       ],
-      answer: 1,
+      answer: 2,
       explanation: "$T_1$ 为 N 沟道增强型：$U_{GS}=6\\text{ V}>4\\text{ V}$，$U_{DS}=8\\text{ V}>U_{GS}-U_{GS(\\text{th})}=2\\text{ V}$，恒流区；$T_2$ 为 P 沟道增强型：$U_{GS}=0\\text{ V}>-4\\text{ V}$，未导通，截止区；$T_3$ 为 P 沟道增强型：$U_{GS}=-6\\text{ V}<-4\\text{ V}$，$U_{DS}=-1\\text{ V}$，$|U_{DS}|=1\\text{ V}<|U_{GS}-U_{GS(\\text{th})}|=2\\text{ V}$，可变电阻区。",
-      keyFormula: "$T_1\\text{：恒流区}，T_2\\text{：截止区}，T_3\\text{：可变电阻区}$"
+      keyFormula: "$T_1\\text{：恒流区}$，$T_2\\text{：截止区}$，$T_3\\text{：可变电阻区}$"
     },
     {
       id: "s1-q07",
@@ -374,11 +374,11 @@
       options: [
         "N 沟道增强型管需满足 $U_{GS} > U_{GS(\\text{th})} > 0$ 且 $U_{DS} \\ge U_{GS} - U_{GS(\\text{th})}$",
         "N 沟道增强型管进入恒流区的漏端夹断条件等价于 $U_{GD} \\le U_{GS(\\text{th})}$",
-        "P 沟道增强型管需满足 $U_{GS} < U_{GS(\\text{th})} < 0$ 且 $U_{DS} \\le U_{GS} - U_{GS(\\text{th})} < 0$",
-        "P 沟道增强型管只要满足 $U_{GS} = 0\\text{ V}$ 且 $U_{DS} < -4\\text{ V}$ 即可进入恒流区"
+        "P 沟道增强型管只要满足 $U_{GS} = 0\\text{ V}$ 且 $U_{DS} < -4\\text{ V}$ 即可进入恒流区",
+        "P 沟道增强型管需满足 $U_{GS} < U_{GS(\\text{th})} < 0$ 且 $U_{DS} \\le U_{GS} - U_{GS(\\text{th})} < 0$"
       ],
-      answer: [0, 1, 2],
-      explanation: "N 沟道增强型管在 $U_{GS} > U_{GS(\\text{th})}$ 的前提下，漏端夹断条件为 $U_{GD} = U_{GS} - U_{DS} \\le U_{GS(\\text{th})}$，移项即 $U_{DS} \\ge U_{GS} - U_{GS(\\text{th})}$（A、B 正确）；P 沟道增强型管各极电压符号全部取反，导通需 $U_{GS} < U_{GS(\\text{th})}$ 且恒流需 $U_{DS} \\le U_{GS} - U_{GS(\\text{th})}$（C 正确）；增强型管在 $U_{GS}=0$ 时无沟道必截止（D 错误）。",
+      answer: [0, 1, 3],
+      explanation: "N 沟道增强型管在 $U_{GS} > U_{GS(\\text{th})}$ 的前提下，漏端夹断条件为 $U_{GD} = U_{GS} - U_{DS} \\le U_{GS(\\text{th})}$，移项即 $U_{DS} \\ge U_{GS} - U_{GS(\\text{th})}$（A、B 正确）；P 沟道增强型管各极电压符号全部取反，导通需 $U_{GS} < U_{GS(\\text{th})}$ 且恒流需 $U_{DS} \\le U_{GS} - U_{GS(\\text{th})}$（D 正确）；增强型管在 $U_{GS}=0$ 时无沟道必截止（C 错误）。",
       keyFormula: "$\\text{NMOS：}U_{DS} \\ge U_{GS}-U_{GS(\\text{th})};\\quad \\text{PMOS：}U_{DS} \\le U_{GS}-U_{GS(\\text{th})}$"
     },
 
@@ -412,7 +412,7 @@
       variantTag: "原题重现",
       type: "single",
       difficulty: 2,
-      stem: "接上题，将 $U_{Z1} = 6\\text{ V}$、$U_{Z2} = 8\\text{ V}$（$U_D = 0.7\\text{ V}$）的两只稳压管并联相接时，共可得到几种稳定电压值？分别为多少？（ ）",
+      stem: "将 $U_{Z1} = 6\\text{ V}$、$U_{Z2} = 8\\text{ V}$（$U_D = 0.7\\text{ V}$）的两只稳压管并联相接时，共可得到几种稳定电压值？分别为多少？（ ）",
       options: [
         "3 种：$0.7\\text{ V}$、$6\\text{ V}$、$8\\text{ V}$",
         "2 种：$0.7\\text{ V}$、$6\\text{ V}$",
@@ -521,7 +521,7 @@
         aliases: ["100", "100.0"]
       },
       explanation: "由箭头方向知左极流入 $I_B = 10\\ \\mu\\text{A}$，下极流入 $I_C = 1\\text{ mA} = 1000\\ \\mu\\text{A}$（上极流出 $I_E = 1.01\\text{ mA}$），故电流放大系数 $\\beta = \\frac{I_C}{I_B} = \\frac{1000\\ \\mu\\text{A}}{10\\ \\mu\\text{A}} = 100$。",
-      keyFormula: "$\\beta = \\frac{I_C}{I_B} = \\frac{1\\text{ mA}}{10\\ \\mu\\text{A}} = 100$"
+      keyFormula: "$\\beta = \\frac{I_C}{I_B}$"
     },
     {
       id: "s1-q18",
@@ -537,11 +537,11 @@
       imageCaption: "图 P1.8(b) 上极流出 100 μA，下极流入 5.1 mA",
       options: [
         "NPN 型；上为 b，下为 e，左为 c",
-        "PNP 型；上为 b，下为 e，左为 c",
         "PNP 型；上为 c，下为 e，左为 b",
+        "PNP 型；上为 b，下为 e，左为 c",
         "NPN 型；上为 b，下为 c，左为 e"
       ],
-      answer: 1,
+      answer: 2,
       explanation: "下极流入 $5.1\\text{ mA}$、上极流出 $0.1\\text{ mA}$，由 KCL 知左极必然流出 $5.1 - 0.1 = 5.0\\text{ mA}$。下极电流最大且方向与另两极相反，为发射极 e，因发射极电流流入管子故为 PNP 型；电流最小的上极为基极 b，左极为集电极 c。",
       keyFormula: "$I_E = 5.1\\text{ mA（流入）} \\Rightarrow \\text{PNP},\\; I_C = 5\\text{ mA}$"
     },
@@ -565,7 +565,7 @@
         aliases: ["50", "50.0"]
       },
       explanation: "由 KCL 得 $I_B = 100\\ \\mu\\text{A} = 0.1\\text{ mA}$，$I_E = 5.1\\text{ mA}$，$I_C = I_E - I_B = 5.0\\text{ mA}$，因此 $\\beta = \\frac{I_C}{I_B} = \\frac{5.0}{0.1} = 50$（亦可由 $1 + \\beta = I_E / I_B = 51$ 直接得 $\\beta = 50$）。",
-      keyFormula: "$\\beta = \\frac{I_E}{I_B} - 1 = \\frac{5.1}{0.1} - 1 = 50$"
+      keyFormula: "$\\beta = \\frac{I_E}{I_B} - 1$"
     },
     {
       id: "s1-q20",
@@ -606,11 +606,11 @@
       imageCaption: "图 P2.1 四个共射电路接线排错",
       options: [
         "基极偏置电源极性接反，应反接 $V_{BB}$",
-        "NPN 管的集电极电源极性接反，应将 $-V_{CC}$ 改为 $+V_{CC}$",
+        "发射极直接接地错误，必须串入发射极电阻 $R_e$",
         "缺少输入耦合电容，必须在 $R_b$ 左侧串入电容",
-        "发射极直接接地错误，必须串入发射极电阻 $R_e$"
+        "NPN 管的集电极电源极性接反，应将 $-V_{CC}$ 改为 $+V_{CC}$"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "图 P2.1(a) 中晶体管为 NPN 型，基极回路电池长线在上（正偏发射结）是正确的，且输入信号 $u_i$ 与偏置电池串联不会短路直流；唯一错误是集电极接了负电源 $-V_{CC}$，导致集电结不能反偏，应改为 $+V_{CC}$。",
       keyFormula: "$\\text{NPN 管放大区要求：}U_C > U_B > U_E \\Rightarrow +V_{CC}$"
     },
@@ -671,13 +671,13 @@
       images: ["assets/circuits/p2_1.png"],
       imageCaption: "图 P2.1(d) PNP 共射电路排错",
       options: [
-        "集电极直接连到 $-V_{CC}$，缺少集电极电阻 $R_c$，交流输出被电源对地短路",
+        "输出电解电容极性接反，应改为左正右负",
         "基极直接连到直流电源 $V_{BB}$，缺少基极电阻 $R_b$，交流输入信号被 $V_{BB}$ 对地短路",
         "输入电解电容 $C_1$ 极性接反，对负电源供电的 PNP 管应改为左正右负",
-        "输出电解电容极性接反，应改为左正右负"
+        "集电极直接连到 $-V_{CC}$，缺少集电极电阻 $R_c$，交流输出被电源对地短路"
       ],
-      answer: [0, 1, 2],
-      explanation: "图 (d) 中 $T$ 为 PNP 管，$V_{BB}$ 上负下正极性正确，但存在三处错误：① 缺 $R_c$；② 缺 $R_b$；③ 基极静态电位 $U_{BQ} < 0$，输入电容 $C_1$ 右端标 `+` 接反，应左正右负。而集电极静态电位 $U_{CQ} < 0$、输出侧为 $0\\text{ V}$，输出电容右端标 `+` 恰好是正确的（D 错误）。",
+      answer: [1, 2, 3],
+      explanation: "图 (d) 中 $T$ 为 PNP 管，$V_{BB}$ 上负下正极性正确，但存在三处错误：① 缺 $R_c$；② 缺 $R_b$；③ 基极静态电位 $U_{BQ} < 0$，输入电容 $C_1$ 右端标“+”接反，应左正右负。而集电极静态电位 $U_{CQ} < 0$、输出侧为 $0\\text{ V}$，输出电容右端标“+”恰好是正确的（A 错误）。",
       keyFormula: "$\\text{电解电容极性原则：正极接直流电位较高的一端}$"
     },
     {
@@ -753,12 +753,12 @@
       images: ["assets/circuits/p2_11.png"],
       imageCaption: "图 P2.11 分压式射极偏置放大电路",
       options: [
-        "$R_i \\approx 3.7\\text{ k}\\Omega,\\; R_o = 5\\text{ k}\\Omega$",
+        "$R_i \\approx 3.7\\text{ k}\\Omega,\\; R_o = 2.5\\text{ k}\\Omega$",
         "$R_i \\approx 1.65\\text{ k}\\Omega,\\; R_o = 2.5\\text{ k}\\Omega$",
         "$R_i \\approx 33.0\\text{ k}\\Omega,\\; R_o = 5\\text{ k}\\Omega$",
-        "$R_i \\approx 3.7\\text{ k}\\Omega,\\; R_o = 2.5\\text{ k}\\Omega$"
+        "$R_i \\approx 3.7\\text{ k}\\Omega,\\; R_o = 5\\text{ k}\\Omega$"
       ],
-      answer: 0,
+      answer: 3,
       explanation: "从基极向右看输入电阻 $R'_i = r_{be} + (1 + \\beta)R_f = 2.73 + 30.3 = 33.03\\text{ k}\\Omega$，与偏置电阻 $R_{b1} \\parallel R_{b2} = 5 \\parallel 25 = 4.17\\text{ k}\\Omega$ 并联得 $R_i = 4.17 \\parallel 33.03 \\approx 3.7\\text{ k}\\Omega$；输出电阻不含负载 $R_L$，即 $R_o = R_c = 5\\text{ k}\\Omega$。",
       keyFormula: "$R_i = R_{b1} \\parallel R_{b2} \\parallel [r_{be} + (1 + \\beta)R_f],\\; R_o = R_c$"
     },
@@ -792,12 +792,12 @@
       imageCaption: "图 P2.11 旁路电容 $C_e$ 开路故障分析",
       options: [
         "静态工作点 $Q$ 保持不变",
-        "输入电阻 $R_i$ 增大（约由 $3.7\\text{ k}\\Omega$ 增至 $4.1\\text{ k}\\Omega$）",
+        "输出电阻 $R_o$ 增大为 $R_c + R_f + R_e = 6.3\\text{ k}\\Omega$",
         "电压放大倍数幅值 $|\\dot{A}_u|$ 显著减小（$\\dot{A}_u$ 约由 $-7.6$ 变为 $-1.9$）",
-        "输出电阻 $R_o$ 增大为 $R_c + R_f + R_e = 6.3\\text{ k}\\Omega$"
+        "输入电阻 $R_i$ 增大（约由 $3.7\\text{ k}\\Omega$ 增至 $4.1\\text{ k}\\Omega$）"
       ],
-      answer: [0, 1, 2],
-      explanation: "$C_e$ 在直流通路中本就视为开路，故 $Q$ 点不变（A 正确）；在交流通路中未旁路发射极电阻由 $R_f = 0.3\\text{ k}\\Omega$ 增至 $R_f + R_e = 1.3\\text{ k}\\Omega$，强串联负反馈使 $R_i = 4.17 \\parallel (2.73 + 131.3) \\approx 4.04 \\sim 4.1\\text{ k}\\Omega$ 增大（B 正确），$\\dot{A}_u \\approx -\\frac{250}{134} \\approx -1.87$（估算 $-1.92$）大幅减小（C 正确）；输出电阻仍为 $R_o = R_c = 5\\text{ k}\\Omega$（D 错误）。",
+      answer: [0, 2, 3],
+      explanation: "$C_e$ 在直流通路中本就视为开路，故 $Q$ 点不变（A 正确）；在交流通路中未旁路发射极电阻由 $R_f = 0.3\\text{ k}\\Omega$ 增至 $R_f + R_e = 1.3\\text{ k}\\Omega$，强串联负反馈使 $R_i = 4.17 \\parallel (2.73 + 131.3) \\approx 4.04 \\sim 4.1\\text{ k}\\Omega$ 增大（D 正确），$\\dot{A}_u \\approx -\\frac{250}{134} \\approx -1.87$（估算 $-1.92$）大幅减小（C 正确）；输出电阻仍为 $R_o = R_c = 5\\text{ k}\\Omega$（B 错误）。",
       keyFormula: "$C_e\\text{ 开路} \\Rightarrow R'_e = R_f + R_e \\Rightarrow |\\dot{A}_u|\\downarrow,\\; R_i\\uparrow,\\; Q, R_o\\text{ 不变}$"
     },
 
@@ -855,7 +855,7 @@
       variantTag: "大题改填空",
       type: "fill",
       difficulty: 1,
-      stem: "接上题，图 P2.15(a) 中 $g_m = 1\\text{ mS}$，$R_d = 5\\text{ k}\\Omega$，$C_3$ 将 $R_s$ 交流旁路，求空载时的电压放大倍数 $\\dot{A}_u$（注意正负号）。",
+      stem: "图 P2.15(a) 中 $g_m = 1\\text{ mS}$，$R_d = 5\\text{ k}\\Omega$，$C_3$ 将 $R_s$ 交流旁路，求空载时的电压放大倍数 $\\dot{A}_u$（注意正负号）。",
       images: ["assets/circuits/p2_15.png"],
       imageCaption: "图 P2.15(a) JFET 共源放大电路",
       answer: {
@@ -899,11 +899,11 @@
       options: [
         "静态工作点 $Q$ 保持不变",
         "电压放大倍数变为 $\\dot{A}_u = -\\frac{g_m R_d}{1 + g_m R_s} \\approx -1.67$",
-        "输入电阻 $R_i$ 仍保持为 $1\\text{ M}\\Omega$",
-        "输入电阻 $R_i$ 会大幅增大为 $R_g + (1 + g_m R_s)R_s$"
+        "输入电阻 $R_i$ 会大幅增大为 $R_g + (1 + g_m R_s)R_s$",
+        "输入电阻 $R_i$ 仍保持为 $1\\text{ M}\\Omega$"
       ],
-      answer: [0, 1, 2],
-      explanation: "拆去 $C_3$ 不影响直流通道，$Q$ 点不变（A 正确）；交流通路中 $R_s = 2\\text{ k}\\Omega$ 引入电流串联负反馈，$\\dot{A}_u = -\\frac{g_m R_d}{1 + g_m R_s} = -\\frac{5}{1 + 2} \\approx -1.67$（B 正确）；由于场效应管栅源绝缘无输入电流，$R_s$ 不影响栅极输入电阻，$R_i$ 仍为 $R_g = 1\\text{ M}\\Omega$（C 正确，D 错误）。",
+      answer: [0, 1, 3],
+      explanation: "拆去 $C_3$ 不影响直流通道，$Q$ 点不变（A 正确）；交流通路中 $R_s = 2\\text{ k}\\Omega$ 引入电流串联负反馈，$\\dot{A}_u = -\\frac{g_m R_d}{1 + g_m R_s} = -\\frac{5}{1 + 2} \\approx -1.67$（B 正确）；由于场效应管栅源绝缘无输入电流，$R_s$ 不影响栅极输入电阻，$R_i$ 仍为 $R_g = 1\\text{ M}\\Omega$（D 正确，C 错误）。",
       keyFormula: "$\\text{带 } R_s \\text{ 共源：}\\dot{A}_u = -\\frac{g_m R_d}{1 + g_m R_s},\\; R_i = R_g$"
     },
 
@@ -994,13 +994,13 @@
       difficulty: 2,
       stem: "下列两级放大电路选型方案与其目标指标匹配正确的有（ ）。",
       options: [
-        "$R_i = 1 \\sim 2\\text{ k}\\Omega,\\; |\\dot{A}_u| > 3000 \\rightarrow$ 共射 + 共射",
+        "高内阻 I-V 转换且 $R_o < 100\\ \\Omega \\rightarrow$ 共源 + 共漏",
         "$R_i > 10\\text{ M}\\Omega,\\; |\\dot{A}_u| > 300 \\rightarrow$ 共源 + 共射",
         "$R_i = 100 \\sim 200\\text{ k}\\Omega,\\; |\\dot{A}_u| > 100 \\rightarrow$ 共集 + 共射",
-        "高内阻 I-V 转换且 $R_o < 100\\ \\Omega \\rightarrow$ 共源 + 共漏"
+        "$R_i = 1 \\sim 2\\text{ k}\\Omega,\\; |\\dot{A}_u| > 3000 \\rightarrow$ 共射 + 共射"
       ],
-      answer: [0, 1, 2],
-      explanation: "A、B、C 均严格符合五种基本组态的输入/输出电阻与增益特征；D 错误，因为共源输入电阻极高（兆欧级），极不利于从电流源接收电流信号，I-V 转换输入级应选低输入电阻的共基电路。",
+      answer: [1, 2, 3],
+      explanation: "B、C、D 均严格符合五种基本组态的输入/输出电阻与增益特征；A 错误，因为共源输入电阻极高（兆欧级），极不利于从电流源接收电流信号，I-V 转换输入级应选低输入电阻的共基电路。",
       keyFormula: "$R_i\\text{ 排序：共源/共漏} \\gg \\text{共集} > \\text{共射} \\gg \\text{共基}$"
     },
 
@@ -1019,11 +1019,11 @@
       imageCaption: "图 P3.1(e)（习题 3.4 两级放大电路）",
       options: [
         "共源电路、共射电路、阻容耦合",
-        "共源电路、共集电路、直接耦合",
+        "共源电路、共基电路、直接耦合",
         "共漏电路、共集电路、直接耦合",
-        "共源电路、共基电路、直接耦合"
+        "共源电路、共集电路、直接耦合"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "$T_1$ 从栅极输入、漏极输出（源极经 $C_2$ 交流接地），为 JFET 共源电路；$T_1$ 漏极直接连至 $T_2$ 基极，属直接耦合；$T_2$ 从基极输入、发射极经 $C_3$ 输出（集电极接电源交流接地），为 BJT 共集电路。",
       keyFormula: "$T_1\\text{（共源）} \\xrightarrow{\\text{直耦}} T_2\\text{（共集）}$"
     },
@@ -1069,7 +1069,7 @@
         aliases: ["-30", "-29.9", "-29.85"]
       },
       explanation: "第一级等效负载 $R'_{d1} = R_2 \\parallel R_{i2} = 2\\text{ k}\\Omega \\parallel 1008\\text{ k}\\Omega \\approx 2\\text{ k}\\Omega$，故 $\\dot{A}_{u1} = -g_m R'_{d1} \\approx -15 \\times 2 = -30$；第二级共集电路 $\\dot{A}_{u2} = \\frac{1005}{1008} \\approx 1$，因此总增益 $\\dot{A}_u = \\dot{A}_{u1}\\dot{A}_{u2} \\approx -30$。",
-      keyFormula: "$\\dot{A}_u = -g_m(R_2 \\parallel R_{i2}) \\cdot \\dot{A}_{u2} \\approx -30$"
+      keyFormula: "$\\dot{A}_u = -g_m(R_2 \\parallel R_{i2}) \\cdot \\dot{A}_{u2}$"
     },
     {
       id: "s3-q09",
@@ -1120,7 +1120,7 @@
       variantTag: "大题改填空",
       type: "fill",
       difficulty: 2,
-      stem: "图 P3.5 长尾式差分放大电路中，$V_{EE} = -6\\text{ V}$，$R_e = 5.1\\text{ k}\\Omega$，$R_w = 100\\ \\Omega$（滑动端在中点），$U_{BEQ} = 0.7\\text{ V}$。求单管静态发射极电流 $I_{EQ}$（单位：$\\text{mA}$，保留三位小数）。",
+      stem: "图 P3.5 长尾式差分放大电路中，$-V_{EE} = -6\\text{ V}$（即 $V_{EE} = 6\\text{ V}$），$R_e = 5.1\\text{ k}\\Omega$，$R_w = 100\\ \\Omega$（滑动端在中点），$U_{BEQ} = 0.7\\text{ V}$。求单管静态发射极电流 $I_{EQ}$（单位：$\\text{mA}$，保留三位小数）。",
       images: ["assets/circuits/p3_5.png"],
       imageCaption: "图 P3.5 长尾式双端输出差分放大电路",
       answer: {
@@ -1142,7 +1142,7 @@
       variantTag: "大题改填空",
       type: "fill",
       difficulty: 2,
-      stem: "接上题，图 P3.5 中 $\\beta = 100$，$r_{bb'} = 100\\ \\Omega$，$I_{EQ} \\approx 0.517\\text{ mA}$（常温 $U_T = 26\\text{ mV}$），求晶体管输入电阻 $r_{be}$（单位：$\\text{k}\\Omega$，保留两位小数）。",
+      stem: "图 P3.5 中 $\\beta = 100$，$r_{bb'} = 100\\ \\Omega$，$I_{EQ} \\approx 0.517\\text{ mA}$（常温 $U_T = 26\\text{ mV}$），求晶体管输入电阻 $r_{be}$（单位：$\\text{k}\\Omega$，保留两位小数）。",
       images: ["assets/circuits/p3_5.png"],
       imageCaption: "图 P3.5 长尾式差分放大电路",
       answer: {
@@ -1164,7 +1164,7 @@
       variantTag: "大题改填空",
       type: "fill",
       difficulty: 3,
-      stem: "接上题，图 P3.5 中 $R_c = 10\\text{ k}\\Omega$，$R_w = 100\\ \\Omega$（滑动端在中点），$\\beta = 100$，$r_{be} \\approx 5.18\\text{ k}\\Omega$。求双端输出时的差模电压放大倍数 $A_d$（保留整数，注意负号）。",
+      stem: "图 P3.5 中 $R_c = 10\\text{ k}\\Omega$，$R_w = 100\\ \\Omega$（滑动端在中点），$\\beta = 100$，$r_{be} \\approx 5.18\\text{ k}\\Omega$。求双端输出时的差模电压放大倍数 $A_d$（保留整数，注意负号）。",
       images: ["assets/circuits/p3_5.png"],
       imageCaption: "图 P3.5 长尾式差分放大电路",
       answer: {
@@ -1255,7 +1255,7 @@
       variantTag: "大题改填空",
       type: "fill",
       difficulty: 1,
-      stem: "接上题，已知中频源电压放大倍数 $\\dot{A}_{usm} \\approx -178$，求其中频增益的分贝值 $20\\lg|\\dot{A}_{usm}|$（单位：$\\text{dB}$，保留整数或一位小数）。",
+      stem: "在图 T4.2 共射放大电路中，已知中频源电压放大倍数 $\\dot{A}_{usm} \\approx -178$，求其中频增益的分贝值 $20\\lg|\\dot{A}_{usm}|$（单位：$\\text{dB}$，保留整数或一位小数）。",
       images: ["assets/circuits/t4_2.png"],
       imageCaption: "图 T4.2 单管共射放大电路",
       answer: {
@@ -1266,7 +1266,7 @@
         aliases: ["45", "45.0", "45dB", "45.0dB"]
       },
       explanation: "中频源电压增益分贝值为 $20\\lg|\\dot{A}_{usm}| = 20\\lg(178) \\approx 20 \\times 2.2504 \\approx 45.0\\text{ dB}$。",
-      keyFormula: "$20\\lg|\\dot{A}_{usm}| = 20\\lg(178) \\approx 45\\text{ dB}$"
+      keyFormula: "$20\\lg|\\dot{A}_{usm}|$"
     },
     {
       id: "s4-q03",
@@ -1331,7 +1331,7 @@
         "$89\\text{ kHz}$"
       ],
       answer: 0,
-      explanation: "高频等效电阻 $R' = r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s) \\approx 1.15\\text{ k}\\Omega \\parallel (0.1 + 1)\\text{ k}\\Omega \\approx 562\\ \\Omega$，因此上限截止频率 $f_H = \\frac{1}{2\\pi R' C'_\\pi} \\approx \\frac{1}{2\\pi \\times 562 \\times 1602\\times 10^{-12}} \\approx 175\\text{ kHz}$。",
+      explanation: "高频等效电阻 $R' = r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s) \\approx 1.15\\text{ k}\\Omega \\parallel (0.1 + 1)\\text{ k}\\Omega \\approx 562\\ \\Omega$，因此上限截止频率 $f_H = \\frac{1}{2\\pi R' C'_\\pi} \\approx \\frac{1}{2\\pi \\times 562 \\times 1602\\times 10^{-12}} \\approx 176.8\\text{ kHz}$（教材 p.514 取整约为 $175\\text{ kHz}$；注：若按 $g_m = I_{EQ}/U_T \\approx 69.2\\text{ mS}$ 得 $C'_\\pi \\approx 1602\\text{ pF}$，按 $\\beta_0/r_{b'e} \\approx 69.5\\text{ mS}$ 结果极为接近）。",
       keyFormula: "$f_H = \\frac{1}{2\\pi [r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s)] C'_\\pi}$"
     },
 
@@ -1432,12 +1432,12 @@
       imageCaption: "图 P4.1 展宽高频响应的措施",
       options: [
         "减小信号源内阻 $R_s$",
-        "接上负载电阻 $R_L$ 或适当减小集电极电阻 $R_c$（牺牲部分中频增益换取带宽）",
+        "增大耦合电容 $C_1$ 和 $C_2$ 的电容量",
         "更换特征频率 $f_T$ 更高、集电结电容 $C_\\mu$ 更小的晶体管",
-        "增大耦合电容 $C_1$ 和 $C_2$ 的电容量"
+        "接上负载电阻 $R_L$ 或适当减小集电极电阻 $R_c$（牺牲部分中频增益换取带宽）"
       ],
-      answer: [0, 1, 2],
-      explanation: "由 $f_H = \\frac{1}{2\\pi [r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s)][C_\\pi + (1 + g_m R'_L)C_\\mu]}$ 可知：减小 $R_s$ 可降低高频电阻 $R'$（A 有效）；减小 $R'_L$ 可降低密勒倍增系数（B 有效）；选用高 $f_T$、低 $C_\\mu$ 管子可直接减小 $C_\\pi$ 和 $C_\\mu$（C 有效）；增大 $C_1, C_2$ 仅能降低下限频率 $f_L$，对 $f_H$ 无影响（D 无效）。",
+      answer: [0, 2, 3],
+      explanation: "由 $f_H = \\frac{1}{2\\pi [r_{b'e} \\parallel (r_{bb'} + R_b \\parallel R_s)][C_\\pi + (1 + g_m R'_L)C_\\mu]}$ 可知：减小 $R_s$ 可降低高频电阻 $R'$（A 有效）；减小 $R'_L$ 可降低密勒倍增系数（D 有效）；选用高 $f_T$、低 $C_\\mu$ 管子可直接减小 $C_\\pi$ 和 $C_\\mu$（C 有效）；增大 $C_1, C_2$ 仅能降低下限频率 $f_L$，对 $f_H$ 无影响（B 无效）。",
       keyFormula: "$f_H \\uparrow \\Leftarrow R' \\downarrow \\text{ 或 } C'_\\pi \\downarrow$"
     }
   ]);

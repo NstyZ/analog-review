@@ -289,6 +289,8 @@
         ctx.quadraticCurveTo(toX(0.5), toY(ic), toX(1.2), toY(ic));
         ctx.lineTo(toX(maxV - 0.5), toY(ic));
         ctx.stroke();
+        ctx.fillStyle = 'rgba(148, 163, 184, 0.72)';
+        ctx.fillText(`${ic * 10}μA`, toX(maxV - 2.3), toY(ic) - 3);
       });
 
       // DC Load Line
@@ -834,14 +836,14 @@
       const banner = wb.querySelector('#wBanner');
 
       if (labState.l4Mode === 'comp') {
-        // Double-peaked waveform matching Fig P7.14(d): starts -0.8V, peak1 3.1V, valley 1.2V, peak2 3.8V, ends -0.8V
+        // Double-peaked waveform closely matching Fig P7.14(d): starts -0.6V, peak1 ~2.85V, valley ~1.2V, peak2 ~3.75V, ends -0.6V
         const N = 320;
         const uiArr = [];
         for (let i = 0; i < N; i++) {
           const x = i / (N - 1);
-          const p1 = 3.6 * Math.exp(-Math.pow((x - 0.32) / 0.12, 2));
-          const p2 = 4.3 * Math.exp(-Math.pow((x - 0.68) / 0.13, 2));
-          uiArr.push(-0.7 + p1 + p2);
+          const p1 = 3.45 * Math.exp(-Math.pow((x - 0.34) / 0.132, 2));
+          const p2 = 4.35 * Math.exp(-Math.pow((x - 0.66) / 0.132, 2));
+          uiArr.push(-0.6 + p1 + p2);
         }
         const uoArr = [];
         let state = labState.l4CompType === 'hyst' ? 6 : -6;
@@ -863,13 +865,19 @@
         }
 
         const sc = (h * 0.42) / 8;
-        // Threshold dashed lines (0V and 2V)
+        // Threshold dashed lines (0V and +2V)
         ctx.strokeStyle = 'rgba(52, 211, 153, 0.45)'; ctx.setLineDash([4, 4]); ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(0, mid - 2 * sc); ctx.lineTo(w, mid - 2 * sc);
+        if (labState.l4CompType !== 'single') {
+          ctx.moveTo(0, mid); ctx.lineTo(w, mid);
+        }
         ctx.stroke(); ctx.setLineDash([]);
         ctx.fillStyle = '#34d399'; ctx.font = '10px "JetBrains Mono", monospace';
-        ctx.fillText('U_T = +2V', 8, mid - 2 * sc - 4);
+        ctx.fillText(labState.l4CompType === 'single' ? 'U_T = +2V' : 'U_T2 = +2V', 8, mid - 2 * sc - 4);
+        if (labState.l4CompType !== 'single') {
+          ctx.fillText('U_T1 = 0V', 8, mid + 12);
+        }
 
         // Plot u_I (cyan)
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
@@ -938,7 +946,7 @@
           <div class="readout amber"><b>±${slope.toFixed(2)} V/ms</b><span>积分斜率</span></div>
           <div class="readout green"><b>${uAt5.toFixed(2)} V</b><span>t = 5 ms 时 u_O</span></div>
         `;
-        banner.innerHTML = `📐 积分公式 $u_O(t) = -\\frac{1}{RC}\\int_0^t u_I\\,\\mathrm{d}t$：当 $R=100\\text{ k}\\Omega, C=0.1\\ \\mu\\text{F}$ 时，$\\tau=10\\text{ ms}$，在 $t=5\\text{ ms}$ 达 $-2.5\\text{ V}$，在 $t=15\\text{ ms}$ 达 $+2.5\\text{ V}$。`;
+        banner.innerHTML = `📐 积分公式 $u_O(t) = -\\frac{1}{RC}\\int_0^t u_I\\,\\mathrm{d}t$：当前 $R=${labState.l4R}\\text{ k}\\Omega,\\; C=${labState.l4C.toFixed(2)}\\ \\mu\\text{F}$，时间常数 $\\tau=${tau.toFixed(1)}\\text{ ms}$，斜率 $\\pm ${slope.toFixed(2)}\\text{ V/ms}$，$t=5\\text{ ms}$ 时 $u_O=${uAt5.toFixed(2)}\\text{ V}$（默认参数复现习题 6.11：$-2.5\\text{ V} / +2.5\\text{ V}$）。`;
       } else {
         const R1 = labState.l4R1, R2 = labState.l4R2, C = 0.01, F = labState.l4F, Uz = 12;
         const Ut = F * Uz;
@@ -977,6 +985,9 @@
         ctx.moveTo(0, mid - Ut * sc); ctx.lineTo(w, mid - Ut * sc);
         ctx.moveTo(0, mid + Ut * sc); ctx.lineTo(w, mid + Ut * sc);
         ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#34d399'; ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.fillText(`+U_T = +${Ut.toFixed(1)}V`, 8, mid - Ut * sc - 4);
+        ctx.fillText(`-U_T = -${Ut.toFixed(1)}V`, 8, mid + Ut * sc + 12);
 
         metrics.innerHTML = `
           <div class="readout amber"><b>${T1.toFixed(3)} ms</b><span>正脉宽 T1 (充电)</span></div>
@@ -1011,6 +1022,7 @@
     bind('swR1', 'l4R1', 'wR1', v => v + ' kΩ');
     bind('swR2', 'l4R2', 'wR2', v => v + ' kΩ');
     bind('swF', 'l4F', 'wF', v => v.toFixed(2));
+    if (window.renderMathInEl) window.renderMathInEl(wb.querySelector('.lab-controls'));
     draw();
   }
 

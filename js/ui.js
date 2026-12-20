@@ -32,6 +32,7 @@
 
   function formatRichText(str) {
     return esc(str)
+      .replace(/`([^`\n]+)`/g, '<code class="mono">$1</code>')
       .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\n/g, '<br>');
   }
@@ -91,7 +92,9 @@
   function openLightbox(src, caption) {
     const lb = $('#lightbox');
     $('#lbImg').src = src;
-    $('#lbCap').textContent = caption || '';
+    const capEl = $('#lbCap');
+    capEl.innerHTML = caption ? formatRichText(caption) : '';
+    window.renderMathInEl(capEl);
     lb.classList.add('open');
   }
 
@@ -118,8 +121,7 @@
       const box = e.target.closest('.circuit-box');
       if (box) {
         const img = box.querySelector('img');
-        const cap = box.querySelector('.circuit-cap');
-        if (img) openLightbox(img.src, cap ? cap.textContent : '');
+        if (img) openLightbox(img.src, box.dataset.caption || img.alt || '');
       }
     });
   }
@@ -399,7 +401,7 @@
     const mother = coreProblems.find(c => c.id === q.sourceId);
 
     const imgsHtml = (q.images && q.images.length) ? q.images.map(src => `
-      <div class="circuit-box">
+      <div class="circuit-box" data-caption="${esc(q.imageCaption || '')}">
         <span class="circuit-zoom-hint">点击高清放大</span>
         <img src="${esc(src)}" alt="${esc(q.imageCaption || '电路图')}">
         ${q.imageCaption ? `<div class="circuit-cap">${formatRichText(q.imageCaption)}</div>` : ''}
@@ -664,7 +666,7 @@
         <div class="exam-setup-card">
           <span class="tag hw">SIMULATED FINAL EXAM · 模电全真模拟考场</span>
           <h2 class="serif" style="font-size:30px;margin:12px 0 8px">智能加权组卷 · 模拟期末实战</h2>
-          <p style="color:var(--muted);margin:0 0 22px">系统将依据 7 大章节 46 道核心作业母题权重，自动抽取单选、判断、多选与填空计算题组成完整试卷，交卷后生成各章掌握度诊断报告，错题一键沉淀至错题本。</p>
+          <p style="color:var(--muted);margin:0 0 22px">系统将按 <b>75% 布置作业核心母题 + 25% 课本精选拓展</b> 智能加权组卷（也可切换为仅考 46 道作业核心），交卷后生成各章掌握度诊断报告，错题一键沉淀至错题本。</p>
 
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:20px">
             <label style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;font-weight:700">
@@ -764,7 +766,7 @@
     } else {
       const unit = (q.answer && q.answer.unit) || '';
       inputHtml = `<div class="fill-box"><div class="fill-input-row">
-        <input class="fill-input" id="examFillInput" type="text" placeholder="请输入你的计算结果…" value="${esc(ans || '')}">
+        <input class="fill-input" id="examFillInput" type="text" placeholder="请输入你的计算结果…" value="${esc(ans ?? '')}">
         ${unit ? `<span class="fill-unit">${esc(unit)}</span>` : ''}
       </div></div>`;
     }
@@ -788,7 +790,7 @@
             </div>
           </div>
           <div class="q-stem">${formatRichText(q.stem)}</div>
-          ${(q.images || []).map(src => `<div class="circuit-box"><span class="circuit-zoom-hint">点击放大</span><img src="${esc(src)}" alt="电路图"></div>`).join('')}
+          ${(q.images || []).map(src => `<div class="circuit-box" data-caption="${esc(q.imageCaption || '')}"><span class="circuit-zoom-hint">点击放大</span><img src="${esc(src)}" alt="${esc(q.imageCaption || '电路图')}">${q.imageCaption ? `<div class="circuit-cap">${formatRichText(q.imageCaption)}</div>` : ''}</div>`).join('')}
           ${inputHtml}
           <div class="q-footer">
             <button class="btn btn-secondary btn-sm" id="ePrev" ${ex.index === 0 ? 'disabled' : ''} type="button">← 上一题</button>
@@ -825,7 +827,27 @@
       renderExamView();
     }));
     const ef = $('#examFillInput', root);
-    if (ef) ef.addEventListener('input', () => { ex.answers[q.id] = ef.value; });
+    if (ef) {
+      ef.addEventListener('input', () => {
+        ex.answers[q.id] = ef.value;
+        const has = ef.value.trim() !== '';
+        const dot = root.querySelector(`[data-ejump="${ex.index}"]`);
+        if (dot) dot.classList.toggle('answered', has);
+        const nowDone = Object.keys(ex.answers).filter(k => {
+          const v = ex.answers[k];
+          return v !== undefined && String(v).trim() !== '' && !(Array.isArray(v) && v.length === 0);
+        }).length;
+        const barCnt = root.querySelector('.exam-bar .mono');
+        const sideCnt = root.querySelector('.q-sidebar h4 .mono');
+        if (barCnt) barCnt.textContent = `${nowDone}/${ex.questions.length}`;
+        if (sideCnt) sideCnt.textContent = `${nowDone}/${ex.questions.length}`;
+      });
+      ef.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && ex.index < ex.questions.length - 1) {
+          e.preventDefault(); ex.index++; renderExamView();
+        }
+      });
+    }
 
     $('#ePrev', root).addEventListener('click', () => { if (ex.index > 0) { ex.index--; renderExamView(); } });
     $('#eNext', root).addEventListener('click', () => { if (ex.index < ex.questions.length - 1) { ex.index++; renderExamView(); } });
@@ -925,6 +947,7 @@
               <div style="font-size:15px;font-weight:600">${formatRichText(r.q.stem)}</div>
             </div>
             <div class="core-body">
+              ${(r.q.images || []).map(src => `<div class="circuit-box compact" data-caption="${esc(r.q.imageCaption || '')}"><span class="circuit-zoom-hint">点击放大</span><img src="${esc(src)}" alt="${esc(r.q.imageCaption || '电路图')}" loading="lazy"></div>`).join('')}
               <div style="margin-bottom:8px"><b>标准答案：</b><span style="color:var(--ok);font-weight:700">${formatRichText(AnalogEngine.formatCorrectAnswer(r.q))}</span></div>
               <div style="font-size:13.8px;color:var(--ink-2)"><b>解析：</b>${formatRichText(r.q.explanation)}</div>
             </div>
@@ -975,6 +998,7 @@
               <div style="font-size:14.5px;font-weight:600">${formatRichText(q.stem)}</div>
             </div>
             <div class="core-body">
+              ${(q.images || []).map(src => `<div class="circuit-box compact" data-caption="${esc(q.imageCaption || '')}"><span class="circuit-zoom-hint">点击放大</span><img src="${esc(src)}" alt="${esc(q.imageCaption || '电路图')}" loading="lazy"></div>`).join('')}
               <div style="margin-bottom:8px"><b>标准答案：</b><span style="color:var(--ok);font-weight:700">${formatRichText(AnalogEngine.formatCorrectAnswer(q))}</span></div>
               <div style="font-size:13.5px;color:var(--ink-2)">${formatRichText(q.explanation)}</div>
             </div>
@@ -996,10 +1020,12 @@
     $('#drillAllStar', root).addEventListener('click', () => startFilteredQuiz({ status: 'star' }));
     $('#exportDataBtn', root).addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(app.state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = `analog-review-backup-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('已导出学习进度备份 ✓');
     });
     $('#resetDataBtn', root).addEventListener('click', () => {
@@ -1127,9 +1153,9 @@
     const core = params.get('core');
     const ch = params.get('ch');
     const view = params.get('view');
-    if (core) {
+    if (core && getData().coreProblems.some(c => c.id === core)) {
       startFilteredQuiz({ coreId: core });
-    } else if (ch) {
+    } else if (ch && Number(ch) >= 1 && Number(ch) <= 7) {
       startFilteredQuiz({ chapter: Number(ch) });
     } else if (view && ['overview', 'quiz', 'labs', 'exam', 'wrong'].includes(view)) {
       if (view === 'quiz') applyQuizFilters(false);

@@ -11,6 +11,7 @@
   }
   function fmt(s) {
     return esc(s)
+      .replace(/`([^`\n]+)`/g, '<code class="mono">$1</code>')
       .replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>')
       .replace(/\n/g, '<br>');
   }

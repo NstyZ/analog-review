@@ -429,7 +429,7 @@ main.container { min-height: 52vh; }
   cursor: pointer;
 }
 .search-ctrl { min-width: 210px; flex: 1; max-width: 360px; }
-#coreSearchInput { width: 360px; min-width: 260px; max-width: 100%; }
+#coreSearchInput { width: 360px; min-width: min(100%, 260px); max-width: 100%; }
 .search-ctrl::placeholder { color: var(--faint); }
 .select-ctrl:hover,
 .search-ctrl:hover { border-color: var(--ink-2); }

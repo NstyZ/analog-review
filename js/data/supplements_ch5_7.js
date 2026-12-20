@@ -49,7 +49,7 @@
       prompt: "T 型反馈网络反相比例运算电路如图 P6.4 所示，已知 $R_1 = 50\\text{ k}\\Omega$，$R_2 = R_3 = 100\\text{ k}\\Omega$，$R_4 = 2\\text{ k}\\Omega$，集成运放理想。\n（1）习题 6.4：试求电路的输入电阻 $R_i$、等效反馈电阻 $R_{eq}$ 以及比例系数（电压放大倍数）$A_{uf} = u_O / u_I$。\n（2）习题 6.5：设运放最大不失真输出电压 $\\pm U_{OM} = \\pm 14\\text{ V}$，输入直流电压 $u_I = +2\\text{ V}$。试分别求出下列四种单一故障下输出电压 $u_O$ 的值：① $R_2$ 短路；② $R_3$ 短路；③ $R_4$ 短路；④ $R_4$ 断路。",
       images: ["assets/circuits/p6_4.png"],
       solution: "（1）习题 6.4（正常电路参数计算）：\n• 输入电阻：运放反相端虚地（$u_- = u_+ = 0$），故输入电阻即为输入端电阻：\n$$R_i = R_1 = 50\\text{ k}\\Omega$$\n• 节点法推导比例系数：设输入电流 $i_1 = \\frac{u_I}{R_1}$，由虚断得 $i_{R2} = i_1$，节点 $M$ 电位为 $u_M = -i_1 R_2$。\n对节点 $M$ 列 KCL（流出之和为零）：\n$$\\frac{u_M - 0}{R_2} + \\frac{u_M}{R_4} + \\frac{u_M - u_O}{R_3} = 0 \\implies u_O = u_M\\left(1 + \\frac{R_3}{R_2} + \\frac{R_3}{R_4}\\right) = -i_1\\left(R_2 + R_3 + \\frac{R_2 R_3}{R_4}\\right)$$\n• 等效反馈电阻：\n$$R_{eq} = R_2 + R_3 + \\frac{R_2 R_3}{R_4} = 100 + 100 + \\frac{100 \\times 100}{2} = 5200\\text{ k}\\Omega = 5.2\\text{ M}\\Omega$$\n• 电压放大倍数（比例系数）：\n$$A_{uf} = \\frac{u_O}{u_I} = -\\frac{R_{eq}}{R_1} = -\\frac{5200\\text{ k}\\Omega}{50\\text{ k}\\Omega} = -104$$\n\n（2）习题 6.5（四种故障诊断，已知 $u_I = +2\\text{ V}$，$\\pm U_{OM} = \\pm 14\\text{ V}$）：\n• ① $R_2$ 短路：节点 $M$ 直接与虚地 $u_-$ 相连，$u_M = 0$，流过 $R_4$ 的电流为零，电路退化为仅由 $R_1, R_3$ 构成的反相比例电路：\n$$u_O = -\\frac{R_3}{R_1} u_I = -\\frac{100}{50} \\times 2 = -4\\text{ V}$$\n• ② $R_3$ 短路：节点 $M$ 直接与输出端 $u_O$ 相连，$R_4$ 仅作为输出负载接在 $u_O$ 与地之间（不影响理想运放输出电压），电路退化为仅由 $R_1, R_2$ 构成的反相比例电路：\n$$u_O = -\\frac{R_2}{R_1} u_I = -\\frac{100}{50} \\times 2 = -4\\text{ V}$$\n• ③ $R_4$ 短路：节点 $M$ 直接接地！输出端 $u_O$ 经 $R_3$ 被短路到地，无法向反相端提供任何反馈，运放彻底**开环**！此时 $u_+ = 0$，而 $u_- = u_I \\cdot \\frac{R_2}{R_1 + R_2} = +\\frac{4}{3}\\text{ V} > u_+$，运放立即负向饱和：\n$$u_O = -U_{OM} = -14\\text{ V}$$\n• ④ $R_4$ 断路：$R_2$ 与 $R_3$ 简单串联构成反馈电阻（$R_{eq} = R_2 + R_3 = 200\\text{ k}\\Omega$）：\n$$u_O = -\\frac{R_2 + R_3}{R_1} u_I = -\\frac{200}{50} \\times 2 = -8\\text{ V}$$",
-      pitfall: "① $R_4$ 短路时千万别把 $R_4 = 0$ 盲目代入 $R_{eq} = R_2 + R_3 + R_2 R_3 / R_4 = \\infty$ 就停步不前——必须结合物理含义意识到此时反馈彻底中断、运放开环饱和，输出被钳位在 $-U_{OM} = -14\\text{ V}$！② 平衡电阻 $R_5$ 看向反相端的直流电阻应为 $R_1 \\parallel [R_2 + (R_3 \\parallel R_4)] \\approx 33.6\\text{ k}\\Omega$，切忌误用 $R_1 \\parallel R_{eq}$！"
+      pitfall: "① $R_4$ 短路时千万别把 $R_4 = 0$ 盲目代入 $R_{eq} = R_2 + R_3 + R_2 R_3 / R_4 = \\infty$ 就停步不前——必须结合物理含义意识到此时反馈彻底中断、运放开环饱和，输出被钳位在 $-U_{OM} = -14\\text{ V}$！② 平衡电阻 $R_5$ 看向反相端的直流电阻应为 $R_1 \\parallel [R_2 + (R_3 \\parallel R_4)] \\approx 33.5\\text{ k}\\Omega$，切忌误用 $R_1 \\parallel R_{eq}$！"
     },
     {
       id: "c6-p6-8",
@@ -115,7 +115,7 @@
       importance: 3,
       prompt: "图 P7.13(a)~(e) 所示为五种典型的电压比较器电路（设运放均理想，图(b)中与稳压管并联的是正向压降约 $0.2\\text{ V}$ 的锗二极管，图(e)中稳压管限幅为 $\\pm 5\\text{ V}$ 且 $R_1, R_2$ 参数合理）。试分别判断各比较器的类型，定量计算所有阈值电压 $U_T$ 与高低输出电平，并写出完整的电压传输特性。",
       images: ["assets/circuits/p7_13.png"],
-      solution: "逐一精析五种比较器：\n\n• 图 (a) 同相输入单限比较器：\n  - 反相端接地（$u_- = 0$）；$u_I$ 与 $+3\\text{ V}$ 经两只相等的 $R_1 = 10\\text{ k}\\Omega$ 叠加至同相端：$u_+ = \\frac{u_I + 3}{2}$。\n  - 令 $u_+ = u_- = 0$，得阈值电压 $U_T = -3\\text{ V}$。\n  - 传输特性：$u_I > -3\\text{ V}$ 时 $u_O = +U_Z = +8\\text{ V}$；$u_I < -3\\text{ V}$ 时 $u_O = -U_Z = -8\\text{ V}$。\n\n• 图 (b) 同相输入过零比较器（不对称稳压+锗管限幅）：\n  - $u_+ = u_I$，$u_- = 0$，故阈值电压 $U_T = 0\\text{ V}$。\n  - 当 $u_I > 0$ 时运放输出正饱和，$D_Z$ 反向击穿稳压、锗管截止，故 $u_O = +U_Z = +5\\text{ V}$。\n  - 当 $u_I < 0$ 时运放输出负饱和，$D_Z$（硅）与锗管均正偏，因锗管正向导通压降（$\\approx 0.2\\text{ V}$）远低于硅管（$\\approx 0.7\\text{ V}$），锗管率先导通钳位，故 $u_O \\approx -0.2\\text{ V}$。\n\n• 图 (c) 反相输入滞回比较器：\n  - $u_- = u_I$，由叠加定理得 $u_+ = \\frac{R_2}{R_1 + R_2}(+3\\text{ V}) + \\frac{R_1}{R_1 + R_2} u_O = \\frac{20}{30}\\times 3 + \\frac{10}{30} u_O = 2 + \\frac{1}{3} u_O$。\n  - $u_O = +6\\text{ V}$ 时，上阈值 $U_{T2} = 2 + \\frac{6}{3} = +4\\text{ V}$；\n  - $u_O = -6\\text{ V}$ 时，下阈值 $U_{T1} = 2 + \\frac{-6}{3} = 0\\text{ V}$；回差 $\\Delta U_T = 4\\text{ V}$。\n  - 传输特性（顺时针回线）：$u_I$ 上升过 $+4\\text{ V}$ 时 $u_O$ 由 $+6\\text{ V}$ 跳至 $-6\\text{ V}$；$u_I$ 下降过 $0\\text{ V}$ 时 $u_O$ 由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$。\n\n• 图 (d) 同相输入滞回比较器：\n  - $u_- = +3\\text{ V}$，$u_+ = \\frac{20}{30} u_I + \\frac{10}{30} u_O$。令 $u_+ = u_- = 3\\text{ V}$，解得翻转条件：\n  $$u_I = 4.5 - 0.5 u_O$$\n  - $u_O = +6\\text{ V}$ 时，下阈值 $U_{T1} = 4.5 - 3 = +1.5\\text{ V}$；\n  - $u_O = -6\\text{ V}$ 时，上阈值 $U_{T2} = 4.5 + 3 = +7.5\\text{ V}$；回差 $\\Delta U_T = 7.5 - 1.5 = 6\\text{ V}$。\n  - 传输特性（逆时针回线）：$u_I$ 上升过 $+7.5\\text{ V}$ 时 $u_O$ 由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$；$u_I$ 下降过 $+1.5\\text{ V}$ 时 $u_O$ 由 $+6\\text{ V}$ 跳至 $-6\\text{ V}$。\n\n• 图 (e) 窗口比较器（双限比较器）：\n  - 阈值 $U_{TL} = -3\\text{ V}$、$U_{TH} = +3\\text{ V}$。注意两二极管 $D_1, D_2$ 阴极均朝左接运放输出端！\n  - 当 $-3\\text{ V} < u_I < +3\\text{ V}$（窗口内）时：$A_1$、$A_2$ 均输出 $+U_{OM}$，$D_1$、$D_2$ 均反偏截止，输出端由 $+V_{CC}$ 经 $R_2$ 上拉至正向稳压击穿：$u_O = +5\\text{ V}$。\n  - 当 $u_I > +3\\text{ V}$（$A_1$ 负饱和、$D_1$ 导通）或 $u_I < -3\\text{ V}$（$A_2$ 负饱和、$D_2$ 导通）时，输出被拉低至反向稳压击穿：$u_O = -5\\text{ V}$。",
+      solution: "逐一精析五种比较器：\n\n• 图 (a) 同相输入单限比较器：\n  - 反相端接地（$u_- = 0$）；$u_I$ 与 $+3\\text{ V}$ 经两只相等的 $R_1 = 10\\text{ k}\\Omega$ 叠加至同相端：$u_+ = \\frac{u_I + 3}{2}$。\n  - 令 $u_+ = u_- = 0$，得阈值电压 $U_T = -3\\text{ V}$。\n  - 传输特性：$u_I > -3\\text{ V}$ 时 $u_O = +U_Z = +8\\text{ V}$；$u_I < -3\\text{ V}$ 时 $u_O = -U_Z = -8\\text{ V}$。\n\n• 图 (b) 同相输入过零比较器（不对称稳压+锗管限幅）：\n  - $u_+ = u_I$，$u_- = 0$，故阈值电压 $U_T = 0\\text{ V}$。\n  - 当 $u_I > 0$ 时运放输出正饱和，$D_Z$ 反向击穿稳压、锗管截止，故 $u_O = +U_Z = +5\\text{ V}$。\n  - 当 $u_I < 0$ 时运放输出负饱和，$D_Z$（硅）与锗管均正偏，因锗管正向导通压降（$\\approx 0.2\\text{ V}$）远低于硅管（$\\approx 0.7\\text{ V}$），锗管率先导通钳位，故 $u_O \\approx -0.2\\text{ V}$。\n\n• 图 (c) 反相输入滞回比较器：\n  - $u_- = u_I$，由叠加定理得 $u_+ = \\frac{R_2}{R_1 + R_2}(+3\\text{ V}) + \\frac{R_1}{R_1 + R_2} u_O = \\frac{20}{30}\\times 3 + \\frac{10}{30} u_O = 2 + \\frac{1}{3} u_O$。\n  - $u_O = +6\\text{ V}$ 时，上阈值 $U_{T2} = 2 + \\frac{6}{3} = +4\\text{ V}$；\n  - $u_O = -6\\text{ V}$ 时，下阈值 $U_{T1} = 2 + \\frac{-6}{3} = 0\\text{ V}$；回差 $\\Delta U_T = 4\\text{ V}$。\n  - 传输特性（顺时针回线）：$u_I$ 上升过 $+4\\text{ V}$ 时 $u_O$ 由 $+6\\text{ V}$ 跳至 $-6\\text{ V}$；$u_I$ 下降过 $0\\text{ V}$ 时 $u_O$ 由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$。\n\n• 图 (d) 同相输入滞回比较器：\n  - $u_- = +3\\text{ V}$，$u_+ = \\frac{20}{30} u_I + \\frac{10}{30} u_O$。令 $u_+ = u_- = 3\\text{ V}$，解得翻转条件：\n  $$u_I = 4.5 - 0.5 u_O$$\n  - $u_O = +6\\text{ V}$ 时，下阈值 $U_{T1} = 4.5 - 3 = +1.5\\text{ V}$；\n  - $u_O = -6\\text{ V}$ 时，上阈值 $U_{T2} = 4.5 + 3 = +7.5\\text{ V}$；回差 $\\Delta U_T = 7.5 - 1.5 = 6\\text{ V}$。\n  - 传输特性（逆时针回线）：$u_I$ 上升过 $+7.5\\text{ V}$ 时 $u_O$ 由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$；$u_I$ 下降过 $+1.5\\text{ V}$ 时 $u_O$ 由 $+6\\text{ V}$ 跳至 $-6\\text{ V}$。\n\n• 图 (e) 窗口比较器（双限比较器）：\n  - 阈值 $U_{TL} = -3\\text{ V}$、$U_{TH} = +3\\text{ V}$。注意两二极管 $D_1, D_2$ 阴极均朝左接运放输出端！\n  - 当 $-3\\text{ V} < u_I < +3\\text{ V}$（窗口内）时：$A_1$、$A_2$ 均输出 $+U_{OM}$，$D_1$、$D_2$ 均反偏截止，输出端由 $+V_{CC}$ 经 $R_2$ 上拉，正向限幅/稳压在 $+5\\text{ V}$（$u_O = +5\\text{ V}$）。\n  - 当 $u_I > +3\\text{ V}$（$A_1$ 负饱和、$D_1$ 导通）或 $u_I < -3\\text{ V}$（$A_2$ 负饱和、$D_2$ 导通）时，输出被拉低，反向限幅/稳压在 $-5\\text{ V}$（$u_O = -5\\text{ V}$）。",
       pitfall: "① 图 (a) 虽有负阈值 $U_T = -3\\text{ V}$，但 $u_I$ 接在**同相端**，是同相单限而非反相单限！② 图 (b) 专门标出“锗管”二字，考的就是负电平为 $-0.2\\text{ V}$ 而非 $-0.7\\text{ V}$！③ 图 (d) 同相滞回求阈值时，$u_O = +U_Z$ 对应的是**下**阈值 $U_{T1}$，$u_O = -U_Z$ 对应的是**上**阈值 $U_{T2}$，恰好与反相滞回图 (c) 相反！④ 图 (e) 看清二极管阴极朝左，窗口内两管截止由 $+V_{CC}$ 上拉输出 $+5\\text{ V}$！"
     }
   ]);
@@ -168,7 +168,7 @@
         aliases: ["-60", "-60dB", "-60 dB"]
       },
       explanation: "该基本放大电路的中频增益为 $20\\lg(10^4) = 80\\text{ dB}$；在 $f_{H1} = 10^4\\text{ Hz}$ 处转为 $-20\\text{ dB/十倍频}$ 下降，至二重极点 $f_{H2} = f_{H3} = 10^5\\text{ Hz}$ 处下降了 $20\\text{ dB}$，增益为 $60\\text{ dB}$，此后以 $-60\\text{ dB/十倍频}$ 陡降。为保证稳定不自激，须使 $20\\lg(1/|\\dot{F}|) > 60\\text{ dB}$，即 $20\\lg|\\dot{F}| < -60\\text{ dB}$（对应 $|\\dot{F}| < 10^{-3}$）。",
-      keyFormula: "$20\\lg|\\dot{A}(10^5\\text{ Hz})| = 80 - 20 = 60\\text{ dB} \\implies 20\\lg|\\dot{F}| < -60\\text{ dB}$"
+      keyFormula: "$20\\lg|\\dot{F}| < -20\\lg|\\dot{A}(f_{\\text{拐点}})|$"
     },
     {
       id: "s5-q03",
@@ -184,11 +184,11 @@
       imageCaption: "图 T5.4",
       options: [
         "2 个极点，最大高频附加相移趋近 $-180^\\circ$",
-        "3 个极点（$10^4\\text{ Hz}$ 单极点 + $10^5\\text{ Hz}$ 二重极点），最大高频附加相移趋近 $-270^\\circ$",
         "4 个极点，最大高频附加相移趋近 $-360^\\circ$",
+        "3 个极点（$10^4\\text{ Hz}$ 单极点 + $10^5\\text{ Hz}$ 二重极点），最大高频附加相移趋近 $-270^\\circ$",
         "1 个极点，最大高频附加相移趋近 $-90^\\circ$"
       ],
-      answer: 1,
+      answer: 2,
       explanation: "每增加一个高频极点，幅频特性斜率减小 $20\\text{ dB/十倍频}$，最大附加相移增加 $-90^\\circ$。图 T5.4 在 $10^4\\text{ Hz}$ 处斜率由 $0$ 变为 $-20\\text{ dB/十倍频}$（1 个极点），在 $10^5\\text{ Hz}$ 处斜率由 $-20$ 骤变为 $-60\\text{ dB/十倍频}$（一次增加 2 个重极点），共 3 个高频极点，极限高频附加相移为 $3 \\times (-90^\\circ) = -270^\\circ$。",
       keyFormula: "$-60\\text{ dB/十倍频} \\iff 3\\text{ 个极点} \\implies \\varphi_{\\max} = -270^\\circ$"
     },
@@ -227,7 +227,7 @@
         aliases: ["100", "100倍", "10^2"]
       },
       explanation: "深度负反馈下闭环放大倍数 $|\\dot{A}_{uf}| \\approx \\frac{1}{|\\dot{F}|}$。由图 T5.4 的稳定条件 $20\\lg(1/|\\dot{F}|) > 40\\text{ dB}$，换算为真值即 $|\\dot{A}_{uf}| \\approx \\frac{1}{|\\dot{F}|} > 10^{40/20} = 100$。",
-      keyFormula: "$20\\lg|\\dot{A}_{uf}| > 40\\text{ dB} \\implies |\\dot{A}_{uf}| > 100$"
+      keyFormula: "$20\\lg|\\dot{A}_{uf}| > 20\\lg|\\dot{A}(f_{\\text{拐点}})|$"
     },
     {
       id: "s5-q06",
@@ -247,8 +247,8 @@
         "采用简单电容滞后补偿大幅降低第一极点频率 $f_{H1}$，使 $-20\\text{ dB/十倍频}$ 斜线在第二极点前降至 $0\\text{ dB}$ 以下，可消除电压跟随器的自激"
       ],
       answer: [0, 1, 2, 3],
-      explanation: "四项均完全正确！① 中频本是负反馈（自带 $-180^\\circ$），故附加相移再达 $\\pm 180^\\circ$ 即转化为正反馈，平衡条件为 $\\varphi_A+\\varphi_F=(2n+1)\\pi$ 且 $|\\dot{A}\\dot{F}|=1$；② 单极点附加相移绝对值永小于 $90^\\circ$，绝不自激；③ 图 T5.4 要求 $|\\dot{F}| < 0.01$，若直接取 $F=1$ 则在 $-180^\\circ$ 处环路增益远大于 $1$，必然自激；④ 主极点滞后补偿（把 $f_{H1}$ 压低至 $\\le 10\\text{ Hz}$）是集成运放实现单位增益稳定的经典手段。",
-      keyFormula: "$\\text{自激起振}：\\varphi_A+\\varphi_F=(2n+1)\\pi\\text{ 且 }|\\dot{A}\\dot{F}| \\ge 1$"
+      explanation: "四项均完全正确！① 中频本是负反馈（自带 $-180^\\circ$），故附加相移再达 $\\pm 180^\\circ$ 即转化为正反馈，平衡条件为 $\\varphi_A+\\varphi_F=(2n+1)\\pi$ 且 $|\\dot{A}\\dot{F}|=1$；② 单极点附加相移绝对值永小于 $90^\\circ$，绝不自激；③ 图 T5.4 要求 $|\\dot{F}| < 0.01$，若直接取 $F=1$ 则在 $-180^\\circ$ 处环路增益远大于 $1$，必然自激；④ 对于图 T5.4（$60\\text{ dB}$、$10^5\\text{ Hz}$ 双极点），将 $f_{H1}$ 压低至 $\\le 100\\text{ Hz}$ 即可满足要求；对于一般 $100\\text{ dB} / 1\\text{ MHz}$ 通用运放则需压低至 $\\le 10\\text{ Hz}$。",
+      keyFormula: "$\\text{自激起振：}\\varphi_A+\\varphi_F=(2n+1)\\pi\\text{ 且 }|\\dot{A}\\dot{F}| \\ge 1$"
     },
 
     // =========================================================================
@@ -318,7 +318,7 @@
         aliases: ["18.5", "18.5k", "18.5kΩ", "18.5 kΩ", "18.5kohm"]
       },
       explanation: "深度电流串联负反馈下 $u_{G2} \\approx u_{G1} = u_I = 5\\text{ V}$。MOSFET 栅极电流为零，故反馈支路电流 $i_f = \\frac{u_{G2}}{R_1} = \\frac{5\\text{ V}}{10\\text{ k}\\Omega} = 0.5\\text{ mA}$。发射极总电流 $i_E \\approx i_L = 10\\text{ mA}$ 分为 $i_{R6}$ 与 $i_f$ 两路，因此 $i_{R6} = 10 - 0.5 = 9.5\\text{ mA}$，发射极电位 $u_E = 9.5\\text{ mA} \\times 1.5\\text{ k}\\Omega = 14.25\\text{ V}$。于是 $R_f = \\frac{u_E - u_{G2}}{i_f} = \\frac{14.25 - 5}{0.5} = 18.5\\text{ k}\\Omega$。",
-      keyFormula: "$i_{R6} = i_L - \\frac{u_I}{R_1},\\quad R_f = R_1 R_6\\frac{i_L}{u_I} - R_1 - R_6 = 18.5\\text{ k}\\Omega$"
+      keyFormula: "$i_{R6} = i_L - \\frac{u_I}{R_1},\\quad R_f = R_1 R_6\\frac{i_L}{u_I} - R_1 - R_6$"
     },
     {
       id: "s5-q10",
@@ -334,11 +334,11 @@
       imageCaption: "图 P5.14",
       options: [
         "偏小 $1.5\\text{ k}\\Omega$（算出 $17\\text{ k}\\Omega$）",
-        "偏大 $1.5\\text{ k}\\Omega$（算出 $20\\text{ k}\\Omega$）",
         "偏大 $3.0\\text{ k}\\Omega$（算出 $21.5\\text{ k}\\Omega$）",
+        "偏大 $1.5\\text{ k}\\Omega$（算出 $20\\text{ k}\\Omega$）",
         "完全相等（均为 $18.5\\text{ k}\\Omega$）"
       ],
-      answer: 1,
+      answer: 2,
       explanation: "若错误地认为 $i_{R6} = i_L = 10\\text{ mA}$，则高估了发射极电位 $u_E = 10\\text{ mA} \\times 1.5\\text{ k}\\Omega = 15\\text{ V}$（实际为 $14.25\\text{ V}$），按分压公式算得 $R_f = \\frac{15 - 5}{0.5} = 20\\text{ k}\\Omega$，比精确值 $18.5\\text{ k}\\Omega$ 恰好偏大了 $1.5\\text{ k}\\Omega$（也就是 $R_6$ 的阻值！）。",
       keyFormula: "$R_{f\\text{近似}} - R_{f\\text{精确}} = 20 - 18.5 = 1.5\\text{ k}\\Omega = R_6$"
     },
@@ -362,7 +362,7 @@
         aliases: ["6", "6.0", "6mA", "6 mA"]
       },
       explanation: "由电路的精确互导公式 $\\frac{i_L}{u_I} = \\frac{R_1 + R_f + R_6}{R_1 R_6} = \\frac{10 + 18.5 + 1.5}{10 \\times 1.5} = \\frac{30}{15} = 2\\text{ mA/V}$。当 $u_I = 3\\text{ V}$ 时，$i_L = 2\\text{ mA/V} \\times 3\\text{ V} = 6\\text{ mA}$。",
-      keyFormula: "$i_L = \\frac{R_1 + R_f + R_6}{R_1 R_6} u_I = 2\\text{ mS} \\times 3\\text{ V} = 6\\text{ mA}$"
+      keyFormula: "$i_L = \\frac{R_1 + R_f + R_6}{R_1 R_6} u_I$"
     },
     {
       id: "s5-q12",
@@ -395,11 +395,11 @@
       options: [
         "输入级采用对称 MOSFET 差分放大电路，兼具极高输入电阻与抑制零点漂移的双重优势",
         "引入深度电流串联负反馈后，电路呈现极高输入电阻与极高输出电阻，近似理想压控恒流源（VCCS）",
-        "其精确互导放大倍数公式为 $A_{gf} = \\frac{i_L}{u_I} \\approx \\frac{R_1 + R_f + R_6}{R_1 R_6}$",
-        "增大取样电阻 $R_6$ 的阻值，可以在电源电压 $+V_{CC}$ 不变的情况下显著提高最大不失真输出电流 $i_{L\\max}$"
+        "增大取样电阻 $R_6$ 的阻值，可以在电源电压 $+V_{CC}$ 不变的情况下显著提高最大不失真输出电流 $i_{L\\max}$",
+        "其精确互导放大倍数公式为 $A_{gf} = \\frac{i_L}{u_I} \\approx \\frac{R_1 + R_f + R_6}{R_1 R_6}$"
       ],
-      answer: [0, 1, 2],
-      explanation: "A、B、C 三项均完全正确！D 项错误：在固定电源电压 $+V_{CC}$ 下，取样电阻 $R_6$ 越大，相同电流在 $R_6$ 上消耗的压降 $i_{R6} R_6$ 越大，留给输出管集-射极和电流表的电压裕量越小，输出管越早进入饱和区，反而会**减小**最大不失真输出电流 $i_{L\\max}$。",
+      answer: [0, 1, 3],
+      explanation: "A、B、D 三项均完全正确！C 项错误：在固定电源电压 $+V_{CC}$ 下，取样电阻 $R_6$ 越大，相同电流在 $R_6$ 上消耗的压降 $i_{R6} R_6$ 越大，留给输出管集-射极和电流表的电压裕量越小，输出管越早进入饱和区，反而会**减小**最大不失真输出电流 $i_{L\\max}$。",
       keyFormula: "$A_{gf} = \\frac{i_L}{u_I} = \\frac{R_1 + R_f + R_6}{R_1 R_6}$"
     },
 
@@ -426,7 +426,7 @@
         aliases: ["-104", "-104.0"]
       },
       explanation: "先求 T 型网络等效反馈电阻：$R_{eq} = R_2 + R_3 + \\frac{R_2 R_3}{R_4} = 100 + 100 + \\frac{100 \\times 100}{2} = 5200\\text{ k}\\Omega$。由此得反相比例放大倍数 $A_{uf} = -\\frac{R_{eq}}{R_1} = -\\frac{5200}{50} = -104$。",
-      keyFormula: "$A_{uf} = -\\frac{R_2 + R_3 + R_2 R_3 / R_4}{R_1} = -104$"
+      keyFormula: "$A_{uf} = -\\frac{R_2 + R_3 + R_2 R_3 / R_4}{R_1}$"
     },
     {
       id: "s6-q02",
@@ -470,7 +470,7 @@
         aliases: ["-4", "-4.0", "-4V", "-4 V"]
       },
       explanation: "当 $R_2$ 短路时，节点 $M$ 直接连至反相端（虚地 $u_M = u_- = 0$），故接地电阻 $R_4$ 两端电压为零、无电流流过，等效反馈电阻退化为 $R_{eq} = R_3 = 100\\text{ k}\\Omega$。于是 $u_O = -\\frac{R_3}{R_1} u_I = -\\frac{100}{50} \\times 2 = -4\\text{ V}$（未饱和）。",
-      keyFormula: "$R_2\\text{ 短路} \\implies u_M = 0 \\implies u_O = -\\frac{R_3}{R_1} u_I = -4\\text{ V}$"
+      keyFormula: "$R_2\\text{ 短路} \\implies u_M = 0 \\implies u_O = -\\frac{R_3}{R_1} u_I$"
     },
     {
       id: "s6-q04",
@@ -514,7 +514,7 @@
         aliases: ["-8", "-8.0", "-8V", "-8 V"]
       },
       explanation: "当 $R_4$ 断路时，$R_2$ 与 $R_3$ 简单串联作为反馈电阻，$R_{eq} = R_2 + R_3 = 200\\text{ k}\\Omega$。此时 $u_O = -\\frac{R_2 + R_3}{R_1} u_I = -\\frac{200}{50} \\times 2 = -8\\text{ V}$（未超限幅 $\\pm 14\\text{ V}$）。",
-      keyFormula: "$R_4\\text{ 断路} \\implies u_O = -\\frac{R_2 + R_3}{R_1} u_I = -8\\text{ V}$"
+      keyFormula: "$R_4\\text{ 断路} \\implies u_O = -\\frac{R_2 + R_3}{R_1} u_I$"
     },
     {
       id: "s6-q06",
@@ -546,13 +546,13 @@
       imageCaption: "图 P6.4",
       options: [
         "可用中小阻值的精密电阻实现等效数 $\\text{M}\\Omega$ 的反馈电阻，避免超高阻值电阻带来的热噪声与精度差问题",
-        "能够在获得高电压增益的同时，维持较高的输入电阻 $R_i = R_1$",
-        "若要减小输出失调，同相端平衡电阻 $R_5$ 应按反相端对地直流等效电阻 $R_1 \\parallel [R_2 + (R_3 \\parallel R_4)] \\approx 33.6\\text{ k}\\Omega$ 选取",
-        "同相端平衡电阻 $R_5$ 应直接等于 $R_1 \\parallel R_{eq} = 50\\text{ k}\\Omega \\parallel 5200\\text{ k}\\Omega \\approx 49.5\\text{ k}\\Omega$"
+        "同相端平衡电阻 $R_5$ 应直接等于 $R_1 \\parallel R_{eq} = 50\\text{ k}\\Omega \\parallel 5200\\text{ k}\\Omega \\approx 49.5\\text{ k}\\Omega$",
+        "若要减小输出失调，同相端平衡电阻 $R_5$ 应按反相端对地直流等效电阻 $R_1 \\parallel [R_2 + (R_3 \\parallel R_4)] \\approx 33.5\\text{ k}\\Omega$ 选取",
+        "能够在获得高电压增益的同时，维持较高的输入电阻 $R_i = R_1$"
       ],
-      answer: [0, 1, 2],
-      explanation: "A、B、C 均正确！特别注意 C 与 D 的对比：计算直流输入偏置电流的平衡电阻 $R_5$ 时，应令 $u_I = 0$ 且理想运放输出端对地短路（$u_O = 0$），从反相端看进去的直流电阻是 $R_1$ 与 $R_2 + (R_3 \\parallel R_4)$ 的并联（约 $33.6\\text{ k}\\Omega$），而**不是** $R_1 \\parallel R_{eq}$！",
-      keyFormula: "$R_5 = R_1 \\parallel [R_2 + (R_3 \\parallel R_4)] \\approx 33.6\\text{ k}\\Omega$"
+      answer: [0, 2, 3],
+      explanation: "A、C、D 均正确！特别注意 C 与 B 的对比：计算直流输入偏置电流的平衡电阻 $R_5$ 时，应令 $u_I = 0$ 且理想运放输出端对地短路（$u_O = 0$），从反相端看进去的直流电阻是 $R_1$ 与 $R_2 + (R_3 \\parallel R_4)$ 的并联（约 $33.5\\text{ k}\\Omega$，精确值 $33.55\\text{ k}\\Omega$），而**不是** $R_1 \\parallel R_{eq}$！",
+      keyFormula: "$R_5 = R_1 \\parallel [R_2 + (R_3 \\parallel R_4)] \\approx 33.5\\text{ k}\\Omega$"
     },
 
     // =========================================================================
@@ -578,7 +578,7 @@
         aliases: ["0.6", "0.6mA", "0.6 mA", "0.60", "0.60mA"]
       },
       explanation: "由同相端虚断得 $u_+ = U_Z = 6\\text{ V}$；由虚短得 $u_- = u_+ = 6\\text{ V}$；流过 $R_2$ 的电流 $I_{R2} = \\frac{u_-}{R_2} = \\frac{6\\text{ V}}{10\\text{ k}\\Omega} = 0.6\\text{ mA}$。再由反相端虚断，该电流全部由负载 $R_L$ 提供，故 $I_L = 0.6\\text{ mA}$。",
-      keyFormula: "$I_L = \\frac{U_Z}{R_2} = \\frac{6\\text{ V}}{10\\text{ k}\\Omega} = 0.6\\text{ mA}$"
+      keyFormula: "$I_L = \\frac{U_Z}{R_2}$"
     },
     {
       id: "s6-q09",
@@ -644,7 +644,7 @@
         aliases: ["10", "10.0", "10k", "10kΩ", "10 kΩ", "10kohm"]
       },
       explanation: "注意运放输出端对地电压并非 $U_O$，而是 $u_{OA} = u_- + U_O = U_Z + I_L R_L$！为防止运放正向饱和，必须满足 $U_Z + I_L R_L \\le U_{OM}$，即 $6 + 0.6\\text{ mA} \\cdot R_L \\le 12\\text{ V}$，解得 $R_{L\\max} = \\frac{12 - 6}{0.6\\text{ mA}} = 10\\text{ k}\\Omega$。",
-      keyFormula: "$u_{OA} = U_Z + I_L R_L \\le U_{OM} \\implies R_{L\\max} = \\frac{U_{OM} - U_Z}{I_L} = 10\\text{ k}\\Omega$"
+      keyFormula: "$u_{OA} = U_Z + I_L R_L \\le U_{OM} \\implies R_{L\\max} = \\frac{U_{OM} - U_Z}{I_L}$"
     },
     {
       id: "s6-q12",
@@ -675,13 +675,13 @@
       images: ["assets/circuits/p6_8.png"],
       imageCaption: "图 P6.8",
       options: [
-        "负载电阻 $R_L$ 两端均不直接接地，属于“浮地负载”恒流源",
+        "只要增大电源电压 $+V_{CC}$，$I_L$ 就会随之成正比增大",
         "在运放处于线性区且不超过最大输出电流的范围内，调节 $R_L$ 时负载电压 $U_O = I_L R_L$ 随之线性变化而 $I_L$ 恒定",
         "若稳压管 $D_Z$ 发生断路故障，$u_+$ 将上升至 $+V_{CC}$，导致电路失控、$I_L$ 剧增甚至运放饱和",
-        "只要增大电源电压 $+V_{CC}$，$I_L$ 就会随之成正比增大"
+        "负载电阻 $R_L$ 两端均不直接接地，属于“浮地负载”恒流源"
       ],
-      answer: [0, 1, 2],
-      explanation: "A、B、C 均正确！D 项错误：在稳压管 $D_Z$ 正常反向击穿稳压的范围内，改变 $+V_{CC}$ 只会改变限流电阻 $R$ 与稳压管 $D_Z$ 的电流，基准电压 $U_Z = 6\\text{ V}$ 保持稳定，因此恒流值 $I_L = U_Z / R_2$ 基本不受 $+V_{CC}$ 波动的影响。",
+      answer: [1, 2, 3],
+      explanation: "B、C、D 均正确！A 项错误：在稳压管 $D_Z$ 正常反向击穿稳压的范围内，改变 $+V_{CC}$ 只会改变限流电阻 $R$ 与稳压管 $D_Z$ 的电流，基准电压 $U_Z = 6\\text{ V}$ 保持稳定，因此恒流值 $I_L = U_Z / R_2$ 基本不受 $+V_{CC}$ 波动的影响。",
       keyFormula: "$U_O = I_L R_L,\\quad I_L = \\frac{U_Z}{R_2}\\text{（与 }+V_{CC}\\text{、}R_L\\text{ 无关）}$"
     },
 
@@ -746,11 +746,11 @@
       imageCaption: "图 P6.23",
       options: [
         "$u_{O1} = 0$，$u_{O2} = 0$，仅 $u_{O3} \\neq 0$",
-        "$u_{O2} = 0$，$u_{O3} = 0$，仅 $u_{O1} \\neq 0$",
         "$u_{O1} = 0$，$u_{O3} = 0$，仅 $u_{O2} \\neq 0$",
+        "$u_{O2} = 0$，$u_{O3} = 0$，仅 $u_{O1} \\neq 0$",
         "$u_{O1}, u_{O2}, u_{O3}$ 均等于零"
       ],
-      answer: 1,
+      answer: 2,
       explanation: "当 $f \\to \\infty$ 时，积分电容 $C$ 容抗趋零（短路），$A_2$ 与 $A_3$ 的输出端均直接短接到各自的虚地反相端，故 $u_{O2} = 0$、$u_{O3} = 0$；此时 $A_1$ 退化为纯电阻同相比例电路，输出 $u_{O1} = k_1 u_I \\neq 0$，直观印证了 $u_{O1}$ 为高通输出！",
       keyFormula: "$f \\to \\infty \\implies C\\text{ 短路} \\implies u_{O2}=u_{O3}=0,\\; u_{O1} \\neq 0$"
     },
@@ -774,7 +774,7 @@
         aliases: ["1.59", "1.59kHz", "1.59 kHz", "1.6", "1.6kHz", "1.6 kHz"]
       },
       explanation: "由传递函数特征分母 $s^2 R_6 R_7 C^2 + k_2 s R_7 C + \\frac{R_4}{R_3} = 0$，得特征角频率 $\\omega_0 = \\frac{1}{C}\\sqrt{\\frac{R_4}{R_3 R_6 R_7}}$。当 $R_3 = R_4$ 且 $R_6 = R_7 = 10\\text{ k}\\Omega$ 时，$f_0 = \\frac{1}{2\\pi R_6 C} = \\frac{1}{2\\pi \\times 10^4 \\times 10^{-8}} \\approx 1591.5\\text{ Hz} \\approx 1.59\\text{ kHz}$。",
-      keyFormula: "$f_0 = \\frac{1}{2\\pi C}\\sqrt{\\frac{R_4}{R_3 R_6 R_7}} = \\frac{1}{2\\pi R_6 C} \\approx 1.59\\text{ kHz}$"
+      keyFormula: "$f_0 = \\frac{1}{2\\pi C}\\sqrt{\\frac{R_4}{R_3 R_6 R_7}} = \\frac{1}{2\\pi R_6 C}$"
     },
     {
       id: "s6-q18",
@@ -838,7 +838,7 @@
         aliases: ["2", "2.0", "2k", "2kΩ", "2 kΩ", "2kohm"]
       },
       explanation: "文氏电桥起振条件为同相放大倍数 $A_{uf} = 1 + \\frac{R_f + R'_w}{R} > 3$，即 $R_f + R'_w > 2R = 20\\text{ k}\\Omega$。已知 $R_f = 18\\text{ k}\\Omega$，故 $R'_w > 20 - 18 = 2\\text{ k}\\Omega$。",
-      keyFormula: "$1 + \\frac{R_f + R'_w}{R} > 3 \\implies R'_w > 2R - R_f = 2\\text{ k}\\Omega$"
+      keyFormula: "$1 + \\frac{R_f + R'_w}{R} > 3 \\implies R'_w > 2R - R_f$"
     },
     {
       id: "s7-q02",
@@ -853,13 +853,13 @@
       images: ["assets/circuits/p7_6.png"],
       imageCaption: "图 P7.6",
       options: [
-        "$159\\text{ Hz} \\sim 1.6\\text{ kHz}$",
         "$145\\text{ Hz} \\sim 1.6\\text{ kHz}$",
+        "$159\\text{ Hz} \\sim 1.6\\text{ kHz}$",
         "$14.5\\text{ Hz} \\sim 159\\text{ Hz}$",
         "$1.45\\text{ kHz} \\sim 16\\text{ kHz}$"
       ],
-      answer: 1,
-      explanation: "选频臂电阻 $R_{\\text{臂}} = R_1 + R_2 \\in [10\\text{ k}\\Omega,\\, 110\\text{ k}\\Omega]$。最高频率 $f_{\\max} = \\frac{1}{2\\pi \\times 10^4 \\times 10^{-8}} \\approx 1592\\text{ Hz} \\approx 1.6\\text{ kHz}$；最低频率 $f_{\\min} = \\frac{1}{2\\pi \\times 1.1\\times 10^5 \\times 10^{-8}} \\approx 144.7\\text{ Hz} \\approx 145\\text{ Hz}$。注意别漏加 $R_1 = 10\\text{ k}\\Omega$ 而错选 A！",
+      answer: 0,
+      explanation: "选频臂电阻 $R_{\\text{臂}} = R_1 + R_2 \\in [10\\text{ k}\\Omega,\\, 110\\text{ k}\\Omega]$。最高频率 $f_{\\max} = \\frac{1}{2\\pi \\times 10^4 \\times 10^{-8}} \\approx 1592\\text{ Hz} \\approx 1.6\\text{ kHz}$；最低频率 $f_{\\min} = \\frac{1}{2\\pi \\times 1.1\\times 10^5 \\times 10^{-8}} \\approx 144.7\\text{ Hz} \\approx 145\\text{ Hz}$。注意别漏加 $R_1 = 10\\text{ k}\\Omega$ 而错选 B！",
       keyFormula: "$f_0 = \\frac{1}{2\\pi(R_1+R_2)C} \\in [145\\text{ Hz},\\, 1.6\\text{ kHz}]$"
     },
     {
@@ -882,7 +882,7 @@
         aliases: ["159", "159Hz", "159 Hz", "160", "160Hz", "160 Hz"]
       },
       explanation: "电容 $C$ 增大为原来的 $10$ 倍，振荡频率整体降为原来的 $\\frac{1}{10}$。当 $R_2 = 0$ 时，$f_{\\max} = \\frac{1}{2\\pi \\times 10\\text{ k}\\Omega \\times 0.1\\ \\mu\\text{F}} = \\frac{1000}{2\\pi} \\approx 159.2\\text{ Hz}$。",
-      keyFormula: "$f_{\\max} = \\frac{1}{2\\pi R_1 C} \\approx 159\\text{ Hz}$"
+      keyFormula: "$f_{\\max} = \\frac{1}{2\\pi R_1 C}$"
     },
     {
       id: "s7-q04",
@@ -898,12 +898,12 @@
       imageCaption: "图 P7.6",
       options: [
         "提高电路在谐振频率处的正反馈系数，使其大于 $1/3$",
-        "限定最高振荡频率，并防止 $R_2$ 调至零时电容直接短接运放输出端与同相端造成过载停振",
+        "替代非线性稳幅环节，自动消除波形削波失真",
         "提供运放同相端的直流电源偏置",
-        "替代非线性稳幅环节，自动消除波形削波失真"
+        "限定最高振荡频率，并防止 $R_2$ 调至零时电容直接短接运放输出端与同相端造成过载停振"
       ],
-      answer: 1,
-      explanation: "若没有固定电阻 $R_1$，当双联电位器 $R_2$ 调到 $0$ 时，选频电阻变为零，并联臂电阻直接将同相端短接到地且串联电容将输出端直接短接到地，既无法限定最高频率 $f_{\\max}$ 又会使运放输出严重过载。",
+      answer: 3,
+      explanation: "若没有固定电阻 $R_1$，当双联电位器 $R_2$ 调到 $0$ 时，选频电阻变为零，并联臂将同相端短接到地，且串联电容直接短接输出端与同相端（从而将输出端经电容短路至地），既无法限定最高频率 $f_{\\max}$ 又会使运放输出严重过载。",
       keyFormula: "$R_{\\text{臂}\\min} = R_1 = 10\\text{ k}\\Omega \\implies f_{\\max} = \\frac{1}{2\\pi R_1 C}$"
     },
     {
@@ -937,11 +937,11 @@
       options: [
         "在反馈支路 $R_f$ 两端并联两只反并联二极管（或串接小电阻后并联），随输出幅值增大自动减小等效反馈电阻",
         "用负温度系数（NTC）热敏电阻替代负反馈支路中的部分反馈电阻 $R_f$",
-        "用正温度系数（PTC）热敏电阻（或小灯泡）替代反相端接地电阻 $R$",
-        "将图中的正反馈支路与负反馈支路整体互换位置"
+        "将图中的正反馈支路与负反馈支路整体互换位置",
+        "用正温度系数（PTC）热敏电阻（或小灯泡）替代反相端接地电阻 $R$"
       ],
-      answer: [0, 1, 2],
-      explanation: "稳幅的核心原则是：当输出幅值 $u_O$ 增大时，自动减小同相比例放大倍数 $A_{uf} = 1 + \\frac{R_{f\\text{总}}}{R}$，使 $|\\dot{A}_{uf}\\dot{F}|$ 自动回落到 $1$。因此，随幅值/温度增大而阻值减小的元件（二极管并联、NTC 热敏电阻）应放在分子 $R_f$ 处；随幅值/温度增大而阻值增大的元件（PTC 热敏电阻、白炽灯丝）应放在分母 $R$ 处。A、B、C 均正确；D 项互换后在 $f_0$ 处变成强负反馈，彻底无法起振！",
+      answer: [0, 1, 3],
+      explanation: "稳幅的核心原则是：当输出幅值 $u_O$ 增大时，自动减小同相比例放大倍数 $A_{uf} = 1 + \\frac{R_{f\\text{总}}}{R}$，使 $|\\dot{A}_{uf}\\dot{F}|$ 自动回落到 $1$。因此，随幅值/温度增大而阻值减小的元件（二极管并联、NTC 热敏电阻）应放在分子 $R_f$ 处；随幅值/温度增大而阻值增大的元件（PTC 热敏电阻、白炽灯丝）应放在分母 $R$ 处。A、B、D 均正确；C 项互换后在 $f_0$ 处变成强负反馈，彻底无法起振！",
       keyFormula: "$A_{uf} = 1 + \\frac{R_f(\\downarrow\\text{NTC/二极管})}{R(\\uparrow\\text{PTC})} \\to 3$"
     },
 
@@ -1050,11 +1050,11 @@
       imageCaption: "图 P7.9",
       options: [
         "图 (b) 选频电容为 $300\\text{ pF}$，图 (c) 为 $500\\text{ pF}$",
-        "图 (b) 放大电路为共射组态（反相，$180^\\circ$ 相移），而图 (c) 为共基组态（同相，$0^\\circ$ 相移）",
+        "图 (b) 为串联谐振，图 (c) 为并联谐振",
         "图 (b) 采用负反馈，图 (c) 采用正反馈",
-        "图 (b) 为串联谐振，图 (c) 为并联谐振"
+        "图 (b) 放大电路为共射组态（反相，$180^\\circ$ 相移），而图 (c) 为共基组态（同相，$0^\\circ$ 相移）"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "正弦波振荡要求总环路相移 $\\varphi_A + \\varphi_F = 2n\\pi$。图 (b) 为共射放大（$\\varphi_A = 180^\\circ$），故需变压器反馈网络提供 $180^\\circ$ 反相（同端接地时需异端标同名端）；图 (c) 为共基放大（$\\varphi_A = 0^\\circ$），故需变压器反馈网络提供 $0^\\circ$ 同相（同端接地时需同端标同名端）。",
       keyFormula: "$\\text{共射}: \\varphi_A = 180^\\circ \\Rightarrow \\varphi_F = 180^\\circ;\\quad \\text{共基}: \\varphi_A = 0^\\circ \\Rightarrow \\varphi_F = 0^\\circ$"
     },
@@ -1087,13 +1087,13 @@
       images: ["assets/circuits/p7_9.png"],
       imageCaption: "图 P7.9",
       options: [
-        "图 (a) 与图 (d) 的 LC 选频谐振回路位于输入侧（基极/栅极侧），图 (b) 与图 (c) 的 LC 选频回路位于集电极侧",
+        "图 (c) 中若将基极旁路电容 $C_b$ 断路移除，电路依然保持共基同相放大状态且能正常起振",
         "图 (a) 采用可变电容 $15/250\\text{ pF}$ 与 $300\\text{ pF}$ 电容并联，可通过调节电容量连续改变振荡频率",
         "图 (a) 中从副边线圈抽头引出信号至基极，有利于阻抗匹配并减轻输入电阻对 LC 回路品质因数 $Q$ 的阻尼",
-        "图 (c) 中若将基极旁路电容 $C_b$ 断路移除，电路依然保持共基同相放大状态且能正常起振"
+        "图 (a) 与图 (d) 的 LC 选频谐振回路位于输入侧（基极/栅极侧），图 (b) 与图 (c) 的 LC 选频回路位于集电极侧"
       ],
-      answer: [0, 1, 2],
-      explanation: "A、B、C 三项均正确！D 项错误：图 (c) 之所以构成共基放大，全靠大电容 $C_b = 0.1\\ \\mu\\text{F}$ 将基极交流接地；一旦移除 $C_b$，基极不再交流接地，发射极信号难以在发射结建立有效激励，放大倍数骤降甚至相位改变，电路将无法正常起振。",
+      answer: [1, 2, 3],
+      explanation: "B、C、D 三项均正确！A 项错误：图 (c) 之所以构成共基放大，全靠大电容 $C_b = 0.1\\ \\mu\\text{F}$ 将基极交流接地；一旦移除 $C_b$，基极不再交流接地，发射极信号难以在发射结建立有效激励，放大倍数骤降甚至相位改变，电路将无法正常起振。",
       keyFormula: "$C_e, C_b, C_s\\text{ 交流旁路接地确立放大组态，不可缺失}$"
     },
 
@@ -1114,12 +1114,12 @@
       imageCaption: "图 P7.13 五种经典电压比较器",
       options: [
         "反相输入单限比较器，$U_T = -3\\text{ V}$；$u_I > -3\\text{ V}$ 时 $u_O = -8\\text{ V}$",
-        "同相输入单限比较器，$U_T = -3\\text{ V}$；$u_I > -3\\text{ V}$ 时 $u_O = +8\\text{ V}$，$u_I < -3\\text{ V}$ 时 $u_O = -8\\text{ V}$",
+        "同相输入单限比较器，$U_T = -1.5\\text{ V}$；$u_I > -1.5\\text{ V}$ 时 $u_O = +8\\text{ V}$",
         "同相输入单限比较器，$U_T = +3\\text{ V}$；$u_I > +3\\text{ V}$ 时 $u_O = +8\\text{ V}$",
-        "同相输入单限比较器，$U_T = -1.5\\text{ V}$；$u_I > -1.5\\text{ V}$ 时 $u_O = +8\\text{ V}$"
+        "同相输入单限比较器，$U_T = -3\\text{ V}$；$u_I > -3\\text{ V}$ 时 $u_O = +8\\text{ V}$，$u_I < -3\\text{ V}$ 时 $u_O = -8\\text{ V}$"
       ],
-      answer: 1,
-      explanation: "仔细看图 (a)：输入信号 $u_I$ 接入运放的**同相端**（`+`），故为同相输入单限比较器！由分压得 $u_+ = \\frac{u_I + 3\\text{ V}}{2}$，令 $u_+ = u_- = 0$ 得阈值 $U_T = -3\\text{ V}$。当 $u_I > -3\\text{ V}$ 时 $u_+ > 0 \\implies u_O = +8\\text{ V}$；当 $u_I < -3\\text{ V}$ 时 $u_+ < 0 \\implies u_O = -8\\text{ V}$。",
+      answer: 3,
+      explanation: "仔细看图 (a)：输入信号 $u_I$ 接入运放的**同相端**（$+$），故为同相输入单限比较器！由分压得 $u_+ = \\frac{u_I + 3\\text{ V}}{2}$，令 $u_+ = u_- = 0$ 得阈值 $U_T = -3\\text{ V}$。当 $u_I > -3\\text{ V}$ 时 $u_+ > 0 \\implies u_O = +8\\text{ V}$；当 $u_I < -3\\text{ V}$ 时 $u_+ < 0 \\implies u_O = -8\\text{ V}$。",
       keyFormula: "$u_+ = \\frac{u_I + 3}{2} = 0 \\implies U_T = -3\\text{ V}\\text{（同相单限）}$"
     },
     {
@@ -1164,7 +1164,7 @@
         aliases: ["4", "+4", "4.0", "4V", "+4V", "4 V", "+4 V"]
       },
       explanation: "对同相端应用叠加定理：$u_+ = \\frac{R_2}{R_1+R_2}(+3\\text{ V}) + \\frac{R_1}{R_1+R_2} u_O = \\frac{20}{30}\\times 3 + \\frac{10}{30} u_O = 2 + \\frac{1}{3} u_O$。当 $u_O = +6\\text{ V}$ 时得上阈值 $U_{T2} = 2 + 2 = +4\\text{ V}$（当 $u_O = -6\\text{ V}$ 时得下阈值 $U_{T1} = 2 - 2 = 0\\text{ V}$，回差 $\\Delta U_T = 4\\text{ V}$）。",
-      keyFormula: "$U_T = \\frac{R_2}{R_1+R_2} U_{REF} \\pm \\frac{R_1}{R_1+R_2} U_Z = 2 \\pm 2\\text{ V} \\implies U_{T2} = +4\\text{ V}$"
+      keyFormula: "$U_T = \\frac{R_2}{R_1+R_2} U_{REF} \\pm \\frac{R_1}{R_1+R_2} U_Z$"
     },
     {
       id: "s7-q17",
@@ -1186,7 +1186,7 @@
         aliases: ["6", "6.0", "6V", "6 V"]
       },
       explanation: "令 $u_+ = \\frac{R_2}{R_1+R_2} u_I + \\frac{R_1}{R_1+R_2} u_O = u_- = +3\\text{ V}$，解得翻转条件 $u_I = \\left(1 + \\frac{R_1}{R_2}\\right)\\times 3 - \\frac{R_1}{R_2} u_O = 4.5 - 0.5 u_O$。代入 $u_O = \\pm 6\\text{ V}$ 得下阈值 $U_{T1} = 4.5 - 3 = +1.5\\text{ V}$、上阈值 $U_{T2} = 4.5 + 3 = +7.5\\text{ V}$，故回差 $\\Delta U_T = 7.5 - 1.5 = 6\\text{ V}$（亦可直接用 $\\Delta U_T = 2\\frac{R_1}{R_2} U_Z = 2 \\times 0.5 \\times 6 = 6\\text{ V}$）。",
-      keyFormula: "$\\Delta U_T = 2\\frac{R_1}{R_2} U_Z = 2 \\times \\frac{10}{20} \\times 6 = 6\\text{ V}$"
+      keyFormula: "$\\Delta U_T = 2\\frac{R_1}{R_2} U_Z$"
     },
     {
       id: "s7-q18",
@@ -1202,11 +1202,11 @@
       imageCaption: "图 P7.13",
       options: [
         "$U_{T1} = 0\\text{ V},\\ U_{T2} = +4\\text{ V}$；$u_I$ 上升过 $4\\text{ V}$ 时由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$",
-        "$U_{T1} = +1.5\\text{ V},\\ U_{T2} = +7.5\\text{ V}$；$u_I$ 上升过 $7.5\\text{ V}$ 时由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$",
+        "$U_{T1} = -3\\text{ V},\\ U_{T2} = +3\\text{ V}$；$u_I$ 上升过 $3\\text{ V}$ 时由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$",
         "$U_{T1} = +1.5\\text{ V},\\ U_{T2} = +7.5\\text{ V}$；$u_I$ 上升过 $7.5\\text{ V}$ 时由 $+6\\text{ V}$ 跳至 $-6\\text{ V}$",
-        "$U_{T1} = -3\\text{ V},\\ U_{T2} = +3\\text{ V}$；$u_I$ 上升过 $3\\text{ V}$ 时由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$"
+        "$U_{T1} = +1.5\\text{ V},\\ U_{T2} = +7.5\\text{ V}$；$u_I$ 上升过 $7.5\\text{ V}$ 时由 $-6\\text{ V}$ 跳至 $+6\\text{ V}$"
       ],
-      answer: 1,
+      answer: 3,
       explanation: "由 $u_+ = u_- = 3\\text{ V}$ 解得 $u_I = 4.5 - 0.5 u_O$，故 $U_{T1} = +1.5\\text{ V}$（对应 $u_O = +6\\text{ V}$）、$U_{T2} = +7.5\\text{ V}$（对应 $u_O = -6\\text{ V}$）。因为 $u_I$ 接入同相端，属于**同相滞回**（逆时针回线）：$u_I$ 很小时 $u_O = -6\\text{ V}$，上升超过 $+7.5\\text{ V}$ 时由 $-6\\text{ V}$ 上跳至 $+6\\text{ V}$；下降低于 $+1.5\\text{ V}$ 时由 $+6\\text{ V}$ 下跳至 $-6\\text{ V}$。",
       keyFormula: "$U_{T1} = +1.5\\text{ V},\\; U_{T2} = +7.5\\text{ V}\\text{（同相逆时针回线）}$"
     },
@@ -1229,7 +1229,7 @@
         "无论 $u_I$ 为何值，$D_1$ 与 $D_2$ 始终同时导通，输出恒为 $0\\text{ V}$"
       ],
       answer: 0,
-      explanation: "在窗口内（$-3\\text{ V} < u_I < +3\\text{ V}$），$A_1(+)$ 高于 $A_1(-)$ 且 $A_2(+)$ 高于 $A_2(-)$，故两运放均输出 $+U_{OM}$，$D_1, D_2$ 均反偏截止，输出端由 $+V_{CC}$ 经 $R_2$ 上拉使 $D_Z$ 正向稳压，输出 $u_O = +5\\text{ V}$；一旦 $u_I > +3\\text{ V}$（$A_1$ 负饱和、$D_1$ 导通）或 $u_I < -3\\text{ V}$（$A_2$ 负饱和、$D_2$ 导通），输出被下拉使 $D_Z$ 反向稳压，输出 $u_O = -5\\text{ V}$。",
+      explanation: "在窗口内（$-3\\text{ V} < u_I < +3\\text{ V}$），$A_1(+)$ 高于 $A_1(-)$ 且 $A_2(+)$ 高于 $A_2(-)$，故两运放均输出 $+U_{OM}$，$D_1, D_2$ 均反偏截止，输出端由 $+V_{CC}$ 经 $R_2$ 上拉使双向稳压管正向限幅/稳压在 $+5\\text{ V}$（$u_O = +5\\text{ V}$）；一旦 $u_I > +3\\text{ V}$（$A_1$ 负饱和、$D_1$ 导通）或 $u_I < -3\\text{ V}$（$A_2$ 负饱和、$D_2$ 导通），输出被下拉使双向稳压管反向限幅/稳压在 $-5\\text{ V}$（$u_O = -5\\text{ V}$）。",
       keyFormula: "$|u_I| < 3\\text{ V} \\Rightarrow u_O = +5\\text{ V};\\quad |u_I| > 3\\text{ V} \\Rightarrow u_O = -5\\text{ V}$"
     },
     {

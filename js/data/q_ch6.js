@@ -145,16 +145,16 @@
           "imageCaption": "",
           "options": [
               "同相比例运算电路引入电压串联负反馈，输入电阻极高",
-              "反相比例运算电路引入电压并联负反馈，输入电阻近似等于输入端串联电阻 $R$",
+              "同相比例运算电路通过调节电阻比值可以实现绝对值小于 $1$ 的比例系数",
               "积分运算电路可将方波变换为三角波，也可将正弦波移相",
-              "同相比例运算电路通过调节电阻比值可以实现绝对值小于 $1$ 的比例系数"
+              "反相比例运算电路引入电压并联负反馈，输入电阻近似等于输入端串联电阻 $R$"
           ],
           "answer": [
               0,
-              1,
-              2
+              2,
+              3
           ],
-          "explanation": "A、B、C 均正确；D 错误，因为同相比例运算电路的闭环增益 $A_{uf} = 1 + R_f/R_1 \\ge 1$，最小只能做到 $1$（电压跟随器），不能实现小于 $1$ 的衰减。",
+          "explanation": "A、C、D 均正确；B 错误，因为同相比例运算电路的闭环增益 $A_{uf} = 1 + R_f/R_1 \\ge 1$，最小只能做到 $1$（电压跟随器），不能实现小于 $1$ 的衰减。",
           "keyFormula": "$A_{uf(\\text{同相})} = 1 + \\frac{R_f}{R_1} \\ge 1$"
       },
       {
@@ -232,7 +232,7 @@
               ]
           },
           "explanation": "图 P6.2(b) 为同相比例电路，比例系数 $A_{uf} = 1 + \\frac{R_f}{R} = 1 + \\frac{100}{10} = 11$。当 $u_I = 1.0\\text{ V}$ 时，$u_{O2} = 11 \\times 1.0 = 11\\text{ V} < 14\\text{ V}$，处于线性区。",
-          "keyFormula": "$u_{O2} = \\left(1 + \\frac{R_f}{R}\\right)u_I = 11u_I$"
+          "keyFormula": "$u_{O2} = \\left(1 + \\frac{R_f}{R}\\right)u_I$"
       },
       {
           "id": "c6-q11",
@@ -283,7 +283,7 @@
               ]
           },
           "explanation": "要求 $|u_{O1}| = 10|u_I| \\le 14\\text{ V}$，解得 $|u_I|_{\\max} = 14 / 10 = 1.4\\text{ V}$。同理对图(b) 线性上限为 $14/11 \\approx 1.27\\text{ V}$。",
-          "keyFormula": "$|u_I|_{\\max} = \\frac{U_{OM}}{|A_{uf}|} = \\frac{14}{10} = 1.4\\text{ V}$"
+          "keyFormula": "$|u_I|_{\\max} = \\frac{U_{OM}}{|A_{uf}|}$"
       },
       {
           "id": "c6-q13",
@@ -311,7 +311,7 @@
               ]
           },
           "explanation": "修改后闭环增益 $A_{uf} = 1 + \\frac{190}{10} = 20$，则 $u_{O2} = 20 \\times 0.6 = 12\\text{ V} < 14\\text{ V}$，未饱和，故输出为 $12\\text{ V}$。",
-          "keyFormula": "$u_{O2} = \\left(1 + \\frac{190}{10}\\right) \\times 0.6 = 12\\text{ V}$"
+          "keyFormula": "$u_{O2} = \\left(1 + \\frac{R_f}{R}\\right) u_I$"
       },
       {
           "id": "c6-q14",
@@ -424,7 +424,7 @@
               ]
           },
           "explanation": "要求等效反馈电阻 $R_f^{\\text{eq}} = 100 R_1 = 2000\\text{ k}\\Omega$。代入 T 型网络等效公式：$R_2 + R_3 + \\frac{R_2 R_3}{R_4} = 200 + 200 + \\frac{200\\times 200}{R_4} = 2000\\text{ k}\\Omega$，解得 $\\frac{40000}{R_4} = 1600 \\Rightarrow R_4 = 25\\text{ k}\\Omega$。",
-          "keyFormula": "$R_f^{\\text{eq}} = R_2 + R_3 + \\frac{R_2 R_3}{R_4} = 2000\\text{ k}\\Omega$"
+          "keyFormula": "$R_f^{\\text{eq}} = R_2 + R_3 + \\frac{R_2 R_3}{R_4} = |A_{uf}| R_1$"
       },
       {
           "id": "c6-q19",
@@ -481,15 +481,15 @@
           "options": [
               "可用较小阻值电阻获得很大的等效反馈电阻 $R_f^{\\text{eq}} = R_2 + R_3 + \\frac{R_2 R_3}{R_4}$",
               "减小 T 型网络接地电阻 $R_4$，可以使闭环电压放大倍数 $|A_{uf}|$ 增大",
-              "其同相端平衡电阻仍按输入端与反相端对地直流电阻对称的原则选取：$R' = R_1 \\parallel [R_2 + (R_3 \\parallel R_4)]$",
-              "增大 T 型网络接地电阻 $R_4$，可以使闭环电压放大倍数 $|A_{uf}|$ 增大"
+              "增大 T 型网络接地电阻 $R_4$，可以使闭环电压放大倍数 $|A_{uf}|$ 增大",
+              "其同相端平衡电阻仍按输入端与反相端对地直流电阻对称的原则选取：$R' = R_1 \\parallel [R_2 + (R_3 \\parallel R_4)]$"
           ],
           "answer": [
               0,
               1,
-              2
+              3
           ],
-          "explanation": "由 $R_f^{\\text{eq}} = R_2 + R_3 + \\frac{R_2 R_3}{R_4}$ 可知，$R_4$ 越小，分流越强，输出需更大电压才能产生相同反馈电流，故 $|A_{uf}|$ 越大（B对D错）。从反相端看入反馈网络（令输出接地）的直流电阻为 $R_2 + (R_3\\parallel R_4)$，与 $R_1$ 并联即得平衡电阻（C对）。",
+          "explanation": "由 $R_f^{\\text{eq}} = R_2 + R_3 + \\frac{R_2 R_3}{R_4}$ 可知，$R_4$ 越小，分流越强，输出需更大电压才能产生相同反馈电流，故 $|A_{uf}|$ 越大（B对C错）。从反相端看入反馈网络（令输出接地）的直流电阻为 $R_2 + (R_3\\parallel R_4)$，与 $R_1$ 并联即得平衡电阻（D对）。",
           "keyFormula": "$R_f^{\\text{eq}} = R_2 + R_3 + \\frac{R_2 R_3}{R_4}$"
       },
       {
@@ -542,7 +542,7 @@
               ]
           },
           "explanation": "由 $u_O = 5u_{I3} - 2u_{I1} - 2u_{I2}$，代入得 $u_O = 5\\times 2 - 2\\times 1 - 2\\times 0.5 = 10 - 2 - 1 = 7\\text{ V}$。",
-          "keyFormula": "$u_O = 5\\times 2 - 2\\times 1 - 2\\times 0.5 = 7\\text{ V}$"
+          "keyFormula": "$u_O = 5u_{I3} - 2u_{I1} - 2u_{I2}$"
       },
       {
           "id": "c6-q24",
@@ -594,7 +594,7 @@
               ]
           },
           "explanation": "代入运算关系 $u_O = 10u_{I2} + u_{I3} - 10u_{I1} = 10\\times 0.8 + 2 - 10\\times 0.5 = 8 + 2 - 5 = 5\\text{ V}$。",
-          "keyFormula": "$u_O = 10\\times 0.8 + 2 - 10\\times 0.5 = 5\\text{ V}$"
+          "keyFormula": "$u_O = 10u_{I2} + u_{I3} - 10u_{I1}$"
       },
       {
           "id": "c6-q26",
@@ -645,7 +645,7 @@
               ]
           },
           "explanation": "运放线性工作时 $u_- \\approx u_+$，故共模输入电压 $u_{Ic} \\approx u_+ = \\frac{R_f}{R_1+R_f}u_{I2} = \\frac{200}{25+200}\\times 1.8 = \\frac{8}{9}\\times 1.8 = 1.6\\text{ V}$（对应习题 6.7 的共模输入考点）。",
-          "keyFormula": "$u_{Ic} \\approx u_+ = \\frac{R_f}{R_1+R_f} u_{I2} = \\frac{8}{9} u_{I2}$"
+          "keyFormula": "$u_{Ic} \\approx u_+ = \\frac{R_f}{R_1+R_f} u_{I2}$"
       },
       {
           "id": "c6-q28",
@@ -697,7 +697,7 @@
               ]
           },
           "explanation": "代入 $u_O = 40u_{I3} + u_{I4} - 20u_{I1} - 20u_{I2} = 40\\times 0.3 + 1 - 20\\times 0.1 - 20\\times 0.2 = 12 + 1 - 2 - 4 = 7\\text{ V}$。",
-          "keyFormula": "$u_O = 12 + 1 - 2 - 4 = 7\\text{ V}$"
+          "keyFormula": "$u_O = 40u_{I3} + u_{I4} - 20u_{I1} - 20u_{I2}$"
       },
       {
           "id": "c6-q30",
@@ -738,17 +738,17 @@
           ],
           "imageCaption": "图 P6.6",
           "options": [
-              "四个电路均严格满足同相端与反相端等效直流电阻平衡条件（并联阻值相等）",
+              "四个电路中集成运放的共模输入电压均恒为零",
               "当反相端各支路并联电阻与同相端各支路并联电阻相等时，同相与反相通道的所有系数计算都极其简洁（分母自动约去）",
               "图(a)、(b)、(d) 中所有输入电压系数的代数和均为 $1$，而图(c) 因同相端接有接地电阻 $R_f$，使 $u_{I1}, u_{I2}$ 系数代数和为 $0$",
-              "四个电路中集成运放的共模输入电压均恒为零"
+              "四个电路均严格满足同相端与反相端等效直流电阻平衡条件（并联阻值相等）"
           ],
           "answer": [
-              0,
               1,
-              2
+              2,
+              3
           ],
-          "explanation": "逐一验证电阻平衡：(a) $50\\parallel 50\\parallel 100 = 20\\text{ k}\\Omega = R_3$；(b) $10\\parallel 100 = 10\\parallel 100$；(c) $25\\parallel 200 = 25\\parallel 200$；(d) $10\\parallel 10\\parallel 200 = 5\\parallel 200$，A、B、C 全部成立！D 错：四个电路同相端均有输入信号接入，$u_+ \\neq 0$，共模输入电压不为零。",
+          "explanation": "逐一验证电阻平衡：(a) $50\\parallel 50\\parallel 100 = 20\\text{ k}\\Omega = R_3$；(b) $10\\parallel 100 = 10\\parallel 100$；(c) $25\\parallel 200 = 25\\parallel 200$；(d) $10\\parallel 10\\parallel 200 = 5\\parallel 200$，B、C、D 全部成立！A 错：四个电路同相端均有输入信号接入，$u_+ \\neq 0$，共模输入电压不为零。",
           "keyFormula": "$R_{(-)\\parallel} = R_{(+)\\parallel}$"
       },
       {
@@ -800,7 +800,7 @@
               ]
           },
           "explanation": "等效反馈电阻 $R_f^{\\text{eq}} = 50 + 50 + \\frac{50\\times 50}{25} = 200\\text{ k}\\Omega$，故 $u_O = -200\\times\\left(\\frac{0.2}{10} + \\frac{0.3}{10}\\right) = -20\\times 0.5 = -10\\text{ V}$。",
-          "keyFormula": "$R_f^{\\text{eq}} = 200\\text{ k}\\Omega,\\quad u_O = -20(u_{I1}+u_{I2}) = -10\\text{ V}$"
+          "keyFormula": "$R_f^{\\text{eq}} = R_3 + R_4 + \\frac{R_3 R_4}{R_5},\\quad u_O = -R_f^{\\text{eq}}\\left(\\frac{u_{I1}}{R_1}+\\frac{u_{I2}}{R_2}\\right)$"
       },
       {
           "id": "c6-q34",
@@ -851,7 +851,7 @@
               ]
           },
           "explanation": "满足 $R_3/R_1 = R_4/R_5 = 1/4$，则 $u_O = -\\left(1 + \\frac{R_5}{R_4}\\right)u_I = -\\left(1 + \\frac{40}{10}\\right)\\times 1.2 = -5\\times 1.2 = -6\\text{ V}$。",
-          "keyFormula": "$u_O = -\\left(1 + \\frac{40}{10}\\right)\\times 1.2 = -6\\text{ V}$"
+          "keyFormula": "$u_O = -\\left(1 + \\frac{R_5}{R_4}\\right) u_I$"
       },
       {
           "id": "c6-q36",
@@ -862,13 +862,13 @@
           "variantTag": "概念辨析",
           "type": "judge",
           "difficulty": 2,
-          "stem": "图 P6.10(b) 所示电路中，输入信号 $u_I$ 的两端分别接入 $A_1$、$A_2$ 的同相输入端，因此具有极高的输入电阻，且条件 $R_3:R_1 = R_4:R_5$ 用于保证共模信号被完全抵消。",
+          "stem": "图 P6.10(b) 所示电路中，输入信号 $u_I$ 的两端经平衡电阻 $R_2, R_6$ 分别接入 $A_1$、$A_2$ 的同相输入端，因此具有极高的输入电阻，且条件 $R_3:R_1 = R_4:R_5$ 用于保证共模信号被完全抵消。",
           "images": [
               "assets/circuits/p6_10b.png"
           ],
           "imageCaption": "图 P6.10(b)",
           "answer": true,
-          "explanation": "正确。两输入端均直连同相端（电压串联负反馈），输入电阻趋近无穷大；当且仅当 $R_3/R_1 = R_4/R_5$ 时，$u_{I+}$ 与 $u_{I-}$ 系数大小相等、符号相反，令 $u_{I+}=u_{I-}=u_{Ic}$ 时 $u_O=0$，实现共模完全抑制。",
+          "explanation": "正确。两输入端经平衡电阻 $R_2, R_6$ 分别接入同相输入端（电压串联负反馈，因虚断无电流故不产生压降），输入电阻趋近无穷大；当且仅当 $R_3/R_1 = R_4/R_5$ 时，$u_{I+}$ 与 $u_{I-}$ 系数大小相等、符号相反，令 $u_{I+}=u_{I-}=u_{Ic}$ 时 $u_O=0$，实现共模完全抑制。",
           "keyFormula": "$R_3 : R_1 = R_4 : R_5 \\Rightarrow A_c = 0$"
       },
       {
@@ -921,7 +921,7 @@
               ]
           },
           "explanation": "代入 $u_O = 10(u_{I1} + u_{I2} + u_{I3}) = 10 \\times (0.1 + 0.2 + 0.3) = 6\\text{ V}$。",
-          "keyFormula": "$u_O = 10(0.1 + 0.2 + 0.3) = 6\\text{ V}$"
+          "keyFormula": "$u_O = 10(u_{I1} + u_{I2} + u_{I3})$"
       },
       {
           "id": "c6-q39",
@@ -996,7 +996,7 @@
               ]
           },
           "explanation": "$\\tau = RC = 100\\times 10^3\\ \\Omega \\times 0.1\\times 10^{-6}\\text{ F} = 10^{-2}\\text{ s} = 10\\text{ ms}$。",
-          "keyFormula": "$\\tau = RC = 100\\text{ k}\\Omega \\times 0.1\\ \\mu\\text{F} = 10\\text{ ms}$"
+          "keyFormula": "$\\tau = RC$"
       },
       {
           "id": "c6-q42",
@@ -1049,7 +1049,7 @@
               ]
           },
           "explanation": "$t = 5\\text{ ms}$ 时 $u_O = -2.5\\text{ V}$。在 $5\\sim 15\\text{ ms}$ 内 $u_I = -5\\text{ V}$，积分斜率变为 $-\\frac{-5}{10} = +0.5\\text{ V/ms}$，历经 $10\\text{ ms}$ 上升 $0.5\\times 10 = +5\\text{ V}$，故 $u_O(15) = -2.5 + 5 = +2.5\\text{ V}$。",
-          "keyFormula": "$u_O(15\\text{ ms}) = -2.5 + 0.5\\times 10 = +2.5\\text{ V}$"
+          "keyFormula": "$u_O(t_2) = u_O(t_1) - \\frac{1}{RC}\\int_{t_1}^{t_2} u_I\\,\\mathrm{d}t$"
       },
       {
           "id": "c6-q44",
@@ -1101,7 +1101,7 @@
               ]
           },
           "explanation": "电容减半后时间常数 $\\tau = RC = 5\\text{ ms}$，积分斜率加倍为 $\\pm 1\\text{ V/ms}$。$0\\sim 5\\text{ ms}$ 降到 $-5\\text{ V}$，$5\\sim 15\\text{ ms}$ 上升 $10\\text{ V}$ 到 $+5\\text{ V}$，稳态三角波幅值变为 $5\\text{ V}$。",
-          "keyFormula": "$U_{Om} = \\frac{U_{Im}}{RC}\\cdot\\frac{T}{4} = \\frac{5}{5}\\times 5 = 5\\text{ V}$"
+          "keyFormula": "$U_{Om} = \\frac{U_{Im}}{RC}\\cdot\\frac{T}{4}$"
       },
       {
           "id": "c6-q46",
@@ -1218,7 +1218,7 @@
               ]
           },
           "explanation": "代入 $u_O = -\\frac{10 R_3}{u_{I3}}\\left(\\frac{u_{I1}}{R_1} + \\frac{u_{I2}}{R_2}\\right) = -\\frac{10\\times 10}{5}\\left(\\frac{1}{10} + \\frac{2}{10}\\right) = -20 \\times 0.3 = -6\\text{ V}$。",
-          "keyFormula": "$u_O = -\\frac{10}{5}(1 + 2) = -6\\text{ V}$"
+          "keyFormula": "$u_O = -\\frac{10R_3}{u_{I3}}\\left(\\frac{u_{I1}}{R_1} + \\frac{u_{I2}}{R_2}\\right)$"
       },
       {
           "id": "c6-q51",
@@ -1269,7 +1269,7 @@
               ]
           },
           "explanation": "各支路项分别为：$u_I = 5\\text{ V}$，$k u_I^2 = 0.1\\times 25 = 2.5\\text{ V}$，$k^2 u_I^3 = 0.01\\times 125 = 1.25\\text{ V}$。因 $R_1=R_2=R_3=R_4$，故 $u_O = -(5 + 2.5 + 1.25) = -8.75\\text{ V}$。",
-          "keyFormula": "$u_O = -(5 + 2.5 + 1.25) = -8.75\\text{ V}$"
+          "keyFormula": "$u_O = -R_4\\left(\\frac{u_I}{R_1} + \\frac{ku_I^2}{R_2} + \\frac{k^2 u_I^3}{R_3}\\right)$"
       },
       {
           "id": "c6-q53",
@@ -1305,16 +1305,16 @@
           "imageCaption": "图 P6.18",
           "options": [
               "图(a) 实现的是先加权求和、再除以 $u_{I3}$ 的混合运算",
-              "图(b) 实现的是关于输入电压 $u_I$ 的三次多项式函数运算",
+              "图(b) 必须限定 $u_I > 0$ 才能保持运放处于负反馈线性区",
               "图(a) 中若 $u_{I3} = 0$，由于反馈环断路，只要输入不为零，运放便会进入饱和状态",
-              "图(b) 必须限定 $u_I > 0$ 才能保持运放处于负反馈线性区"
+              "图(b) 实现的是关于输入电压 $u_I$ 的三次多项式函数运算"
           ],
           "answer": [
               0,
-              1,
-              2
+              2,
+              3
           ],
-          "explanation": "A、B、C 正确。D 错误：图(b) 的模拟乘法器位于前向输入通路，运放的负反馈仅由电阻 $R_4$ 构成，无论 $u_I$ 正负，运放始终为深度负反馈线性工作。",
+          "explanation": "A、C、D 正确。B 错误：图(b) 的模拟乘法器位于前向输入通路，运放的负反馈仅由电阻 $R_4$ 构成，无论 $u_I$ 正负，运放始终为深度负反馈线性工作。",
           "keyFormula": "$\\text{前向非线性不影响反馈极性}$"
       },
       {
@@ -1410,7 +1410,7 @@
               "二阶有源高通滤波电路（二阶 HPF）"
           ],
           "answer": 2,
-          "explanation": "前级为 $R_1 C_1$ 一阶高通 + 电压跟随器 $A_1$，截止频率 $f_{p1} = \\frac{1}{2\\pi R_1 C_1}$；后级为 $R_2 C_2$ 一阶低通 + 电压跟随器 $A_2$，截止频率 $f_{p2} = \\frac{1}{2\\pi R_2 C_2}$。因 $R_1 C_1 > R_2 C_2 \\Rightarrow f_{p1} < f_{p2}$，高频截止大于低频截止，两级级联形成通带在 $f_{p1} \\sim f_{p2}$ 之间的二阶有源带通滤波电路（BPF）。",
+          "explanation": "前级为 $R_1 C_1$ 一阶高通 + 电压跟随器 $A_1$，截止频率 $f_{p1} = \\frac{1}{2\\pi R_1 C_1}$；后级为 $R_2 C_2$ 一阶低通 + 电压跟随器 $A_2$，截止频率 $f_{p2} = \\frac{1}{2\\pi R_2 C_2}$。因 $R_1 C_1 > R_2 C_2 \\Rightarrow f_{p1} < f_{p2}$，低通（上限）截止频率 $f_{p2}$ 大于高通（下限）截止频率 $f_{p1}$，两级级联形成通带在 $f_{p1} \\sim f_{p2}$ 之间的二阶有源带通滤波电路（BPF）。",
           "keyFormula": "$f_{p1} = \\frac{1}{2\\pi R_1 C_1} < f_{p2} = \\frac{1}{2\\pi R_2 C_2}$"
       },
       {
@@ -1462,7 +1462,7 @@
               ]
           },
           "explanation": "在高频通带（$f \\gg f_p = \\frac{1}{2\\pi RC} \\approx 1.59\\text{ kHz}$）内，电容 $C$ 近似短路，电路等效为同相比例放大电路，通带增益 $A_{up} = 1 + \\frac{R_f}{R_1} = 1 + \\frac{20}{10} = 3$。",
-          "keyFormula": "$A_{up} = 1 + \\frac{R_f}{R_1} = 3$"
+          "keyFormula": "$A_{up} = 1 + \\frac{R_f}{R_1}$"
       },
       {
           "id": "c6-q61",
@@ -1499,15 +1499,15 @@
           "options": [
               "图(c) 中电压跟随器 $A_1$ 起到缓冲隔离作用，使前级高通与后级低通互不产生负载效应，总传递函数直接等于两级之积",
               "图(b) 虽然在高频时把电容简单当成“理想导线短路”会误判输出为零，但按容抗比或传递函数推导可知其高频通带增益为 $-C_1/C_3$，属于二阶高通滤波器",
-              "图(d) 双 T 网络中的低通 T 支路允许直流通过、高通 T 支路允许高频通过，二者在特定中心频率处相消形成带阻",
-              "图(b) 中含三个电容 $C_1, C_2, C_3$，因此必然是三阶有源滤波电路"
+              "图(b) 中含三个电容 $C_1, C_2, C_3$，因此必然是三阶有源滤波电路",
+              "图(d) 双 T 网络中的低通 T 支路允许直流通过、高通 T 支路允许高频通过，二者在特定中心频率处相消形成带阻"
           ],
           "answer": [
               0,
               1,
-              2
+              3
           ],
-          "explanation": "A、B、C 均准确深刻。D 错误：电路的阶数取决于独立储能元件的个数（即传递函数分母 $s$ 的最高次数），图(b) 中 $C_1, C_2, C_3$ 节点与虚地及低阻输出端受运放约束，传递函数分母为 $s$ 的二次多项式，故为二阶滤波器而非三阶。",
+          "explanation": "A、B、D 均准确深刻。C 错误：电路的阶数取决于独立储能元件的个数（即传递函数分母 $s$ 的最高次数），图(b) 中 $C_1, C_2, C_3$ 节点与虚地及低阻输出端受运放约束，传递函数分母为 $s$ 的二次多项式，故为二阶滤波器而非三阶。",
           "keyFormula": "$\\text{阶数} = \\text{分母 } s \\text{ 的最高次幂}$"
       }
   ]);
