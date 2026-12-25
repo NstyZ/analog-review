@@ -1,13 +1,13 @@
 /* ==========================================================================
    《模拟电子技术基础（第五版）》童诗白 · 华成英
-   第 1–4 章课本经典拓展母题（12 道）与多题型精选训练题库（60 题）
+   第 1–4 章课本经典拓展母题（14 道）与多题型精选训练题库（70 题）
    全部题目及数据均已逐项对照第五版官方习题答案与原版电路图核验
    ========================================================================== */
 (function () {
   window.ANALOG_DATA = window.ANALOG_DATA || {};
 
   /* ------------------------------------------------------------------------
-     1. 第 1–4 章课本拓展母题（12 道，hwTag: "课本拓展", isHomeworkCore: false）
+     1. 第 1–4 章课本拓展母题（14 道，hwTag: "课本拓展", isHomeworkCore: false）
      ------------------------------------------------------------------------ */
   window.ANALOG_DATA.coreProblems = (window.ANALOG_DATA.coreProblems || []).concat([
     /* ===================== 第 1 章拓展（4 母题） ===================== */
@@ -64,7 +64,7 @@
       pitfall: "审图务必看清图 P1.8(a) 下极 $1\\text{ mA}$ 箭头指向管内（是集电极而非发射极，故 $\\beta = 100$ 而非 $99$），以及图 P1.8(b) 下极 $5.1\\text{ mA}$ 箭头同样指向管内（是 PNP 管发射极，故 $\\beta = 50$ 而非 $51$）。"
     },
 
-    /* ===================== 第 2 章拓展（3 母题） ===================== */
+    /* ===================== 第 2 章拓展（4 母题） ===================== */
     {
       id: "c2-p2-1",
       chapter: 2,
@@ -73,10 +73,23 @@
       isHomeworkCore: false,
       title: "基本共射放大电路常见接线错误诊断与改正",
       importance: 3,
-      prompt: "现有四个基本共射放大电路如图 P2.1(a)、(b)、(c)、(d) 所示，它们均存在接线错误而不能正常放大交流信号。试逐一指出各图中的错误，并说明应如何改正。",
+      prompt: "分别改正图 P2.1(a)、(b)、(c)、(d) 所示各电路中的错误，使它们有可能放大正弦波信号。要求保留电路原来的共射接法。",
       images: ["assets/circuits/p2_1.png"],
       solution: "放大电路正常工作的三大前提：① 直流偏置使发射结正偏、集电结反偏；② 输入交流信号能有效加到基极-发射极之间（不被直流电源短路）；③ 集电极变化电流能转化为交流输出电压（输出端不被电源交流短路）且电解电容极性正确。\n\n1. 图 P2.1(a)（NPN 管）：\n- 错误：集电极电源极性接反（接了 $-V_{CC}$，使集电结正偏，无法放大）。\n- 改正：将集电极电源 **$-V_{CC}$ 改为 $+V_{CC}$**。\n\n2. 图 P2.1(b)（NPN 管）：\n- 错误：基极直接与 $+V_{CC}$ 相连，缺少基极偏置电阻 $R_b$（会导致基极电流过大烧毁发射结，且交流输入信号 $u_I$ 被 $+V_{CC}$ 对地交流短路）。\n- 改正：在 **$+V_{CC}$ 与基极之间串入基极偏置电阻 $R_b$**。\n\n3. 图 P2.1(c)（PNP 管）：\n- 错误 ①：$V_{BB}$ 上正下负，对 PNP 管使发射结反偏截止；\n- 错误 ②：交流信号源 $u_I$ 直接并联在基极与地之间，缺少耦合电容，其直流内阻会将基极直流电位短路到地。\n- 改正：**将 $V_{BB}$ 极性反接（上负下正）**，并在 **$u_I$ 与基极之间串入输入耦合电容 $C_1$**（若用电解电容应左正右负；亦可将 $u_I$ 串入 $R_b$ 与 $V_{BB}$ 支路）。\n\n4. 图 P2.1(d)（PNP 管）：\n- 错误 ①：集电极直接接 $-V_{CC}$，缺少集电极电阻 $R_c$，输出端交流对地短路，$u_O = 0$；\n- 错误 ②：基极直接接直流电源 $V_{BB}$，缺少基极电阻 $R_b$，交流输入信号被 $V_{BB}$ 对地短路；\n- 错误 ③：输入电解电容 $C_1$ 极性接反（PNP 基极直流电位 $U_{BQ} < 0$，低于左侧地电位，$C_1$ 应左正右负；注：输出电容右侧标“+”已符合 $0 > U_{CQ}$，极性正确）。\n- 改正：**集电极与 $-V_{CC}$ 间串入 $R_c$，基极与 $V_{BB}$ 间串入 $R_b$，并将 $C_1$ 极性反接为左正右负**。",
       pitfall: "检查图 P2.1(d) 时最容易忽略两处细节：① $V_{BB}$ 本身是上负下正，对 PNP 管极性是对的，错在缺 $R_b$；② 输出电解电容右正左负对 $-V_{CC}$ 供电的 PNP 管恰好是正确的，接反的只有 $C_1$！"
+    },
+    {
+      id: "c2-p2-5",
+      chapter: 2,
+      code: "习题 2.5",
+      hwTag: "课本拓展",
+      isHomeworkCore: false,
+      title: "阻容耦合共射电路直流通路与交流动态指标概念辨析（12 项经典正误判断）",
+      importance: 3,
+      prompt: "在图 P2.5 所示阻容耦合共射放大电路中，已知 $R_b = 510\\text{ k}\\Omega$，$R_c = 5\\text{ k}\\Omega$，$R_L = 5\\text{ k}\\Omega$，$R_s = 2\\text{ k}\\Omega$；晶体管的 $\\beta = 80$，$r_{be} = 1\\text{ k}\\Omega$，输入交流电压有效值 $U_i = 20\\text{ mV}$；静态时 $U_{BEQ} = 0.7\\text{ V}$，$U_{CEQ} = 4\\text{ V}$，$I_{BQ} = 20\\ \\mu\\text{A}$。判断下列 12 个结论是否正确（对的打“√”，错的打“×”）：\n(1) $\\dot{A}_u = -\\frac{4}{20 \\times 10^{-3}} = -200$；\n(2) $\\dot{A}_u = -\\frac{4}{0.7} \\approx -5.71$；\n(3) $\\dot{A}_u = -\\frac{80 \\times 5}{1} = -400$；\n(4) $\\dot{A}_u = -\\frac{80 \\times 2.5}{1} = -200$；\n(5) $R_i = \\frac{20}{20}\\text{ k}\\Omega = 1\\text{ k}\\Omega$；\n(6) $R_i = \\frac{0.7}{0.02}\\text{ k}\\Omega = 35\\text{ k}\\Omega$；\n(7) $R_i \\approx 3\\text{ k}\\Omega$；\n(8) $R_i \\approx 1\\text{ k}\\Omega$；\n(9) $R_o = 5\\text{ k}\\Omega$；\n(10) $R_o = 2.5\\text{ k}\\Omega$；\n(11) $U_s \\approx 20\\text{ mV}$；\n(12) $U_s \\approx 60\\text{ mV}$。",
+      images: ["assets/circuits/p2_5.png"],
+      solution: "核心铁律：电压放大倍数 $\\dot{A}_u$、输入电阻 $R_i$、输出电阻 $R_o$ 均属**交流动态指标**，必须严格使用交流微变等效电路求解，绝不可将静态直流工作点（$U_{BEQ}$、$U_{CEQ}$、$I_{BQ}$）与交流量混除；且 $R_i$ 不含信号源内阻 $R_s$，$R_o$ 不含外接负载电阻 $R_L$。\n\n一、动态指标标准计算：\n- 交流等效负载：$R'_L = R_c \\parallel R_L = 5\\text{ k}\\Omega \\parallel 5\\text{ k}\\Omega = 2.5\\text{ k}\\Omega$；\n- 电压放大倍数：\n$$\\dot{A}_u = -\\frac{\\beta R'_L}{r_{be}} = -\\frac{80 \\times 2.5}{1} = -200$$\n- 输入电阻（从放大电路输入端向右看，不含 $R_s$）：\n$$R_i = R_b \\parallel r_{be} = 510\\text{ k}\\Omega \\parallel 1\\text{ k}\\Omega \\approx 1\\text{ k}\\Omega$$\n- 输出电阻（断开 $R_L$ 从输出端向左看，不含 $R_L$）：\n$$R_o = R_c = 5\\text{ k}\\Omega$$\n- 信号源电压有效值（由输入分压关系 $U_i = \\frac{R_i}{R_s + R_i} U_s$ 反求）：\n$$U_s = \\frac{R_s + R_i}{R_i} U_i \\approx \\frac{2 + 1}{1} \\times 20\\text{ mV} = 60\\text{ mV}$$\n\n二、逐项判别结果（仅 **(4)、(8)、(9)、(12)** 正确，其余 8 项均错）：\n- **(1) ×**：虽数值碰巧等于 $-200$，但式子错误地用静态直流电压 $U_{CEQ} = 4\\text{ V}$ 除以交流有效值 $U_i = 20\\text{ mV}$，概念完全混淆；\n- **(2) ×**：用静态直流比值 $-U_{CEQ}/U_{BEQ}$ 冒充交流电压放大倍数，错误；\n- **(3) ×**：漏并联负载电阻 $R_L$，误用空载时的 $R_c = 5\\text{ k}\\Omega$ 代入（$-400$ 仅为空载增益）；\n- **(4) √**：正确使用交流等效负载 $R'_L = R_c \\parallel R_L = 2.5\\text{ k}\\Omega$ 算得 $\\dot{A}_u = -200$；\n- **(5) ×**：经典数值巧合陷阱！误将交流输入电压 $U_i = 20\\text{ mV}$ 与静态直流基极电流 $I_{BQ} = 20\\ \\mu\\text{A}$ 相除，物理意义完全错误；\n- **(6) ×**：用静态直流比值 $U_{BEQ}/I_{BQ} = 35\\text{ k}\\Omega$ 冒充交流输入电阻，错误；\n- **(7) ×**：误将信号源内阻 $R_s = 2\\text{ k}\\Omega$ 计入放大电路输入电阻（$R_s + R_i = 3\\text{ k}\\Omega$）；\n- **(8) √**：正确，$R_i = R_b \\parallel r_{be} \\approx 1\\text{ k}\\Omega$；\n- **(9) √**：正确，$R_o = R_c = 5\\text{ k}\\Omega$；\n- **(10) ×**：误将负载电阻 $R_L$ 并入输出电阻（$R_c \\parallel R_L = 2.5\\text{ k}\\Omega$）；\n- **(11) ×**：忽略了信号源内阻 $R_s = 2\\text{ k}\\Omega$ 上的分压损失；\n- **(12) √**：正确，$U_s = \\frac{R_s + R_i}{R_i} U_i \\approx 60\\text{ mV}$。",
+      pitfall: "本题最阴险的两大“数值巧合陷阱”是第 (1) 项和第 (5) 项：$-U_{CEQ}/U_i$ 碰巧也等于 $-200$，$U_i/I_{BQ}$ 碰巧也等于 $1\\text{ k}\\Omega$，极易让人只看结果就打勾！记住：直流量与交流量绝对不能跨通道混算！"
     },
     {
       id: "c2-p2-11",
@@ -99,13 +112,13 @@
       isHomeworkCore: false,
       title: "结型场效应管（JFET）自给偏压共源放大电路图解与微变等效分析",
       importance: 3,
-      prompt: "自给偏压共源放大电路及结型场效应管（JFET）的转移特性、输出特性曲线如图 P2.15 所示。已知 $V_{DD} = 10\\text{ V}$，$R_d = 5\\text{ k}\\Omega$，$R_g = 1\\text{ M}\\Omega$，$R_s = 2\\text{ k}\\Omega$，电容 $C_1$、$C_2$、$C_3$ 对交流信号均可视为短路。由特性曲线读出 $U_{GS(\\text{off})} = -4\\text{ V}$，$I_{DSS} = 4\\text{ mA}$。\n(1) 求解电路的静态工作点 $I_{DQ}$、$U_{GSQ}$ 和 $U_{DSQ}$；\n(2) 计算低频跨导 $g_m$ 及动态指标 $\\dot{A}_u$、$R_i$、$R_o$。",
+      prompt: "自给偏压共源放大电路及结型场效应管（JFET）的转移特性、输出特性曲线如图 P2.15(a)、(b)、(c) 所示。已知 $V_{DD} = 10\\text{ V}$，$R_d = 5\\text{ k}\\Omega$，$R_g = 1\\text{ M}\\Omega$，$R_s = 2\\text{ k}\\Omega$，电容 $C_1$、$C_2$、$C_3$ 对交流信号均可视为短路。由特性曲线读出 $U_{GS(\\text{off})} = -4\\text{ V}$，$I_{DSS} = 4\\text{ mA}$。\n(1) 利用图解法求解电路的静态工作点 $Q$；\n(2) 利用等效电路法求解 $\\dot{A}_u$、$R_i$ 和 $R_o$。",
       images: ["assets/circuits/p2_15.png"],
       solution: "(1) 静态工作点求解：\n栅极经 $R_g$ 接地且栅流 $I_G = 0$，故自给偏压方程为：\n$$u_{GS} = -i_D R_s = -2\\text{ k}\\Omega \\cdot i_D$$\n联立转移特性方程 $i_D = I_{DSS}\\left(1 - \\frac{u_{GS}}{U_{GS(\\text{off})}}\\right)^2 = 4\\left(1 + \\frac{u_{GS}}{4}\\right)^2\\text{ mA}$（或在图 P2.15(b) 中作过原点斜率为 $-1/R_s = -0.5\\text{ mS}$ 的偏置直线求交点）：\n当 $u_{GS} = -2\\text{ V}$ 时，$i_D = 4(1 - 0.5)^2 = 1\\text{ mA}$，且 $-i_D R_s = -1 \\times 2 = -2\\text{ V}$，恰好吻合！\n因此：\n$$I_{DQ} = 1\\text{ mA}, \\quad U_{GSQ} = -2\\text{ V}$$\n漏源静态电压：\n$$U_{DSQ} = V_{DD} - I_{DQ}(R_d + R_s) = 10 - 1 \\times (5 + 2) = 3\\text{ V}$$\n检验：$U_{DSQ}(3\\text{ V}) > U_{GSQ} - U_{GS(\\text{off})} = -2 - (-4) = 2\\text{ V}$，管子确实工作在恒流区。\n\n(2) 低频跨导与动态指标：\n$$g_m = -\\frac{2I_{DSS}}{U_{GS(\\text{off})}}\\left(1 - \\frac{U_{GSQ}}{U_{GS(\\text{off})}}\\right) = \\frac{2 \\times 4\\text{ mA}}{4\\text{ V}}\\left(1 - \\frac{-2}{-4}\\right) = 1\\text{ mS}$$\n由于 $C_3$ 将 $R_s$ 交流旁路且电路空载：\n$$\\dot{A}_u = -g_m R_d = -1\\text{ mS} \\times 5\\text{ k}\\Omega = -5$$\n$$R_i = R_g = 1\\text{ M}\\Omega, \\quad R_o = R_d = 5\\text{ k}\\Omega$$",
       pitfall: "① 算 $U_{DSQ}$ 时切忌漏减 $I_{DQ} R_s$！② 若 $C_3$ 开路，$R_s$ 不再旁路，此时 $\\dot{A}_u = -\\frac{g_m R_d}{1 + g_m R_s}$，但 $R_i$ 依然等于 $R_g = 1\\text{ M}\\Omega$（与 BJT 不同，场效应管栅极绝缘，源极电阻不会折合到输入端）。"
     },
 
-    /* ===================== 第 3 章拓展（3 母题） ===================== */
+    /* ===================== 第 3 章拓展（4 母题） ===================== */
     {
       id: "c3-t1",
       chapter: 3,
@@ -145,6 +158,19 @@
       solution: "(1) 静态工作点与 $r_{be}$：\n令输入信号 $u_I = 0$（两管基极直流接地），电位器 $R_w$ 在中点，每侧串联 $R_w / 2 = 50\\ \\Omega$，流过 $R_e$ 的总电流为 $2I_{EQ}$。由单侧基-射-尾电阻直流通路列 KVL：\n$$U_{BEQ} + I_{EQ}\\frac{R_w}{2} + 2I_{EQ}R_e = V_{EE}$$\n$$I_{EQ} = \\frac{V_{EE} - U_{BEQ}}{\\frac{R_w}{2} + 2R_e} = \\frac{6 - 0.7}{0.05 + 2 \\times 5.1} = \\frac{5.3}{10.25\\text{ k}\\Omega} \\approx 0.517\\text{ mA}$$\n晶体管微变输入电阻：\n$$r_{be} = r_{bb'} + (1 + \\beta)\\frac{U_T}{I_{EQ}} = 100 + 101 \\times \\frac{26}{0.517} \\approx 5.18\\text{ k}\\Omega$$\n\n(2) 差模增益 $A_d$ 与差模输入电阻 $R_i$：\n在纯差模输入下，电路完全对称，$R_w$ 的中点（滑动端）为**交流地**，$R_e$ 对差模信号无影响；但每侧发射极各串有未旁路电阻 $R_w / 2 = 50\\ \\Omega$。\n画差模半电路（双端输出时 $A_d$ 等于单边半电路共射增益）：\n$$A_d = -\\frac{\\beta R_c}{r_{be} + (1 + \\beta)\\frac{R_w}{2}} = -\\frac{100 \\times 10}{5.18 + 101 \\times 0.05} = -\\frac{1000}{5.18 + 5.05} \\approx -97.8 \\approx -98$$\n差模输入电阻为两侧半电路输入电阻之和：\n$$R_i = 2\\left[r_{be} + (1 + \\beta)\\frac{R_w}{2}\\right] = 2 \\times (5.18 + 5.05) \\approx 20.5\\text{ k}\\Omega$$",
       pitfall: "三大高频丢分点：① 算 $I_{EQ}$ 时把 $2R_e$ 漏乘 2；② 算 $A_d$ 时忘记 $R_w/2$ 要乘以 $(1 + \\beta)$（$50\\ \\Omega$ 看似很小，乘以 $101$ 后高达 $5.05\\text{ k}\\Omega$，与 $r_{be}$ 几乎一样大，令 $|A_d|$ 直接减半！）；③ 算 $R_i$ 时漏乘前面的系数 $2$。"
     },
+    {
+      id: "c3-p3-9",
+      chapter: 3,
+      code: "习题 3.9",
+      hwTag: "课本拓展",
+      isHomeworkCore: false,
+      title: "甲乙类 OCL 互补输出级放大电路最大不失真输入及 $R_3$ 开路/短路故障分析",
+      importance: 3,
+      prompt: "电路如图 P3.9 所示（双电源 $\\pm V_{CC} = \\pm 12\\text{ V}$ 供电的甲乙类互补对称输出级放大电路，$T_1$ 为前置共射推动级，$R_3$、$D_1$、$D_2$ 构成偏置支路，$T_2$、$T_3$ 为互补输出管）。已知电压放大倍数为 $-100$，输入电压 $u_I$ 为正弦波，$T_2$ 和 $T_3$ 管的饱和压降 $|U_{CES}| = 1\\text{ V}$。试问：\n(1) 在不失真的情况下，输入电压最大有效值 $U_{i\\max}$ 为多少？\n(2) 若 $U_i = 10\\text{ mV}$（有效值），则输出电压 $U_o$ 为多少？若此时 $R_3$ 开路，输出端电压变为多少？若 $R_3$ 短路，输出端电压又变为多少？",
+      images: ["assets/circuits/p3_9.png"],
+      solution: "(1) 最大不失真输出与输入电压有效值：\n图 P3.9 输出级为双电源 $\\pm V_{CC} = \\pm 12\\text{ V}$ 供电的甲乙类 OCL 互补射极跟随器，负载 $R_L$ 接地，静态输出电位 $U_{OQ} = 0\\text{ V}$。\n- 输出电压最大不失真振幅（峰值）：\n$$U_{oM} = V_{CC} - |U_{CES}| = 12 - 1 = 11\\text{ V}$$\n- 最大不失真输出电压**有效值**（官方答案核验）：\n$$U_{om} = \\frac{V_{CC} - |U_{CES}|}{\\sqrt{2}} = \\frac{11}{\\sqrt{2}} \\approx 7.78\\text{ V}$$\n- 已知电压放大倍数 $A_u = -100$，故最大不失真输入电压**有效值**：\n$$U_{i\\max} = \\frac{U_{om}}{|A_u|} = \\frac{7.78\\text{ V}}{100} \\approx 77.8\\text{ mV}$$\n\n(2) $U_i = 10\\text{ mV}$（有效值）时的正常工作与 $R_3$ 故障分析：\n- **正常情况**：由于 $U_i = 10\\text{ mV} < U_{i\\max} = 77.8\\text{ mV}$，输出波形不失真，交流输出电压有效值为：\n$$U_o = |A_u| \\cdot U_i = 100 \\times 10\\text{ mV} = 1\\text{ V}$$\n- **若 $R_3$ 开路**：$T_2$ 基极失去来自 $+V_{CC}$ 的正向偏置通路而可靠**截止**（$D_1$ 只能向下导通，无法向 $T_2$ 基极提供基流）；与此同时，推动管 $T_1$（NPN）仍由 $R_2$ 提供静态基流，其集电极直连 $T_3$（PNP）基极，$T_1$ 与 $T_3$ 形成等效电流放大系数极大的**复合管**（$\\beta \\approx \\beta_1 \\beta_3$），使 $T_3$ 迅速进入深度**饱和**状态。输出端被钳位在负向饱和直流电位：\n$$U_O = -V_{CC} + |U_{CES}| = -12 + 1 = -11\\text{ V}$$\n此时输出为 $-11\\text{ V}$ 直流电压，交流输出有效值 $U_o \\approx 0$，电路完全丧失放大能力。\n- **若 $R_3$ 短路**：$T_2$ 基极与 $D_1$ 阳极直接连至 $+V_{CC} = +12\\text{ V}$，基极交流电位被直流电源完全钳死（无信号摆动），且 $T_2$ 集电极同接 $+12\\text{ V}$ 而处于强导通状态，将输出端电位拉升并钳位在正向直流电位：\n$$U_O = +V_{CC} - U_{BE2} \\approx 12 - 0.7 = +11.3\\text{ V}$$\n此时输出为 $+11.3\\text{ V}$ 直流电压（交流输出有效值 $U_o \\approx 0$）；此外，$D_1$、$D_2$、$T_1$ 支路失去 $R_3$ 限流，且 $T_1$ 承受接近 $2V_{CC} - 1.4\\text{ V}$ 的高管压降，大电流极易造成 $D_1$、$D_2$ 或 $T_1$ 过流烧毁。",
+      pitfall: "两大高频失分点：① 第 (1) 问求的是**有效值** $U_{i\\max}$，千万别漏除以 $\\sqrt{2}$ 误算成 $110\\text{ mV}$！② 第 (2) 问分析 $R_3$ 开路时，切忌只看到“$T_2$ 截止”就以为输出仅剩负半周正弦波或归零——$T_1$ 的集电极电流只能从 $T_3$ 基极抽出，使 $T_1$、$T_3$ 形成复合管将 $T_3$ 推入深度饱和，输出实为 $-11\\text{ V}$ 直流！而 $R_3$ 短路时输出被 $T_2$ 钳位在 $+V_{CC} - U_{BE2} \\approx +11.3\\text{ V}$ 直流。"
+    },
 
     /* ===================== 第 4 章拓展（2 母题） ===================== */
     {
@@ -176,7 +202,7 @@
   ]);
 
   /* ------------------------------------------------------------------------
-     2. 第 1–4 章课本拓展多题型训练题库（60 题：s1-q01 .. s4-q10）
+     2. 第 1–4 章课本拓展多题型训练题库（70 题：s1-q01 .. s4-q10）
      ------------------------------------------------------------------------ */
   window.ANALOG_DATA.questions = (window.ANALOG_DATA.questions || []).concat([
     /* ===================== 第 1 章拓展题（20 题：s1-q01 .. s1-q20） ===================== */
@@ -590,7 +616,7 @@
       keyFormula: "$I_E = I_B + I_C,\\quad I_C = \\beta I_B$"
     },
 
-    /* ===================== 第 2 章拓展题（15 题：s2-q01 .. s2-q15） ===================== */
+    /* ===================== 第 2 章拓展题（20 题：s2-q01 .. s2-q20） ===================== */
     // --- c2-p2-1 (5 题) ---
     {
       id: "s2-q01",
@@ -907,7 +933,113 @@
       keyFormula: "$\\text{带 } R_s \\text{ 共源：}\\dot{A}_u = -\\frac{g_m R_d}{1 + g_m R_s},\\; R_i = R_g$"
     },
 
-    /* ===================== 第 3 章拓展题（15 题：s3-q01 .. s3-q15） ===================== */
+    // --- c2-p2-5 (5 题) ---
+    {
+      id: "s2-q16",
+      chapter: 2,
+      sourceId: "c2-p2-5",
+      sourceLabel: "习题 2.5 · 原题重现",
+      isHomeworkCore: false,
+      variantTag: "原题重现",
+      type: "single",
+      difficulty: 2,
+      stem: "在图 P2.5 所示阻容耦合共射放大电路中，已知 $R_b = 510\\text{ k}\\Omega$，$R_c = 5\\text{ k}\\Omega$，$R_L = 5\\text{ k}\\Omega$，$R_s = 2\\text{ k}\\Omega$，晶体管 $\\beta = 80$，$r_{be} = 1\\text{ k}\\Omega$，$U_i = 20\\text{ mV}$，静态时 $U_{BEQ} = 0.7\\text{ V}$，$U_{CEQ} = 4\\text{ V}$，$I_{BQ} = 20\\ \\mu\\text{A}$。关于电压放大倍数 $\\dot{A}_u$ 的计算表达式及结果，完全正确的是（ ）。",
+      images: ["assets/circuits/p2_5.png"],
+      imageCaption: "图 P2.5 阻容耦合共射放大电路",
+      options: [
+        "$\\dot{A}_u = -\\frac{80 \\times 2.5}{1} = -200$",
+        "$\\dot{A}_u = -\\frac{80 \\times 5}{1} = -400$",
+        "$\\dot{A}_u = -\\frac{4}{20 \\times 10^{-3}} = -200$",
+        "$\\dot{A}_u = -\\frac{4}{0.7} \\approx -5.71$"
+      ],
+      answer: 0,
+      explanation: "带负载时交流等效集电极负载电阻为 $R'_L = R_c \\parallel R_L = 5 \\parallel 5 = 2.5\\text{ k}\\Omega$，故 $\\dot{A}_u = -\\frac{\\beta R'_L}{r_{be}} = -\\frac{80 \\times 2.5}{1} = -200$（A 正确）。B 漏并联 $R_L$；C 虽数值碰巧等于 $-200$，却错误地用静态直流电压 $U_{CEQ} = 4\\text{ V}$ 除以交流有效值 $U_i = 20\\text{ mV}$；D 用直流量之比冒充交流增益，均错误。",
+      keyFormula: "$\\dot{A}_u = -\\frac{\\beta R'_L}{r_{be}},\\quad R'_L = R_c \\parallel R_L$"
+    },
+    {
+      id: "s2-q17",
+      chapter: 2,
+      sourceId: "c2-p2-5",
+      sourceLabel: "习题 2.5 · 概念辨析",
+      isHomeworkCore: false,
+      variantTag: "概念辨析",
+      type: "judge",
+      difficulty: 2,
+      stem: "判断：在图 P2.5 电路中，因为输入交流电压有效值 $U_i = 20\\text{ mV}$、静态基极直流电流 $I_{BQ} = 20\\ \\mu\\text{A}$，所以可以按公式 $R_i = \\frac{U_i}{I_{BQ}} = \\frac{20\\text{ mV}}{20\\ \\mu\\text{A}} = 1\\text{ k}\\Omega$ 计算电路的输入电阻 $R_i$。",
+      images: ["assets/circuits/p2_5.png"],
+      imageCaption: "图 P2.5 阻容耦合共射放大电路",
+      answer: false,
+      explanation: "错误。这是习题 2.5 中最经典的“数值巧合陷阱”！输入电阻 $R_i$ 是交流动态参数，定义为交流输入电压与交流输入电流之比，应由微变等效电路求得 $R_i = R_b \\parallel r_{be} = 510\\text{ k}\\Omega \\parallel 1\\text{ k}\\Omega \\approx 1\\text{ k}\\Omega$。虽然 $20\\text{ mV} / 20\\ \\mu\\text{A}$ 的商恰好也等于 $1\\text{ k}\\Omega$，但将交流电压 $U_i$ 与静态直流电流 $I_{BQ}$ 相除在物理概念上是完全错误的。",
+      keyFormula: "$R_i = \\frac{\\dot{U}_i}{\\dot{I}_i} = R_b \\parallel r_{be}$"
+    },
+    {
+      id: "s2-q18",
+      chapter: 2,
+      sourceId: "c2-p2-5",
+      sourceLabel: "习题 2.5 · 大题改填空",
+      isHomeworkCore: false,
+      variantTag: "大题改填空",
+      type: "fill",
+      difficulty: 2,
+      stem: "在图 P2.5 所示电路中，已知信号源内阻 $R_s = 2\\text{ k}\\Omega$，$R_b = 510\\text{ k}\\Omega$，$r_{be} = 1\\text{ k}\\Omega$，测得放大电路输入端交流电压有效值 $U_i = 20\\text{ mV}$。估算信号源电动势的有效值 $U_s$（单位：$\\text{mV}$，取整数）。",
+      images: ["assets/circuits/p2_5.png"],
+      imageCaption: "图 P2.5 输入回路分压关系",
+      answer: {
+        display: "60 mV",
+        unit: "mV",
+        numValue: 60,
+        tolerance: 1,
+        aliases: ["60", "60mV", "60.0", "60.1"]
+      },
+      explanation: "先求放大电路输入电阻：$R_i = R_b \\parallel r_{be} = 510\\text{ k}\\Omega \\parallel 1\\text{ k}\\Omega \\approx 1\\text{ k}\\Omega$。由输入回路分压公式 $U_i = \\frac{R_i}{R_s + R_i} U_s$，反解得 $U_s = \\frac{R_s + R_i}{R_i} U_i \\approx \\frac{2 + 1}{1} \\times 20\\text{ mV} = 60\\text{ mV}$（不能忽略 $R_s$ 上的 $40\\text{ mV}$ 压降而误答 $20\\text{ mV}$）。",
+      keyFormula: "$R_i = R_b \\parallel r_{be},\\quad U_s = \\frac{R_s + R_i}{R_i} U_i$"
+    },
+    {
+      id: "s2-q19",
+      chapter: 2,
+      sourceId: "c2-p2-5",
+      sourceLabel: "习题 2.5 · 概念辨析",
+      isHomeworkCore: false,
+      variantTag: "概念辨析",
+      type: "single",
+      difficulty: 2,
+      stem: "在图 P2.5 所示共射放大电路中（$R_s = 2\\text{ k}\\Omega$，$R_b = 510\\text{ k}\\Omega$，$r_{be} = 1\\text{ k}\\Omega$，$R_c = 5\\text{ k}\\Omega$，$R_L = 5\\text{ k}\\Omega$），该放大电路的输入电阻 $R_i$ 和输出电阻 $R_o$ 分别约为（ ）。",
+      images: ["assets/circuits/p2_5.png"],
+      imageCaption: "图 P2.5 输入电阻与输出电阻端口界定",
+      options: [
+        "$R_i \\approx 3\\text{ k}\\Omega,\\; R_o = 5\\text{ k}\\Omega$",
+        "$R_i \\approx 3\\text{ k}\\Omega,\\; R_o = 2.5\\text{ k}\\Omega$",
+        "$R_i \\approx 1\\text{ k}\\Omega,\\; R_o = 2.5\\text{ k}\\Omega$",
+        "$R_i \\approx 1\\text{ k}\\Omega,\\; R_o = 5\\text{ k}\\Omega$"
+      ],
+      answer: 3,
+      explanation: "输入电阻 $R_i$ 是从放大电路输入端口向右看进去的等效交流电阻，不包含信号源内阻 $R_s$，故 $R_i = R_b \\parallel r_{be} = 510 \\parallel 1 \\approx 1\\text{ k}\\Omega$；输出电阻 $R_o$ 是在断开负载 $R_L$ 后从输出端口向左看进去的等效内阻，不包含 $R_L$，故 $R_o = R_c = 5\\text{ k}\\Omega$。",
+      keyFormula: "$R_i = R_b \\parallel r_{be},\\quad R_o = R_c$"
+    },
+    {
+      id: "s2-q20",
+      chapter: 2,
+      sourceId: "c2-p2-5",
+      sourceLabel: "习题 2.5 · 多选综合",
+      isHomeworkCore: false,
+      variantTag: "多选综合",
+      type: "multi",
+      difficulty: 3,
+      stem: "对照图 P2.5 电路参数（$R_s = 2\\text{ k}\\Omega$，$R_b = 510\\text{ k}\\Omega$，$R_c = R_L = 5\\text{ k}\\Omega$，$\\beta = 80$，$r_{be} = 1\\text{ k}\\Omega$，$U_i = 20\\text{ mV}$，$U_{BEQ} = 0.7\\text{ V}$，$U_{CEQ} = 4\\text{ V}$，$I_{BQ} = 20\\ \\mu\\text{A}$），下列判断结论正确的有（ ）。",
+      images: ["assets/circuits/p2_5.png"],
+      imageCaption: "图 P2.5 阻容耦合共射放大电路综合辨析",
+      options: [
+        "电压放大倍数 $\\dot{A}_u = -\\frac{80 \\times 2.5}{1} = -200$",
+        "输入电阻按静态比值计算为 $R_i = \\frac{0.7}{0.02}\\text{ k}\\Omega = 35\\text{ k}\\Omega$",
+        "输出电阻 $R_o = 5\\text{ k}\\Omega$，不受外接负载电阻 $R_L$ 影响",
+        "信号源电压有效值 $U_s \\approx 60\\text{ mV}$，源电压放大倍数 $\\dot{A}_{us} = \\frac{\\dot{U}_o}{\\dot{U}_s} \\approx -66.7$"
+      ],
+      answer: [0, 2, 3],
+      explanation: "A 正确，$R'_L = R_c \\parallel R_L = 2.5\\text{ k}\\Omega$，故 $\\dot{A}_u = -80 \\times 2.5 / 1 = -200$；B 错误，$U_{BEQ}/I_{BQ}$ 是静态直流比值而非交流输入电阻，正确值应为 $R_i = R_b \\parallel r_{be} \\approx 1\\text{ k}\\Omega$；C 正确，$R_o = R_c = 5\\text{ k}\\Omega$ 与 $R_L$ 无关；D 正确，$U_s = \\frac{2 + 1}{1} \\times 20 = 60\\text{ mV}$，且 $\\dot{A}_{us} = \\frac{R_i}{R_s + R_i}\\dot{A}_u \\approx \\frac{1}{3} \\times (-200) \\approx -66.7$。",
+      keyFormula: "$\\dot{A}_u = -\\frac{\\beta(R_c \\parallel R_L)}{r_{be}},\\quad \\dot{A}_{us} = \\frac{R_i}{R_s + R_i}\\dot{A}_u$"
+    },
+
+    /* ===================== 第 3 章拓展题（20 题：s3-q01 .. s3-q20） ===================== */
     // --- c3-t1 (5 题) ---
     {
       id: "s3-q01",
@@ -1220,6 +1352,112 @@
       answer: [0, 1, 2],
       explanation: "A、C 准确描述了长尾差放中 $R_w$ 与 $R_e$ 的差/共模分工；短路 $R_w$ 后分母中的 $(1+\\beta)R_w/2 = 5.05\\text{ k}\\Omega$ 消失，$|A_d|$ 增至约 $193$、$R_i$ 降至约 $10.4\\text{ k}\\Omega$（B 正确）；改为单端输出后差模增益减半至约 $49$（D 错误）。",
       keyFormula: "$|A_{d(\\text{单端})}| = \\frac{1}{2}|A_{d(\\text{双端})}|$"
+    },
+
+    // --- c3-p3-9 (5 题) ---
+    {
+      id: "s3-q16",
+      chapter: 3,
+      sourceId: "c3-p3-9",
+      sourceLabel: "习题 3.9 · 大题改填空",
+      isHomeworkCore: false,
+      variantTag: "大题改填空",
+      type: "fill",
+      difficulty: 2,
+      stem: "图 P3.9 所示 $\\pm 12\\text{ V}$ 双电源供电甲乙类互补输出级放大电路中，已知总电压放大倍数 $A_u = -100$，输入 $u_I$ 为正弦波，输出管 $T_2$、$T_3$ 的饱和压降 $|U_{CES}| = 1\\text{ V}$。求在不失真情况下允许输入正弦波电压的最大有效值 $U_{i\\max}$（单位：$\\text{mV}$，保留一位小数）。",
+      images: ["assets/circuits/p3_9.png"],
+      imageCaption: "图 P3.9 甲乙类 OCL 互补输出级放大电路",
+      answer: {
+        display: "77.8 mV",
+        unit: "mV",
+        numValue: 77.8,
+        tolerance: 0.5,
+        aliases: ["77.8", "77.8mV", "77.78", "77.78mV", "78"]
+      },
+      explanation: "双电源 OCL 互补输出级的最大不失真输出振幅为 $V_{CC} - |U_{CES}| = 12 - 1 = 11\\text{ V}$，对应的最大不失真输出有效值 $U_{om} = \\frac{11}{\\sqrt{2}} \\approx 7.78\\text{ V}$。再除以电压放大倍数幅值 $|A_u| = 100$，得最大不失真输入有效值 $U_{i\\max} = \\frac{7.78\\text{ V}}{100} \\approx 77.8\\text{ mV}$。",
+      keyFormula: "$U_{om} = \\frac{V_{CC} - |U_{CES}|}{\\sqrt{2}},\\quad U_{i\\max} = \\frac{U_{om}}{|A_u|}$"
+    },
+    {
+      id: "s3-q17",
+      chapter: 3,
+      sourceId: "c3-p3-9",
+      sourceLabel: "习题 3.9 · 故障诊断",
+      isHomeworkCore: false,
+      variantTag: "故障诊断",
+      type: "single",
+      difficulty: 3,
+      stem: "在图 P3.9 电路中，已知电源 $\\pm V_{CC} = \\pm 12\\text{ V}$、$|U_{CES}| = 1\\text{ V}$，输入正弦波有效值 $U_i = 10\\text{ mV}$。若此时电阻 $R_3$ 发生**开路**故障，则电路状态与输出端电压 $U_O$ 变为（ ）。",
+      images: ["assets/circuits/p3_9.png"],
+      imageCaption: "图 P3.9 电阻 $R_3$ 开路故障分析",
+      options: [
+        "$T_2$、$T_3$ 均截止，输出端电位恒为 $0\\text{ V}$",
+        "$T_2$ 截止，$T_1$ 与 $T_3$ 组成复合管使 $T_3$ 深度饱和，输出为直流电压 $U_O = -11\\text{ V}$（交流输出为零）",
+        "$T_2$ 截止、$T_3$ 正常放大，输出为仅保留负半周的半波整流波形（有效值约 $0.707\\text{ V}$）",
+        "$T_2$ 深度饱和、$T_3$ 截止，输出为直流电压 $U_O = +11\\text{ V}$"
+      ],
+      answer: 1,
+      explanation: "当 $R_3$ 开路时，$T_2$ 基极失去来自 $+V_{CC}$ 的正偏通路（二极管 $D_1$ 只能向下导通，无法向 $T_2$ 基极供电），故 $T_2$ 截止；与此同时，$T_1$ 仍经 $R_2$ 获得静态偏流，其集电极直接从 PNP 管 $T_3$ 基极抽取电流，$T_1$ 与 $T_3$ 组成等效 $\\beta$ 极大的复合管，将 $T_3$ 推入深度饱和区，输出端被拉至直流电位 $U_O = -V_{CC} + |U_{CES}| = -12 + 1 = -11\\text{ V}$，无交流信号输出。",
+      keyFormula: "$U_O = -V_{CC} + |U_{CES}|$"
+    },
+    {
+      id: "s3-q18",
+      chapter: 3,
+      sourceId: "c3-p3-9",
+      sourceLabel: "习题 3.9 · 故障诊断",
+      isHomeworkCore: false,
+      variantTag: "故障诊断",
+      type: "single",
+      difficulty: 3,
+      stem: "在图 P3.9 电路中（$\\pm V_{CC} = \\pm 12\\text{ V}$，$|U_{CES}| = 1\\text{ V}$，硅管导通压降 $U_{BE} \\approx 0.7\\text{ V}$），输入 $U_i = 10\\text{ mV}$ 时若电阻 $R_3$ 发生**短路**故障，则输出端电压 $U_O$ 将变为（ ）。",
+      images: ["assets/circuits/p3_9.png"],
+      imageCaption: "图 P3.9 电阻 $R_3$ 短路故障分析",
+      options: [
+        "输出交流电压仍为 $U_o = 1\\text{ V}$，但出现明显交越失真",
+        "输出端被拉至负向饱和直流电压 $U_O = -11\\text{ V}$",
+        "$T_2$ 基极直连 $+V_{CC}$ 而被直流钳死，输出端变为正向直流电压 $U_O \\approx +11.3\\text{ V}$（且 $D_1$、$D_2$、$T_1$ 支路过流易损）",
+        "放大倍数翻倍，输出交流有效值增至 $U_o = 2\\text{ V}$"
+      ],
+      answer: 2,
+      explanation: "当 $R_3$ 短路时，$T_2$ 基极直接连到 $+12\\text{ V}$ 电源，交流电位恒为零且集电极同接 $+12\\text{ V}$，导致 $T_2$ 强导通并将输出端直流电位钳位在 $U_O = +V_{CC} - U_{BE2} \\approx 12 - 0.7 = +11.3\\text{ V}$（无交流输出）；同时 $D_1$、$D_2$、$T_1$ 支路失去 $R_3$ 限流，极易过流烧毁元件。",
+      keyFormula: "$U_O = +V_{CC} - U_{BE2}$"
+    },
+    {
+      id: "s3-q19",
+      chapter: 3,
+      sourceId: "c3-p3-9",
+      sourceLabel: "习题 3.9 · 概念辨析",
+      isHomeworkCore: false,
+      variantTag: "概念辨析",
+      type: "judge",
+      difficulty: 1,
+      stem: "判断：在图 P3.9 所示电路中，串联在 $T_2$ 与 $T_3$ 两管基极之间的两只二极管 $D_1$、$D_2$ 用来建立合适的静态偏置电压（约 $2U_D \\approx 1.4\\text{ V}$），使输出级工作在甲乙类状态，从而消除乙类互补输出级的交越失真。",
+      images: ["assets/circuits/p3_9.png"],
+      imageCaption: "图 P3.9 二极管 $D_1$、$D_2$ 偏置作用",
+      answer: true,
+      explanation: "正确。$D_1$、$D_2$ 在静态电流流过时产生约 $1.4\\text{ V}$ 的正向压降，恰好补偿 $T_2$（NPN）和 $T_3$（PNP）两个发射结的开启电压，使两管静态时均处于微导通状态（甲乙类），有效克服了乙类互补功放在输入过零附近的交越失真，同时二极管正向压降具有负温度系数，还能在一定程度上抑制温度漂移。",
+      keyFormula: "$U_{B2} - U_{B3} = U_{D1} + U_{D2} \\approx U_{BE2(\\text{on})} + |U_{BE3(\\text{on})}|$"
+    },
+    {
+      id: "s3-q20",
+      chapter: 3,
+      sourceId: "c3-p3-9",
+      sourceLabel: "习题 3.9 · 多选综合",
+      isHomeworkCore: false,
+      variantTag: "多选综合",
+      type: "multi",
+      difficulty: 2,
+      stem: "关于图 P3.9 所示甲乙类 OCL 互补输出级放大电路（$\\pm V_{CC} = \\pm 12\\text{ V}$，$A_u = -100$，$|U_{CES}| = 1\\text{ V}$），下列说法正确的有（ ）。",
+      images: ["assets/circuits/p3_9.png"],
+      imageCaption: "图 P3.9 甲乙类 OCL 互补输出级综合分析",
+      options: [
+        "电路正常工作且输入正弦波 $U_i = 10\\text{ mV}$（有效值）时，无失真输出电压有效值 $U_o = 1\\text{ V}$，且输出与输入反相",
+        "输出级最大不失真输出电压有效值 $U_{om} = \\frac{12 - 1}{\\sqrt{2}} \\approx 7.78\\text{ V}$，对应峰值为 $11\\text{ V}$",
+        "因为最大不失真输出峰值为 $11\\text{ V}$、$|A_u| = 100$，所以最大不失真输入电压有效值 $U_{i\\max} = 110\\text{ mV}$",
+        "$T_2$、$T_3$ 组成互补射极跟随器，输入电压 $u_I$ 的负半周使 $T_1$ 集电极电位上升，经 $T_2$ 导通向负载 $R_L$ 输出正半周电压"
+      ],
+      answer: [0, 1, 3],
+      explanation: "A 正确，$10\\text{ mV} < U_{i\\max} = 77.8\\text{ mV}$，输出无失真，$U_o = 100 \\times 10\\text{ mV} = 1\\text{ V}$，且由 $T_1$ 共射级倒相；B 正确，$U_{oM} = 11\\text{ V}$，$U_{om} = 11 / \\sqrt{2} \\approx 7.78\\text{ V}$；C 错误，$110\\text{ mV}$ 是最大不失真输入电压峰值而非有效值，有效值应为 $77.8\\text{ mV}$；D 正确，$T_1$ 反相推动，当 $u_I$ 负半周时 $T_1$ 集电极电位升高，驱动 $T_2$ 导通输出正半周。",
+      keyFormula: "$U_{om} = \\frac{V_{CC} - |U_{CES}|}{\\sqrt{2}},\\quad U_o = |A_u| U_i$"
     },
 
     /* ===================== 第 4 章拓展题（10 题：s4-q01 .. s4-q10） ===================== */

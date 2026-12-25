@@ -117,7 +117,7 @@
     ],
     "answer": 2,
     "explanation": "对 NPN 管计算两结压降：发射结 $U_{BE} = U_B - U_E = 2.7 - 2.0 = 0.7\\text{ V} > 0$（正偏）；集电结 $U_{BC} = U_B - U_C = 2.7 - 2.3 = 0.4\\text{ V} > 0$（也处于正偏，且 $U_{CE}=0.3\\text{ V}$）。发射结和集电结均正偏，故工作在饱和区。",
-    "keyFormula": "$\\text{NPN 饱和：}U_{BE} > 0,\\; U_{BC} > 0$"
+    "keyFormula": "NPN 饱和：$U_{BE} > 0,\\; U_{BC} > 0$"
   },
   {
     "id": "c1-q07",
@@ -131,7 +131,7 @@
     "stem": "判断：对于 PNP 型硅晶体管，若要使其工作在放大区，三个电极的对地电位必须满足 $U_E > U_B > U_C$。",
     "answer": true,
     "explanation": "正确。PNP 管的发射区和集电区均为 P 型，基区为 N 型。发射结正偏要求 $U_E - U_B \\approx 0.7\\text{ V} > 0$，即 $U_E > U_B$；集电结反偏要求 $U_C < U_B$。综上必有 $U_E > U_B > U_C$。",
-    "keyFormula": "$\\text{PNP 放大：}U_E > U_B > U_C$"
+    "keyFormula": "PNP 放大：$U_E > U_B > U_C$"
   },
   {
     "id": "c1-q08",
@@ -155,7 +155,7 @@
       3
     ],
     "explanation": "逐项核验：A 中 NPN 管 $U_C > U_B > U_E$ 且 $U_{BE}=0.7\\text{ V}$，放大区；B 中 PNP 管 $U_E > U_B > U_C$ 且 $U_{EB}=0.7\\text{ V}$，放大区；C 中 NPN 管 $U_{BE}=0.7\\text{ V}$ 但 $U_{BC}=0.5\\text{ V}>0$，为饱和区；D 中 PNP 管 $U_E(-2) > U_B(-2.7) > U_C(-9)$ 且 $U_{EB}=0.7\\text{ V}$，放大区。",
-    "keyFormula": "$\\text{NPN：}U_C > U_B > U_E;\\quad \\text{PNP：}U_E > U_B > U_C$"
+    "keyFormula": "NPN：$U_C > U_B > U_E$；PNP：$U_E > U_B > U_C$"
   },
   {
     "id": "c1-q09",
@@ -166,7 +166,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 1,
-    "stem": "如图所示共射电路，已知 NPN 管 $\\beta = 100$，$U_{BE} = 0.7\\text{ V}$，$V_{BB} = 2\\text{ V}$，$V_{CC} = 15\\text{ V}$，$R_c = 5\\text{ k}\\Omega$。当 $R_b = 50\\text{ k}\\Omega$ 时，求静态基极电流 $I_B$（单位：$\\mu\\text{A}$）。",
+    "stem": "如图所示共射电路，已知 NPN 管 $\\beta = 100$，$U_{BE} = 0.7\\text{ V}$，$V_{BB} = 2\\text{ V}$，$V_{CC} = +15\\text{ V}$，$R_c = 5\\text{ k}\\Omega$。当 $R_b = 50\\text{ k}\\Omega$ 时，求静态基极电流 $I_B$（单位：$\\mu\\text{A}$）。",
     "images": [
       "assets/circuits/t1_5.png"
     ],
@@ -195,7 +195,7 @@
     "variantTag": "大题改单选",
     "type": "single",
     "difficulty": 2,
-    "stem": "在图 T1.5 所示电路中，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$，$V_{BB} = 2\\text{ V}$，$V_{CC} = 15\\text{ V}$，$R_c = 5\\text{ k}\\Omega$。当 $R_b = 50\\text{ k}\\Omega$ 时，晶体管的工作状态及输出电压 $U_O$ 分别为（ ）。",
+    "stem": "在图 T1.5 所示电路中，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$，$V_{BB} = 2\\text{ V}$，$V_{CC} = +15\\text{ V}$，$R_c = 5\\text{ k}\\Omega$。当 $R_b = 50\\text{ k}\\Omega$ 时，晶体管的工作状态及输出电压 $U_O$ 分别为（ ）。",
     "images": [
       "assets/circuits/t1_5.png"
     ],
@@ -219,7 +219,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "在图 T1.5 电路中（$V_{CC} = 15\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$），若晶体管处于临界饱和状态，取临界饱和管压降 $U_{CES} \\approx U_{BE} = 0.7\\text{ V}$，求临界饱和集电极电流 $I_{CS}$（单位：$\\text{mA}$，保留两位小数）。",
+    "stem": "在图 T1.5 电路中（$V_{CC} = +15\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$），若晶体管处于临界饱和状态，取临界饱和管压降 $U_{CES} \\approx U_{BE} = 0.7\\text{ V}$，求临界饱和集电极电流 $I_{CS}$（单位：$\\text{mA}$，保留两位小数）。",
     "images": [
       "assets/circuits/t1_5.png"
     ],
@@ -246,7 +246,7 @@
     "variantTag": "大题改填空",
     "type": "fill",
     "difficulty": 2,
-    "stem": "在图 T1.5 中，$V_{CC} = 15\\text{ V}$，$V_{BB} = 2\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$。若要求晶体管刚好达到临界饱和状态（取 $U_{CES} \\approx 0.7\\text{ V}$），基极电阻 $R_b$ 应调为多少（单位：$\\text{k}\\Omega$，保留一位或两位小数）？",
+    "stem": "在图 T1.5 中，$V_{CC} = +15\\text{ V}$，$V_{BB} = 2\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$。若要求晶体管刚好达到临界饱和状态（取 $U_{CES} \\approx 0.7\\text{ V}$），基极电阻 $R_b$ 应调为多少（单位：$\\text{k}\\Omega$，保留一位或两位小数）？",
     "images": [
       "assets/circuits/t1_5.png"
     ],
@@ -276,7 +276,7 @@
     "variantTag": "参数变式",
     "type": "single",
     "difficulty": 2,
-    "stem": "在图 T1.5 所示电路中（$V_{CC} = 15\\text{ V}$，$V_{BB} = 2\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$，$U_{CES} \\approx 0.7\\text{ V}$），若将 $R_b$ 误焊为 $30\\text{ k}\\Omega$，则电路会出现以下哪种情况（ ）。",
+    "stem": "在图 T1.5 所示电路中（$V_{CC} = +15\\text{ V}$，$V_{BB} = 2\\text{ V}$，$R_c = 5\\text{ k}\\Omega$，$\\beta = 100$，$U_{BE} = 0.7\\text{ V}$，$U_{CES} \\approx 0.7\\text{ V}$），若将 $R_b$ 误焊为 $30\\text{ k}\\Omega$，则电路会出现以下哪种情况（ ）。",
     "images": [
       "assets/circuits/t1_5.png"
     ],
@@ -289,7 +289,7 @@
     ],
     "answer": 3,
     "explanation": "当 $R_b = 30\\text{ k}\\Omega$ 时，$I_B = \\frac{2 - 0.7}{30\\text{ k}\\Omega} \\approx 43.3\\ \\mu\\text{A} > I_{BS} = 28.6\\ \\mu\\text{A}$。此时 $\\beta I_B = 4.33\\text{ mA} > I_{CS}$，管子已深度饱和，不再满足 $I_C = \\beta I_B$，而是 $U_O \\approx U_{CES} = 0.7\\text{ V}$，$I_C \\approx I_{CS} = 2.86\\text{ mA}$。",
-    "keyFormula": "$I_B > I_{BS} \\Rightarrow \\text{饱和区，} U_{CE} = U_{CES}$"
+    "keyFormula": "$I_B > I_{BS} \\Rightarrow$ 饱和区，$U_{CE} = U_{CES}$"
   },
   {
     "id": "c1-q14",
@@ -1853,8 +1853,8 @@
       5,
       6
     ],
-    "explanation": "逐图按电流流向与结电压偏置判别：\n- (a) 不能：两只 NPN 管中 $c_1$ 接 $b_2$，两者电流均须流入管内，无法流通；\n- (b) 不能：NPN 管发射极接后级 MOS 管栅极，MOS 栅极绝缘无直流电流通路；\n- (c) **能**：$T_1$(NPN) 集电极接 $T_2$(PNP) 基极（$i_{B2}$ 流出恰好流入 $c_1$），$e_1$ 与 $c_2$ 相连，等效 NPN 型；\n- (d) 不能：两只 PNP 管 $c_1$ 接 $e_2$、$e_1$ 接 $b_2$，$T_2$ 发射结正偏要求 $U_{C1} > U_{E1}$，与 $T_1$ 放大区 $U_{E1} > U_{C1}$ 矛盾；\n- (e) 不能：两只 JFET 级联，前管源极接后管栅极，无直流电流通路；\n- (f) **能**：$T_1$(PNP)+$T_2$(PNP)+$T_3$(NPN) 电流方向与各结偏置完全自洽，等效 PNP 型；\n- (g) **能**：$T_1$(NPN)+$T_2$(PNP)+$T_3$(NPN) 各管电流方向与偏置自洽，等效 NPN 型。",
-    "keyFormula": "$\\text{能构成复合管：(c) NPN、(f) PNP、(g) NPN}$"
+    "explanation": "逐图按电流流向与结电压偏置判别（教材原题要求标出可构成复合管的等效电极 $b$、$e$、$c$ 或 $d$、$g$、$s$）：\n- (a) 不能：两只 NPN 管中 $c_1$ 接 $b_2$，两者电流均须流入管内，无法流通；\n- (b) 不能：NPN 管发射极接后级增强型 MOS 管栅极，MOS 栅极绝缘无直流电流通路；\n- (c) **能**：$T_1$(NPN) 集电极接 $T_2$(PNP) 基极（$i_{B2}$ 流出恰好流入 $c_1$），$e_1$ 与 $c_2$ 相连，等效 NPN 型（左 $b$、上 $c$、下 $e$）；\n- (d) 不能：两只 PNP 管 $c_1$ 接 $e_2$、$e_1$ 接 $b_2$，$T_2$ 发射结正偏要求 $U_{C1} > U_{E1}$，与 $T_1$ 放大区 $U_{E1} > U_{C1}$ 矛盾；\n- (e) 不能：两只 N 沟道 JFET 级联，前管源极接后管栅极，栅源反偏无直流电流通路；\n- (f) **能**：$T_1$(PNP)+$T_2$(PNP)+$T_3$(NPN) 电流方向与各结偏置完全自洽，等效 PNP 型（左 $b$、上 $e$、下 $c$）；\n- (g) **能**：$T_1$(NPN)+$T_2$(PNP)+$T_3$(NPN) 各管电流方向与偏置自洽，等效 NPN 型（左 $b$、上 $c$、下 $e$）。\n（因含场效应管的图 (b)、(e) 均不能构成复合管，本题中能构成的三个复合管均为等效双极型晶体管。）",
+    "keyFormula": "能构成复合管：(c) NPN、(f) PNP、(g) NPN"
   },
   {
     "id": "c2-q36",
@@ -1877,8 +1877,8 @@
       "NPN、PNP、NPN"
     ],
     "answer": 3,
-    "explanation": "复合管的等效类型完全由第一级（输入级）管子 $T_1$ 的类型决定：\n- 图 (c) 第一级 $T_1$ 为 NPN $\\Rightarrow$ 等效 **NPN**；\n- 图 (f) 第一级 $T_1$ 为 PNP $\\Rightarrow$ 等效 **PNP**；\n- 图 (g) 第一级 $T_1$ 为 NPN $\\Rightarrow$ 等效 **NPN**。",
-    "keyFormula": "$\\text{等效复合管类型} = \\text{第一级输入管 } T_1 \\text{ 的类型}$"
+    "explanation": "复合管的等效类型完全由第一级（输入级）管子 $T_1$ 的类型决定：\n- 图 (c) 第一级 $T_1$ 为 NPN $\\Rightarrow$ 等效 **NPN**（左 $b$、上 $c$、下 $e$）；\n- 图 (f) 第一级 $T_1$ 为 PNP $\\Rightarrow$ 等效 **PNP**（左 $b$、上 $e$、下 $c$）；\n- 图 (g) 第一级 $T_1$ 为 NPN $\\Rightarrow$ 等效 **NPN**（左 $b$、上 $c$、下 $e$）。",
+    "keyFormula": "等效复合管类型由第一级输入管 $T_1$ 决定"
   },
   {
     "id": "c2-q37",
@@ -1902,7 +1902,7 @@
     ],
     "answer": 0,
     "explanation": "在图 (d) 中，$e_1$ 接 $b_2$ 且 $c_1$ 接 $e_2$。若要 $T_2$（PNP）发射结正偏，必有 $U_{E2} > U_{B2}$，即 $U_{C1} > U_{E1}$；但 $T_1$（PNP）工作在放大区要求 $U_{E1} > U_{B1} > U_{C1}$。两条件互相矛盾，因此两管不可能同时工作在放大区。",
-    "keyFormula": "$U_{E2} > U_{B2} \\Leftrightarrow U_{C1} > U_{E1} \\text{（与 } T_1 \\text{ 放大区矛盾）}$"
+    "keyFormula": "$U_{E2} > U_{B2} \\Leftrightarrow U_{C1} > U_{E1}$（与 $T_1$ 放大区矛盾）"
   },
   {
     "id": "c2-q38",
@@ -1925,8 +1925,8 @@
       "场效应管栅源电压不能超过 $0.7\\text{ V}$"
     ],
     "answer": 1,
-    "explanation": "场效应管是电压控制型器件，栅极电流 $I_G \\approx 0$。若将场效应管放在后级直接承接前级管子的发射极或源极（无并联偏置电阻），前级管子便没有直流电流通路，无法建立静态工作点。注意：场效应管可以作为复合管的**第一级**去驱动后级 BJT！",
-    "keyFormula": "$I_{G2} = 0 \\Rightarrow I_{E1} \\text{ 或 } I_{S1} = 0 \\text{（无直流通路）}$"
+    "explanation": "场效应管是电压控制型器件，栅极电流 $I_G \\approx 0$。若将场效应管放在后级直接承接前级管子的发射极或源极（无并联偏置电阻），前级管子便没有直流电流通路，无法建立静态工作点。注意：场效应管可以作为复合管的**第一级**去驱动后级 BJT，此时复合管等效为场效应管，对应标出等效电极 $g$、$d$、$s$！",
+    "keyFormula": "$I_{G2} = 0 \\Rightarrow I_{E1} = 0$ 或 $I_{S1} = 0$（无直流通路）"
   },
   {
     "id": "c2-q39",
@@ -1937,10 +1937,10 @@
     "variantTag": "概念辨析",
     "type": "judge",
     "difficulty": 1,
-    "stem": "判断：复合管的等效类型（NPN 型或 PNP 型）取决于复合管中最后一级（输出级）晶体管的类型。",
+    "stem": "判断：复合管的等效类型（如 NPN 型、PNP 型或场效应管类型）取决于复合管中最后一级（输出级）管子的类型。",
     "answer": false,
-    "explanation": "错误。复合管的等效类型由**第一级（输入级）**管子 $T_1$ 的类型决定，因为对外表现为基极电流流入（NPN）还是流出（PNP）完全取决于输入管 $T_1$。",
-    "keyFormula": "$\\text{复合管类型由第一级 } T_1 \\text{ 决定}$"
+    "explanation": "错误。复合管的等效类型（NPN 型、PNP 型，或前级为场效应管时对应的等效场效应管类型及 $g$、$d$、$s$ 极）完全由**第一级（输入级）**管子 $T_1$ 的类型决定，因为对外表现为基极电流流入（NPN）、流出（PNP）还是栅极电压控制（FET）均取决于输入管 $T_1$。",
+    "keyFormula": "复合管等效类型及电极（$b,e,c$ 或 $d,g,s$）由第一级 $T_1$ 决定"
   },
   {
     "id": "c2-q40",

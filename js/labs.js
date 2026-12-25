@@ -36,7 +36,11 @@
     ctx.stroke();
   }
 
-  /* ---------- Hero Mini Live Oscilloscope ---------- */
+  /* ---------- Hero Mini Live Oscilloscope (4 Interactive Modes) ---------- */
+  let heroScopeMode = 'normal';
+  function setHeroScopeMode(mode) {
+    heroScopeMode = mode || 'normal';
+  }
   function startHeroScope(canvas) {
     if (!canvas) return;
     let phase = 0;
@@ -47,7 +51,7 @@
         drawGraticule(ctx, w, h, 8, 4);
         const mid = h / 2;
 
-        // CH2: input small sine (cyan)
+        // CH2: input sine (cyan)
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 1.6;
         ctx.beginPath();
@@ -58,26 +62,41 @@
         }
         ctx.stroke();
 
-        // CH1: inverted amplified output with subtle glow (amber)
+        // CH1: mode-dependent output (amber)
+        let statusText = 'TRIG: AUTO  |  Av = -115 (180° INV · 线性无失真)';
         ctx.save();
-        ctx.strokeStyle = '#f59e0b';
-        ctx.shadowColor = 'rgba(245, 158, 11, 0.55)';
+        ctx.strokeStyle = heroScopeMode === 'normal' ? '#f59e0b' : (heroScopeMode === 'hyst' ? '#34d399' : '#fb7185');
+        ctx.shadowColor = heroScopeMode === 'normal' ? 'rgba(245, 158, 11, 0.55)' : (heroScopeMode === 'hyst' ? 'rgba(52, 211, 153, 0.5)' : 'rgba(251, 113, 133, 0.5)');
         ctx.shadowBlur = 8;
         ctx.lineWidth = 2.2;
         ctx.beginPath();
+        let hystOut = 1;
         for (let x = 0; x < w; x++) {
           const t = (x / w) * Math.PI * 4 + phase;
-          const raw = -Math.sin(t) * (h * 0.38);
-          const y = mid - raw;
+          const s = Math.sin(t);
+          let out = -s * (h * 0.36);
+          if (heroScopeMode === 'cutoff') {
+            statusText = 'CLIP: TOP (截止失真 · Q点偏低 → 应减小 Rb)';
+            out = Math.min(h * 0.17, -s * (h * 0.38));
+          } else if (heroScopeMode === 'sat') {
+            statusText = 'CLIP: BOT (饱和失真 · Q点偏高 → 应增大 Rb)';
+            out = Math.max(-h * 0.17, -s * (h * 0.38));
+          } else if (heroScopeMode === 'hyst') {
+            statusText = 'COMP: SCHMITT (反相滞回比较 · ΔU_T = 2V)';
+            if (s > 0.35) hystOut = -1;
+            else if (s < -0.35) hystOut = 1;
+            out = hystOut * (h * 0.31);
+          }
+          const y = mid - out;
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
         ctx.restore();
 
         // Legend overlay
-        ctx.font = '10px "JetBrains Mono", monospace';
+        ctx.font = '10.5px "JetBrains Mono", Consolas, monospace';
         ctx.fillStyle = '#94a3b8';
-        ctx.fillText('TRIG: AUTO  1.0ms/div  |  Av = -115 (180° INV)', 10, h - 9);
+        ctx.fillText(statusText, 10, h - 9);
       }
       if (!reduced) {
         phase += 0.025;
@@ -1028,6 +1047,7 @@
 
   window.AnalogLabs = {
     startHeroScope,
+    setHeroScopeMode,
     renderLabContainer,
   };
 })();

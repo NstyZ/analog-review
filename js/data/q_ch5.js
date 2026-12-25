@@ -261,11 +261,11 @@
       variantTag: "原题重现",
       type: "judge",
       difficulty: 1,
-      stem: "判断下列说法是否正确：“既然负反馈能显著提高放大电路的各项性能，那么正反馈就一定是有害无益的。”",
+      stem: "判断下列说法是否正确：“为了改善放大电路的性能，电路中只能引入负反馈。”",
       images: [],
       answer: false,
-      explanation: "错误！正反馈并非有害无益：在正弦波振荡电路中必须依靠正反馈起振并维持振荡；在滞回比较器中引入正反馈可获得回差、提高抗干扰能力并加速状态翻转；在自举电路中利用局部正反馈还能提高输入电阻或动态范围。",
-      keyFormula: "$\\text{正反馈典型应用：振荡器、滞回比较器、自举电路}$"
+      explanation: "错误！虽然交流负反馈是改善放大电路动态性能的主要手段，但并非只能引入负反馈：在**放大电路内部**有时也会引入**局部正反馈**来改善性能，例如利用**自举电路**（参见习题 5.16）引入局部正反馈以显著提高输入电阻或展宽输出动态范围；此外，在正弦波振荡电路（依靠正反馈起振并维持振荡）和滞回比较器（利用正反馈获得回差、提高抗干扰能力并加速翻转）中，正反馈同样起到核心作用。",
+      keyFormula: "放大电路局部正反馈（如自举电路提高 $R_i$）；正反馈也用于振荡器与滞回比较器"
     },
     {
       id: "c5-q14",
@@ -276,11 +276,11 @@
       variantTag: "原题重现",
       type: "judge",
       difficulty: 2,
-      stem: "判断下列说法是否正确：“负反馈放大电路的放大倍数越稳定，说明电路的工作就越稳定。”",
+      stem: "判断下列说法是否正确：“放大电路中引入的负反馈越强，电路的放大倍数就一定越稳定。”",
       images: [],
       answer: false,
-      explanation: "错误！放大倍数越稳定意味着环路增益 $|\\dot{A}\\dot{F}|$ 越大（负反馈越深）。但在高频段（或低频段），多级放大电路存在附加相移，当附加相移达到 $\\pm 180^\\circ$ 使负反馈转为正反馈时，过大的 $|\\dot{A}\\dot{F}|$ 极易满足 $|\\dot{A}\\dot{F}| \\ge 1$，反而引发**自激振荡**，使电路彻底失稳！",
-      keyFormula: "$\\text{自激振荡条件：}\\varphi_A+\\varphi_F = (2n+1)\\pi\\;\\text{且}\\;|\\dot{A}\\dot{F}| \\ge 1$"
+      explanation: "错误！仅在放大电路**能稳定工作（不发生自激振荡）**的前提下，负反馈越强（环路增益 $|\\dot{A}\\dot{F}|$ 越大），闭环增益相对变化 $\\frac{\\Delta A_f}{A_f} = \\frac{1}{1+AF}\\frac{\\Delta A}{A}$ 才越小、放大倍数越稳定。但若引入的负反馈过强（$|\\dot{A}\\dot{F}|$ 过大），在高频段（或低频段）多级放大电路存在附加相移，当附加相移达到 $\\pm 180^\\circ$ 使负反馈转化为正反馈时，过大的 $|\\dot{A}\\dot{F}|$ 极易满足 $|\\dot{A}\\dot{F}| \\ge 1$，反而引发**自激振荡**，使放大电路完全无法正常工作，更谈不上放大倍数稳定！",
+      keyFormula: "自激振荡条件：$\\varphi_A+\\varphi_F = (2n+1)\\pi$ 且 $|\\dot{A}\\dot{F}| \\ge 1$"
     },
     {
       id: "c5-q15",
@@ -291,12 +291,12 @@
       variantTag: "原题重现",
       type: "judge",
       difficulty: 2,
-      stem: "在图 T5.2(a) 所示电路中，有人认为：“因为输出电流 $i_O$ 主要流经发射极电阻 $R_3$，所以反馈电压 $u_F$ 就是 $R_3$ 两端的电压，且反馈网络仅由 $R_3$ 构成。”这一说法是否正确？",
+      stem: "判断下列说法是否严格正确：“在图 T5.2(a) 所示电路中，$R_1$ 上的电压就是反馈电压。”",
       images: ["assets/circuits/t5_2a.png"],
       imageCaption: "图 T5.2(a) 电流表驱动电路",
       answer: false,
-      explanation: "错误！由图可见，运放反相输入端接在 $R_1$ 与 $R_2$ 的节点处，故真正送回输入端与 $u_I$ 比较的反馈电压是 $R_1$ 两端的电压 $u_F = u_{R1} = \\frac{R_1}{R_1+R_2}u_{R3}$，而不是 $u_{R3}$。同时发射极电流 $i_E \\approx i_O$ 在 $R_3$ 与 $(R_1+R_2)$ 并联支路间分流，因此完整的反馈网络由 **$R_1, R_2, R_3$ 共同组成**，反馈系数 $F = \\frac{u_F}{i_O} = \\frac{R_1 R_3}{R_1+R_2+R_3}$。",
-      keyFormula: "$u_F = u_{R1} = \\frac{R_1 R_3}{R_1+R_2+R_3}\\,i_O$"
+      explanation: "错误（该说法不够严谨）！由图 T5.2(a) 可见，电阻 $R_1$ 跨接在集成运放反相输入端与地之间，**同时处于输入回路和反馈回路之中**。对一般非理想运放（$r_{id}$ 有限、反相输入端电流 $i_- \\neq 0$），流过 $R_1$ 的电流既包含反馈通路的电流，也包含输入回路电流 $i_-$，因此 $u_{R1}$ 中含有输入信号直接产生的分量，并不纯粹是反馈电压。**只有在把集成运放视为理想运放（$r_{id} \\to \\infty$、$i_- = 0$）**的条件下，才没有输入电流流过 $R_1$，此时 $u_{R1} = u_F$ 才纯粹反映反馈量（由 $R_1, R_2, R_3$ 共同构成反馈网络，$u_F = \\frac{R_1 R_3}{R_1+R_2+R_3} i_E$）。此外，就交流负反馈而言，只有 $u_{R1}$ 中的交流分量才是交流反馈电压 $\\dot{U}_f$，且 $i_E = i_O + i_B$ 也仅在 $\\beta \\gg 1$ 时才近似等于输出电流 $i_O$。",
+      keyFormula: "仅理想运放（$r_{id} \\to \\infty,\\; i_- = 0$）时才有 $u_{R1} = u_F = \\frac{R_1 R_3}{R_1+R_2+R_3} i_E$"
     },
     {
       id: "c5-q16",
@@ -351,11 +351,11 @@
       variantTag: "原题重现",
       type: "judge",
       difficulty: 2,
-      stem: "判断下列说法是否正确：“因为负载上的输出电压与输出电流满足 $U_O = I_O R_L$，输出电压稳定就意味着输出电流稳定，所以电压负反馈和电流负反馈没有本质区别。”",
+      stem: "判断下列说法是否正确：“既然电流负反馈稳定输出电流，那么必然稳定输出电压；既然电压负反馈稳定输出电压，那么也必然稳定输出电流；因此电流负反馈与电压负反馈没有本质的区别。”",
       images: [],
       answer: false,
-      explanation: "错误！两者的本质区别体现在**负载电阻 $R_L$ 发生变化**时：电压负反馈力图稳定输出电压 $U_O$（低输出电阻，近恒压源），$R_L$ 变化时 $I_O = U_O/R_L$ 随之变化；电流负反馈力图稳定输出电流 $I_O$（高输出电阻，近恒流源），$R_L$ 变化时 $U_O = I_O R_L$ 随之变化。仅在 $R_L$ 恒定时两者表观比例才不变。",
-      keyFormula: "$\\text{电压负反馈：稳 }U_O\\text{（低 }R_{of}\\text{）} \\neq \\text{电流负反馈：稳 }I_O\\text{（高 }R_{of}\\text{）}$"
+      explanation: "错误！两者的本质区别体现在**负载电阻 $R_L$ 发生变化**时：由 $U_O = I_O R_L$ 可知，只有在 $R_L$ 恒定不变时，稳流与稳压才等价；一旦 $R_L$ 变化，**电流负反馈**力图稳定输出电流 $I_O$（高输出电阻，趋近恒流源），此时 $U_O = I_O R_L$ 会随 $R_L$ 变化；**电压负反馈**力图稳定输出电压 $U_O$（低输出电阻，趋近恒压源），此时 $I_O = U_O/R_L$ 会随 $R_L$ 变化。因此二者在稳定对象与改变输出电阻的方向上存在本质区别。",
+      keyFormula: "电压负反馈稳 $U_O$（低 $R_{of}$）；电流负反馈稳 $I_O$（高 $R_{of}$）"
     },
 
     // =========================================================================
@@ -939,18 +939,18 @@
       variantTag: "大题改单选",
       type: "single",
       difficulty: 3,
-      stem: "假设图 P5.5(f) 满足深度负反馈条件，且 $R_2 + R_4 \\gg R_9$，则其电压放大倍数 $\\dot{A}_{uf} = \\frac{\\dot{U}_o}{\\dot{U}_i}$ 的工程近似表达式为：",
+      stem: "假设图 P5.5(f) 满足深度负反馈条件，且 $R_2 + R_4 \\gg R_9$（电容 $C_2$ 对交流视为短路），严格计及 $R_7$ 在交流通路中的并联作用，其电压放大倍数 $\\dot{A}_{uf} = \\frac{\\dot{U}_o}{\\dot{U}_i}$ 的近似表达式为：",
       images: ["assets/circuits/p5_5f.png"],
       imageCaption: "图 P5.5(f)",
       options: [
-        "$\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_8 \\parallel R_L}{R_9}$",
-        "$-\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_8 \\parallel R_L}{R_9}$",
+        "$\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_7 \\parallel R_8 \\parallel R_L}{R_9}$",
+        "$-\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_7 \\parallel R_8 \\parallel R_L}{R_9}$",
         "$-\\left(1 + \\frac{R_7}{R_3}\\right)$",
-        "$-\\frac{R_4}{R_2}\\cdot\\frac{R_8}{R_9}$"
+        "$-\\frac{R_4}{R_2}\\cdot\\frac{R_8 \\parallel R_L}{R_9}$"
       ],
       answer: 1,
-      explanation: "图 P5.5(f) 为电流串联负反馈，三级共射总相移反相（故增益为负！）。深度负反馈下 $\\dot{U}_{e1} \\approx \\dot{U}_i$；忽略 $i_{e1}$ 相对反馈电流的分流，由分压关系得 $\\dot{U}_{e3} \\approx \\left(1+\\frac{R_4}{R_2}\\right)\\dot{U}_{e1} \\approx \\left(1+\\frac{R_4}{R_2}\\right)\\dot{U}_i$。当 $R_2+R_4 \\gg R_9$ 时，$\\dot{I}_{c3} \\approx \\dot{I}_{e3} \\approx \\frac{\\dot{U}_{e3}}{R_9}$，而 $\\dot{U}_o = -\\dot{I}_{c3}(R_8 \\parallel R_L)$，故 $\\dot{A}_{uf} \\approx -\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_8 \\parallel R_L}{R_9}$。",
-      keyFormula: "$\\dot{A}_{uf} \\approx -\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_8 \\parallel R_L}{R_9}\\quad (R_2+R_4 \\gg R_9)$"
+      explanation: "图 P5.5(f) 为电流串联负反馈，三级共射总相移反相（故增益为负）。深度负反馈下 $\\dot{U}_{e1} \\approx \\dot{U}_i$；忽略 $i_{e1}$ 相对反馈电流的分流，由分压关系得 $\\dot{U}_{e3} \\approx \\left(1+\\frac{R_4}{R_2}\\right)\\dot{U}_{e1} \\approx \\left(1+\\frac{R_4}{R_2}\\right)\\dot{U}_i$。当 $R_2+R_4 \\gg R_9$ 时，$\\dot{I}_{c3} \\approx \\dot{I}_{e3} \\approx \\frac{\\dot{U}_{e3}}{R_9}$。在交流通路中，旁路电容 $C_2$ 将 $R_7$ 左端直接交流接地，因此 $T_3$ 集电极等效交流负载为 $R'_L = R_7 \\parallel R_8 \\parallel R_L$，输出电压 $\\dot{U}_o = -\\dot{I}_{c3}(R_7 \\parallel R_8 \\parallel R_L)$，从而 $\\dot{A}_{uf} \\approx -\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_7 \\parallel R_8 \\parallel R_L}{R_9}$。（若满足 $R_7 \\gg R_8 \\parallel R_L$，则可进一步近似为 $-\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_8 \\parallel R_L}{R_9}$。）",
+      keyFormula: "$\\dot{A}_{uf} \\approx -\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_7 \\parallel R_8 \\parallel R_L}{R_9}\\quad (R_2+R_4 \\gg R_9)$"
     },
     {
       id: "c5-q46",
@@ -961,7 +961,7 @@
       variantTag: "参数变式",
       type: "fill",
       difficulty: 3,
-      stem: "在图 P5.5(f) 中，设满足深度负反馈条件，已知 $R_2 = 2\\text{ k}\\Omega$，$R_4 = 18\\text{ k}\\Omega$，$R_9 = 100\\ \\Omega\\ (0.1\\text{ k}\\Omega)$，$R_8 = 2\\text{ k}\\Omega$，$R_L = 2\\text{ k}\\Omega$（满足 $R_2+R_4 \\gg R_9$）。按工程近似公式估算闭环电压放大倍数 $\\dot{A}_{uf}$（含正负号）：",
+      stem: "在图 P5.5(f) 中，设满足深度负反馈条件，已知 $R_2 = 2\\text{ k}\\Omega$，$R_4 = 18\\text{ k}\\Omega$，$R_9 = 100\\ \\Omega\\ (0.1\\text{ k}\\Omega)$，$R_8 = 2\\text{ k}\\Omega$，$R_L = 2\\text{ k}\\Omega$，且满足 $R_2+R_4 \\gg R_9$ 与 $R_7 \\gg R_8 \\parallel R_L$。按工程近似公式估算闭环电压放大倍数 $\\dot{A}_{uf}$（含正负号）：",
       images: ["assets/circuits/p5_5f.png"],
       imageCaption: "图 P5.5(f)",
       answer: {
@@ -971,8 +971,8 @@
         tolerance: 1,
         aliases: ["-100", "-100.0", "-100.5"]
       },
-      explanation: "计算各项：$1 + \\frac{R_4}{R_2} = 1 + \\frac{18}{2} = 10$；$R_8 \\parallel R_L = 2\\text{ k}\\Omega \\parallel 2\\text{ k}\\Omega = 1\\text{ k}\\Omega$；代入近似式得 $\\dot{A}_{uf} \\approx -10 \\times \\frac{1\\text{ k}\\Omega}{0.1\\text{ k}\\Omega} = -100$。（注：若计入 $R_4+R_2$ 支路分流的精确式 $-\\left(\\frac{R_2+R_4}{R_2 R_9}+\\frac{1}{R_2}\\right)(R_8\\parallel R_L) = -100.5$，两者误差仅 $0.5\\%$。）",
-      keyFormula: "$\\dot{A}_{uf} \\approx -\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_8 \\parallel R_L}{R_9}$"
+      explanation: "在交流通路中，$C_2$ 将 $R_7$ 左端接地，故 $T_3$ 集电极交流负载严格为 $R'_L = R_7 \\parallel R_8 \\parallel R_L$；因题设 $R_7 \\gg R_8 \\parallel R_L$，有 $R'_L \\approx R_8 \\parallel R_L = 2\\text{ k}\\Omega \\parallel 2\\text{ k}\\Omega = 1\\text{ k}\\Omega$。又 $1 + \\frac{R_4}{R_2} = 1 + \\frac{18}{2} = 10$，代入近似式得 $\\dot{A}_{uf} \\approx -10 \\times \\frac{1\\text{ k}\\Omega}{0.1\\text{ k}\\Omega} = -100$。（注：若进一步计入 $R_4+R_2$ 支路分流，得 $-\\left(\\frac{R_2+R_4}{R_2 R_9}+\\frac{1}{R_2}\\right)(R_7 \\parallel R_8 \\parallel R_L) \\approx -100.5$，两者误差仅 $0.5\\%$。）",
+      keyFormula: "$\\dot{A}_{uf} \\approx -\\left(1 + \\frac{R_4}{R_2}\\right)\\frac{R_7 \\parallel R_8 \\parallel R_L}{R_9}$"
     },
     {
       id: "c5-q47",
@@ -1369,8 +1369,8 @@
         "电流并联负反馈（反相输入，负载接输出端与反馈分流网络之间）"
       ],
       answer: 3,
-      explanation: "很低输入电阻需**并联**负反馈（便于接收电流源信号），稳定输出电流（很高输出电阻）需**电流**负反馈，两者组合为**电流并联负反馈**。典型运放实现为同相端接地、输入电流 $i_I$ 接入反相端，负载 $R_L$ 接在输出端与分流反馈网（$R_1, R_2$）之间，可得 $i_L = \\left(1 + \\frac{R_2}{R_1}\\right)i_I$。",
-      keyFormula: "$I\\text{-}I\\text{ 转换（CCCS）} \\iff \\text{电流并联负反馈},\\; i_L = \\left(1+\\frac{R_2}{R_1}\\right)i_I$"
+      explanation: "很低输入电阻需**并联**负反馈（便于接收电流源信号），稳定输出电流（很高输出电阻）需**电流**负反馈，两者组合为**电流并联负反馈**。典型运放实现为同相端接地、输入电流 $i_I$ 流入反相端，负载 $R_L$ 接在运放输出端与反馈分流网络（$R_1$ 接地、$R_2$ 回接反相端）的公共节点之间。若取 $i_L$ 参考方向为由运放输出端流向该反馈节点，则 $i_L = -\\left(1 + \\frac{R_2}{R_1}\\right)i_I$；若取 $i_L$ 参考方向为由该反馈节点流入运放输出端，则 $i_L = +\\left(1 + \\frac{R_2}{R_1}\\right)i_I$。",
+      keyFormula: "$I\\text{-}I$ 转换（CCCS）$\\iff$ 电流并联负反馈，$i_L = -\\left(1+\\frac{R_2}{R_1}\\right)i_I$（输出端流向反馈节点为正）"
     }
   ]);
 })();

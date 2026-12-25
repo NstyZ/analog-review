@@ -1,80 +1,76 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#111613">
-  <meta name="description" content="模拟电子技术基础（第五版·童诗白/华成英）期末复习与交互式刷题实验站：46道作业核心母题全解、多维改编选填题库、实时示波器实验台、7章精讲讲义与全真模拟考试。">
-  <title>模电精研室 · 模拟电子技术基础复习与交互实验站</title>
+  <meta name="theme-color" content="#c73815">
+  <meta name="description" content="模电精研室 · 模拟电子技术基础（第五版·童诗白/华成英）期末复习与交互实验站：46 道布置作业核心母题（308 题为主）+ 26 道实拍课后精选拓展（142 题），共 450 题、79 张电路图、4 套实时示波器实验台、7 章复习精讲与重点作业模拟考试卷 PDF（含答案版）。">
+  <title>模电精研室 · 模拟电子技术基础研习台 — Analog Atelier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c73815'/%3E%3Cpath d='M10 34h10l6-16 10 28 8-20 5 8h6' fill='none' stroke='%23fffefb' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
     (function () {
       try {
         var t = localStorage.getItem('analog-theme');
-        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.dataset.theme = t;
+        if (t === 'dark' || t === 'light' || t === 'sepia') document.documentElement.dataset.theme = t;
+        else document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
       } catch (e) { document.documentElement.dataset.theme = 'light'; }
     })();
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&amp;family=Noto+Sans+SC:wght@400;500;700;900&amp;family=Noto+Serif+SC:wght@700;900&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/app.css">
 </head>
-<body class="dsh-bench">
+<body>
 
-<header class="topbar">
-  <div class="bench-ribbon" aria-hidden="true">
-    <div class="container bench-ribbon-inner">
-      <span class="ribbon-read"><span class="ribbon-led"></span>BENCH 05 / SYSTEM READY</span>
-      <span class="ribbon-rule"></span>
-      <span>ANALOG ELECTRONICS · 5TH EDITION</span>
-      <span class="ribbon-meta">DSO-2026 · 2CH · 50MHz</span>
-    </div>
-  </div>
-  <div class="container">
-    <div class="topbar-inner">
-      <a class="brand" href="./" aria-label="模电精研室 首页">
-        <span class="brand-badge" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none">
-            <path d="M3.5 15h4l2.7-8 4.3 14 3.4-10 2.1 4H25" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="25" cy="15" r="1.8" fill="currentColor"/>
-          </svg>
-        </span>
-        <span class="brand-copy">
-          <span class="brand-title">模电精研室 <span class="brand-edition">B/05</span></span>
-          <span class="brand-sub">ANALOG CIRCUIT BENCH · 5TH ED</span>
-        </span>
+<header class="cmd-bar-wrap">
+  <div class="wrap cmd-bar">
+    <a class="brand" href="./" aria-label="模电精研室 首页">
+      <span class="brand-badge" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none">
+          <path d="M3.5 15h4l2.7-8 4.3 14 3.4-10 2.1 4H25" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="25" cy="15" r="1.8" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand-copy">
+        <span class="brand-title">模电精研室</span>
+        <span class="brand-sub">Analog Atelier · 5th Ed</span>
+      </span>
+    </a>
+
+    <nav class="seg-nav" aria-label="主导航">
+      <button class="nav-tab active" data-view="overview" type="button">总览</button>
+      <button class="nav-tab" data-view="quiz" type="button">刷题 <span class="pill-cnt" id="navTotalQ">450</span></button>
+      <button class="nav-tab" data-view="labs" type="button">实验室 <span class="pill-cnt">4</span></button>
+      <button class="nav-tab" data-view="exam" type="button">模拟考</button>
+      <button class="nav-tab" data-view="wrong" type="button">错题本 <span class="count-pill" id="navWrongCount" style="display:none">0</span></button>
+      <a class="seg-btn ext" href="review.html">精讲 ↗</a>
+      <a class="seg-btn ext-plain" href="#examPapersSec" id="navJumpPapers">试卷PDF</a>
+    </nav>
+
+    <div class="cmd-actions">
+      <button class="icon-pill ico-collapse" id="searchTrigger" type="button" title="全局搜索 (快捷键 /)" aria-label="全局搜索">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="hide-sm">搜索</span>
+        <kbd class="hide-sm">/</kbd>
+      </button>
+      <button class="icon-pill ico-collapse" id="formulaBtn" type="button" title="模电高频公式速查 (快捷键 T)" aria-label="公式速查">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 10v10"/></svg>
+        <span class="hide-sm">公式</span>
+        <kbd class="hide-sm">T</kbd>
+      </button>
+      <button class="icon-pill square theme-toggle" id="themeBtn" type="button" title="切换主题（浅色 / 护眼 / 深色）" aria-label="切换主题">
+        <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="sepia-ico" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>
+        <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-pill square" id="helpBtn" type="button" title="快捷键与说明 (?)" aria-label="帮助">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.7"/><path d="M12 17.5v.2"/></svg>
+      </button>
+      <a class="icon-pill ico-collapse" href="https://nstyz.github.io/shua-n-ti/" title="返回刷N题合集" target="_blank" rel="noopener">
+        <span class="hide-sm">刷N题</span>
+        <svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
-
-      <nav class="nav-tabs" aria-label="主导航">
-        <button class="nav-tab active" data-view="overview" type="button"><span class="nav-idx">01</span>总览与母题库</button>
-        <button class="nav-tab" data-view="quiz" type="button"><span class="nav-idx">02</span>刷题工作台</button>
-        <button class="nav-tab" data-view="labs" type="button"><span class="nav-idx">03</span>模电实验室</button>
-        <button class="nav-tab" data-view="exam" type="button"><span class="nav-idx">04</span>模拟考试</button>
-        <button class="nav-tab" data-view="wrong" type="button"><span class="nav-idx">05</span>错题本 <span class="count-pill" id="navWrongCount" style="display:none">0</span></button>
-      </nav>
-
-      <div class="topbar-actions">
-        <a class="icon-btn topbar-link" href="review.html" title="打开7章系统复习讲义">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>
-          <span class="action-label">复习讲义</span>
-        </a>
-        <button class="icon-btn topbar-link" id="formulaBtn" type="button" title="打开公式速查抽屉">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 19h16M7 15l5-10 5 10M9 11h6"/></svg>
-          <span class="action-label">公式速查</span>
-        </button>
-        <a class="icon-btn topbar-link ext-link" href="https://nstyz.github.io/shua-n-ti/" title="返回刷N题主站" target="_blank" rel="noopener">
-          <span class="action-label">刷N题</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
-        </a>
-        <button class="icon-btn square theme-toggle" id="themeBtn" type="button" aria-label="切换深色/浅色主题" title="切换深浅主题">
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
-      </div>
     </div>
   </div>
 </header>
@@ -84,90 +80,104 @@
   <!-- ==================== VIEW 1: OVERVIEW ==================== -->
   <section class="view active" id="view-overview">
     <div class="hero-grid">
-      <div class="hero-card">
-        <div class="hero-instrument-strip" aria-hidden="true">
-          <span class="instrument-id">SPECIMEN A-05</span>
-          <span class="instrument-ticks"></span>
-          <span class="instrument-meta">ANALOG REVIEW INSTRUMENT</span>
+      <div class="hero-copy">
+        <div>
+          <div class="hero-kicker">童诗白 · 华成英《模拟电子技术基础（第五版）》</div>
+          <h1 class="hero-title">以 <em>46</em> 道重点作业为纲<br>实拍课本全题精研</h1>
+          <p class="hero-lead">严格对照实拍纸质课本第五版逐字逐图校对，紧扣第 1–7 章全部 <strong>46 道布置作业核心母题</strong>（308 道高频改编题为主），并基于实拍课后习题精选 <strong>26 道经典拓展母题</strong>（142 题为辅），配套 79 张高清电路图、4 套实时示波器实验台、7 章复习精讲与标准考试卷 PDF。</p>
+          <div class="hero-cta-row">
+            <button class="btn btn-primary" id="btnStartCoreDrill" type="button">进入全题库刷题 →</button>
+            <button class="btn btn-secondary" id="btnWeakSprint" type="button">⚡ 智能薄弱题冲刺</button>
+            <button class="btn btn-secondary" id="btnGoLabs" type="button">🔬 示波器实验室</button>
+            <button class="btn btn-secondary" id="btnGoExam" type="button">📝 限时模拟考</button>
+          </div>
         </div>
-        <div class="hero-kicker"><span class="led"></span>童诗白 · 华成英《模拟电子技术基础（第五版）》</div>
-        <h1>以 <em>46</em> 道作业母题为主线<br>辅以课本高频拓展题</h1>
-        <p class="hero-lead">紧扣第 1–7 章全部布置作业与自测重点（46 道作业核心母题 · 308 道高频变式为主），并精选 20 道课本必考经典拓展母题（含二极管导通判断、共射改错、密勒频响、自激稳定性、文氏电桥与通用滤波器等），配 72 张原书高清电路图与 4 套实时双踪示波器实验台。</p>
-        <div class="hero-spec-row" role="group" aria-label="课程内容规模">
-          <div class="hero-spec"><b>46</b><span>作业核心母题</span></div>
-          <div class="hero-spec"><b>308</b><span>高频变式题</span></div>
-          <div class="hero-spec"><b>72</b><span>原书电路图</span></div>
-          <div class="hero-spec"><b>04</b><span>实时实验台</span></div>
-        </div>
-        <div class="hero-actions">
-          <button class="btn btn-primary" id="btnStartCoreDrill" type="button">进入全题库刷题 →</button>
-          <button class="btn btn-secondary" id="btnWeakSprint" type="button">⚡ 智能薄弱题冲刺</button>
-          <button class="btn btn-secondary" id="btnGoLabs" type="button">🔬 打开示波器实验室</button>
-          <button class="btn btn-secondary" id="btnGoExam" type="button">📝 限时模拟考场</button>
+        <div class="hero-kpi-strip" role="group" aria-label="题库规模">
+          <div class="kpi-box"><b id="statTotalQ">450</b><span>全库练习题</span></div>
+          <div class="kpi-box"><b>46+26</b><span>作业核心+拓展</span></div>
+          <div class="kpi-box"><b>79</b><span>高清电路图</span></div>
+          <div class="kpi-box"><b>2 套</b><span>考试卷 PDF</span></div>
         </div>
       </div>
 
-      <aside class="scope-hero" aria-label="实时仪表与学习统计">
-        <div class="scope-hardware-top" aria-hidden="true">
-          <span>ANALOG BENCH / MODEL DSO-2026</span>
-          <span class="scope-vents"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <aside class="hero-canvas-card" aria-label="实时双踪示波器互动预览与进度">
+        <div class="canvas-head">
+          <h3>双踪示波器实时预览</h3>
+          <span class="scope-ch">
+            <span><i style="background:#f59e0b"></i>CH1 u_o</span>
+            <span><i style="background:#38bdf8"></i>CH2 u_i</span>
+          </span>
         </div>
-        <div>
-          <div class="scope-head">
-            <span>DSO-2026 · ANALOG BENCH</span>
-            <span class="scope-ch">
-              <span><i style="background:#f4a62a"></i>CH1 u_o</span>
-              <span><i style="background:#59c7ff"></i>CH2 u_i</span>
-            </span>
-          </div>
-          <div class="scope-canvas-wrap">
-            <canvas id="heroScopeCanvas"></canvas>
-          </div>
+        <div class="scope-canvas-wrap">
+          <canvas id="heroScopeCanvas"></canvas>
+        </div>
+        <div class="scope-presets" id="heroScopePresets">
+          <span>状态切换：</span>
+          <button class="chip-mini active" data-hmode="normal" type="button">正常反相放大</button>
+          <button class="chip-mini" data-hmode="cutoff" type="button">截止失真</button>
+          <button class="chip-mini" data-hmode="sat" type="button">饱和失真</button>
+          <button class="chip-mini" data-hmode="hyst" type="button">滞回比较</button>
         </div>
         <div class="scope-readouts">
-          <div class="readout amber"><b id="statTotalQ">--</b><span>改编总题数</span></div>
-          <div class="readout cyan"><b id="statDoneQ">0</b><span>累计已刷</span></div>
+          <div class="readout amber"><b id="statDoneQ">0</b><span>累计已刷</span></div>
           <div class="readout green"><b id="statAcc">--</b><span>当前正确率</span></div>
-          <div class="readout"><b id="statCores">0/66</b><span>母题掌握</span></div>
+          <div class="readout cyan"><b id="statCores">0/72</b><span>母题掌握</span></div>
+          <div class="readout"><b id="statStreak">0</b><span>连续答对</span></div>
         </div>
       </aside>
     </div>
 
-    <div class="mode-strip">
-      <button class="mode-card" data-quick-mode="fill" type="button">
-        <div class="m-top"><span class="m-icon">∑</span><span class="tag hw">大题拆解</span></div>
-        <h3>计算填空专项练</h3>
-        <p>将 1.6、2.4、2.7、2.12、3.6、5.10、6.6、7.17 等压轴计算大题拆为秒算填空，支持容差智能判题。</p>
+    <!-- 重点作业考试卷 PDF 专区 -->
+    <section class="paper-banner" id="examPapersSec" aria-label="期末重点作业考试卷 PDF 下载">
+      <div class="paper-banner-left">
+        <div class="paper-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>
+        </div>
+        <div>
+          <h3>重点作业标准考试卷 PDF（空白卷 + 详细答案版）</h3>
+          <p>完整囊括图片所标第 1–7 章全部 <strong>46 道重点作业原题</strong>（含实拍教材勘误校对与高清电路图），按大学期末考试卷五大题型排版，内附作答留白与波形/波特图专用坐标纸，另附全步推导与阅卷避坑答案版。</p>
+        </div>
+      </div>
+      <div class="paper-banner-actions">
+        <a class="btn btn-primary" href="papers/analog-exam-paper.pdf" target="_blank" rel="noopener">📄 预览/打印 空白考试卷</a>
+        <a class="btn btn-secondary" href="papers/analog-exam-paper.pdf" download="模拟电子技术基础_重点作业考试卷（空白卷）.pdf">⬇ 下载空白卷</a>
+        <a class="btn btn-soft" href="papers/analog-exam-answers.pdf" target="_blank" rel="noopener">📘 预览 答案解析版</a>
+        <a class="btn btn-secondary" href="papers/analog-exam-answers.pdf" download="模拟电子技术基础_重点作业考试卷（答案解析版）.pdf">⬇ 下载答案版</a>
+      </div>
+    </section>
+
+    <!-- 快捷专题入口 -->
+    <div class="quick-strip">
+      <button class="quick-tile" data-quick-mode="fill" type="button">
+        <span class="quick-ico">∑</span>
+        <div><strong>计算填空专项练</strong><span>大题拆解秒算，支持 SI 单位与容差判题</span></div>
       </button>
-      <button class="mode-card cobalt" data-quick-mode="sprint" type="button">
-        <div class="m-top"><span class="m-icon">⚡</span><span class="tag cobalt">自适应</span></div>
-        <h3>薄弱题智能冲刺</h3>
-        <p>优先推送错题本、未刷母题变式与高频易错题，25 题一轮极速提分。</p>
+      <button class="quick-tile" data-quick-mode="sprint" type="button">
+        <span class="quick-ico cobalt">⚡</span>
+        <div><strong>薄弱题智能冲刺</strong><span>优先推送错题与未掌握母题，25 题一轮</span></div>
       </button>
-      <button class="mode-card emerald" data-quick-mode="labs" type="button">
-        <div class="m-top"><span class="m-icon">∿</span><span class="tag ok">交互仿真</span></div>
-        <h3>4 套模电示波器台</h3>
-        <p>拖动电阻/电容/电压滑块，实时观察 Q 点失真、稳压管过流、波特图展宽与滞回抗干扰。</p>
+      <button class="quick-tile" data-quick-mode="labs" type="button">
+        <span class="quick-ico green">∿</span>
+        <div><strong>4 套实时示波台</strong><span>拖动参数观察 Q 点失真、波特图与滞回波形</span></div>
       </button>
-      <button class="mode-card" data-quick-mode="exam" type="button">
-        <div class="m-top"><span class="m-icon">⏱</span><span class="tag">期末实战</span></div>
-        <h3>全真限时模拟考</h3>
-        <p>按 7 章考点权重自动组卷，支持倒计时、答题卡与考后分章诊断报告。</p>
+      <button class="quick-tile" data-quick-mode="exam" type="button">
+        <span class="quick-ico amber">⏱</span>
+        <div><strong>全真限时模拟考</strong><span>75% 作业重点加权组卷 + 分章成绩诊断</span></div>
       </button>
     </div>
 
     <div class="sec-head no-border">
       <div>
-        <h2>第 1–7 章考纲与刷题入口</h2>
-        <p>完整对应第一次作业（第 1–3 章）、第四章自练与第二次作业（第 5–7 章）。</p>
+        <h2>第 1–7 章考纲与刷题地图</h2>
+        <p>完整覆盖第一次作业（第 1–3 章）、第四章自练与第二次作业（第 5–7 章）全部实拍考点。</p>
       </div>
-      <a class="btn btn-secondary btn-sm" href="review.html">打开完整 7 章复习讲义 ↗</a>
+      <a class="btn btn-secondary btn-sm" href="review.html">打开完整 7 章复习精讲 ↗</a>
     </div>
     <div class="chapter-grid" id="chapterGrid"></div>
 
     <div class="sec-head" id="coreSection">
       <div>
-        <h2>66 道课本母题全解 &amp; 变式集群（46 作业核心 + 20 课本拓展）</h2>
+        <h2>72 道课本母题全解 &amp; 变式集群（46 作业核心 + 26 实拍拓展）</h2>
         <p id="coreCountLabel">加载中…</p>
       </div>
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
@@ -176,12 +186,12 @@
     </div>
 
     <div class="filter-pills">
-      <button class="pill-btn active" data-core-filter="all" type="button">全部 66 母题</button>
+      <button class="pill-btn active" data-core-filter="all" type="button">全部 72 母题</button>
       <button class="pill-btn" data-core-filter="homework" type="button">★ 布置作业核心 (46题·主)</button>
       <button class="pill-btn" data-core-filter="第一次作业" type="button">第一次作业 (Ch1–3)</button>
       <button class="pill-btn" data-core-filter="自行练习" type="button">第四章自练 (Ch4)</button>
       <button class="pill-btn" data-core-filter="第二次作业" type="button">第二次作业 (Ch5–7)</button>
-      <button class="pill-btn" data-core-filter="课本拓展" type="button">课本精选拓展 (20题·辅)</button>
+      <button class="pill-btn" data-core-filter="课本拓展" type="button">实拍课后拓展 (26题·辅)</button>
       <button class="pill-btn" data-core-filter="ch:1" type="button">第1章</button>
       <button class="pill-btn" data-core-filter="ch:2" type="button">第2章</button>
       <button class="pill-btn" data-core-filter="ch:3" type="button">第3章</button>
@@ -197,7 +207,7 @@
   <!-- ==================== VIEW 2: QUIZ WORKBENCH ==================== -->
   <section class="view" id="view-quiz">
     <div class="quiz-toolbar">
-      <div id="activeCoreBanner" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:13.5px"></div>
+      <div id="activeCoreBanner" style="display:none;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:var(--primary-soft);border:1px solid var(--accent-border);font-size:13.5px"></div>
       <div class="quiz-filter-row">
         <select class="select-ctrl" id="fChapter" aria-label="筛选章节">
           <option value="all">全部章节 (Ch1–7)</option>
@@ -211,8 +221,8 @@
         </select>
         <select class="select-ctrl" id="fSource" aria-label="筛选题目来源">
           <option value="all">全部来源（作业主 + 拓展辅）</option>
-          <option value="hw">★ 仅刷布置作业核心 (重点)</option>
-          <option value="supp">课本精选拓展题</option>
+          <option value="hw">★ 仅刷布置作业核心 (308题·主)</option>
+          <option value="supp">实拍课后拓展题 (142题·辅)</option>
         </select>
         <select class="select-ctrl" id="fType" aria-label="筛选题型">
           <option value="all">全部题型</option>
@@ -260,7 +270,7 @@
     <div class="sec-head no-border">
       <div>
         <h2>交互式模电实验室 · Real-Time Oscilloscope Bench</h2>
-        <p>所有实验均与课本作业母题参数一一对应，拖动旋钮即刻看见交直流负载线、失真削波、波特图展宽与双踪波形变化。</p>
+        <p>所有实验均与课本作业母题参数一一对应，拖动滑块即刻看见交直流负载线、失真削波、波特图展宽与双踪波形变化。</p>
       </div>
     </div>
     <div id="labsRoot"></div>
@@ -280,20 +290,66 @@
 
 <div class="container">
   <footer class="site-footer">
-    <span>模电精研室 · 基于清华大学《模拟电子技术基础（第五版）》第 1–7 章核心作业体系</span>
-    <span><a href="review.html">复习讲义</a> · <a href="https://nstyz.github.io/shua-n-ti/">刷N题合集</a></span>
+    <span>模电精研室 · 基于《模拟电子技术基础（第五版）》实拍教材与 46 道重点作业体系</span>
+    <span>
+      <a href="papers/analog-exam-paper.pdf" target="_blank" rel="noopener">重点作业考试卷 PDF</a> ·
+      <a href="papers/analog-exam-answers.pdf" target="_blank" rel="noopener">答案解析版 PDF</a> ·
+      <a href="review.html">复习精讲</a> ·
+      <a href="https://nstyz.github.io/shua-n-ti/">刷N题合集</a>
+    </span>
   </footer>
 </div>
 
-<!-- Quick Formula Cheat-Sheet Drawer -->
+<!-- Mobile Bottom Dock (matches prob-review) -->
+<nav class="mobile-dock" id="mobileDock" aria-label="移动端导航">
+  <button class="active" data-view="overview" type="button"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>总览</button>
+  <button data-view="quiz" type="button"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>刷题</button>
+  <button data-view="labs" type="button"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>实验</button>
+  <button data-view="exam" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/></svg>模考</button>
+  <button data-view="wrong" type="button"><svg viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9z"/></svg>错题</button>
+</nav>
+
+<!-- Quick Formula Cheat-Sheet Drawer (T) -->
 <div class="drawer-backdrop" id="formulaBackdrop"></div>
 <aside class="drawer" id="formulaDrawer" aria-label="模电高频公式速查表">
   <div class="drawer-head">
     <h3>📐 模电高频公式速查手册（Ch 1–7）</h3>
-    <button class="icon-btn square" id="drawerClose" type="button" aria-label="关闭">×</button>
+    <button class="icon-pill square" id="drawerClose" type="button" aria-label="关闭">✕</button>
   </div>
   <div class="drawer-body" id="formulaBody"></div>
 </aside>
+
+<!-- Global Search Modal (/) -->
+<div class="modal-mask hidden" id="searchModal">
+  <div class="modal-card" role="dialog" aria-label="全局搜索题库">
+    <div class="modal-head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="globalSearchInput" type="search" placeholder="搜索母题、题号或考点（如 2.7 / 5.10 / 7.17 / 复合管 / 滞回 / 射同基反）..." autocomplete="off">
+      <kbd>ESC</kbd>
+      <button class="icon-pill sm" id="searchClose" type="button">关闭</button>
+    </div>
+    <div class="modal-body" id="globalSearchResults"></div>
+  </div>
+</div>
+
+<!-- Keyboard Shortcuts & Help Modal (?) -->
+<div class="modal-mask hidden" id="helpModal">
+  <div class="modal-card" role="dialog" aria-label="快捷键与使用说明">
+    <div class="modal-head">
+      <strong style="flex:1">快捷键与使用说明</strong>
+      <button class="icon-pill sm" id="helpClose" type="button">关闭</button>
+    </div>
+    <div class="modal-body" style="line-height:1.95;font-size:14px">
+      <p><kbd>1</kbd>–<kbd>4</kbd>：在刷题台快速选择单选 / 判断选项</p>
+      <p><kbd>Enter</kbd>：提交填空计算题，或跳转下一题</p>
+      <p><kbd>←</kbd> <kbd>→</kbd>：上一题 / 下一题</p>
+      <p><kbd>T</kbd>：随时打开 / 关闭「模电高频公式速查抽屉」</p>
+      <p><kbd>/</kbd>：打开全局搜索弹窗；<kbd>?</kbd>：打开本帮助；<kbd>Esc</kbd>：关闭弹窗</p>
+      <hr style="border:0;border-top:1px solid var(--line);margin:12px 0">
+      <p style="color:var(--muted);font-size:13px">说明：全部刷题记录、错题本与收藏均保存在浏览器本地 <code>localStorage</code>，支持在「错题本」页面导出 JSON 备份；主题支持 <strong>浅色（暖纸）/ 杂志护眼 / 深色</strong> 三模式循环切换。</p>
+    </div>
+  </div>
+</div>
 
 <!-- High-Res Circuit Lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="电路图高清查看">

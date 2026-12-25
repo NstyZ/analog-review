@@ -80,12 +80,16 @@
     showToast._tm = setTimeout(() => t.classList.remove('show'), 2200);
   }
 
-  /* ---------- Theme & Lightbox & Formula Drawer ---------- */
+  /* ---------- Theme (Light / Sepia / Dark), Modals & Formula Drawer ---------- */
   function initTheme() {
+    const order = ['light', 'sepia', 'dark'];
+    const labels = { light: '浅色暖纸主题', sepia: '杂志护眼主题', dark: '深色夜间主题' };
     $('#themeBtn').addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      const cur = document.documentElement.dataset.theme || 'light';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
       document.documentElement.dataset.theme = next;
       try { localStorage.setItem('analog-theme', next); } catch {}
+      showToast('已切换至 ' + labels[next]);
     });
   }
 
@@ -98,24 +102,98 @@
     lb.classList.add('open');
   }
 
+  function toggleFormulaDrawer(force) {
+    const bd = $('#formulaBackdrop');
+    const dr = $('#formulaDrawer');
+    const open = typeof force === 'boolean' ? force : !dr.classList.contains('open');
+    bd.classList.toggle('open', open);
+    dr.classList.toggle('open', open);
+    if (open) renderFormulaDrawer();
+  }
+
+  function openGlobalSearch() {
+    const m = $('#searchModal');
+    if (!m) return;
+    m.classList.remove('hidden');
+    const inp = $('#globalSearchInput');
+    if (inp) {
+      inp.focus();
+      inp.select();
+      renderGlobalSearchResults(inp.value);
+    }
+  }
+  function closeGlobalSearch() {
+    const m = $('#searchModal');
+    if (m) m.classList.add('hidden');
+  }
+
+  function renderGlobalSearchResults(rawKw) {
+    const box = $('#globalSearchResults');
+    if (!box) return;
+    const kw = (rawKw || '').trim().toLowerCase();
+    const { coreProblems, questions } = getData();
+    if (!kw) {
+      box.innerHTML = `<div style="padding:14px 6px;color:var(--muted);font-size:13px">输入关键词即可秒搜全站 <b>${coreProblems.length} 道课本母题</b> 与 <b>${questions.length} 道改编练习题</b>（例如：<code>2.7</code>、<code>复合管</code>、<code>5.10</code>、<code>滞回</code>、<code>射同基反</code>、<code>7.17</code>）。</div>`;
+      return;
+    }
+    const coreHits = coreProblems.filter(cp => `${cp.code} ${cp.title} ${cp.prompt}`.toLowerCase().includes(kw)).slice(0, 8);
+    const qHits = questions.filter(q => `${q.sourceLabel} ${q.stem} ${q.explanation}`.toLowerCase().includes(kw)).slice(0, 14);
+    if (!coreHits.length && !qHits.length) {
+      box.innerHTML = `<div style="padding:28px;text-align:center;color:var(--muted)">未找到与“${esc(rawKw)}”相关的母题或练习题</div>`;
+      return;
+    }
+    box.innerHTML = `
+      ${coreHits.map(cp => `
+        <button class="search-hit" data-gsearch-core="${esc(cp.id)}" type="button">
+          <small>母题聚类 · CH 0${cp.chapter} ${esc(cp.code)}（${esc(cp.hwTag)}）</small>
+          <div>${esc(cp.title)}</div>
+        </button>
+      `).join('')}
+      ${qHits.map(q => `
+        <button class="search-hit" data-gsearch-q="${esc(q.id)}" type="button">
+          <small>习题 · CH 0${q.chapter} ${esc(q.sourceLabel)}</small>
+          <div>${esc(q.stem.slice(0, 96))}</div>
+        </button>
+      `).join('')}
+    `;
+    box.querySelectorAll('[data-gsearch-core]').forEach(b => b.addEventListener('click', () => {
+      closeGlobalSearch();
+      startFilteredQuiz({ coreId: b.dataset.gsearchCore });
+    }));
+    box.querySelectorAll('[data-gsearch-q]').forEach(b => b.addEventListener('click', () => {
+      closeGlobalSearch();
+      const target = questions.find(x => x.id === b.dataset.gsearchQ);
+      if (target) startFilteredQuiz({}, [target]);
+    }));
+  }
+
   function initModals() {
     const lb = $('#lightbox');
     lb.addEventListener('click', e => {
       if (e.target === lb || e.target.closest('#lbClose')) lb.classList.remove('open');
     });
 
-    const openDrawer = () => {
-      $('#formulaBackdrop').classList.add('open');
-      $('#formulaDrawer').classList.add('open');
-      renderFormulaDrawer();
-    };
-    const closeDrawer = () => {
-      $('#formulaBackdrop').classList.remove('open');
-      $('#formulaDrawer').classList.remove('open');
-    };
-    $('#formulaBtn').addEventListener('click', openDrawer);
-    $('#drawerClose').addEventListener('click', closeDrawer);
-    $('#formulaBackdrop').addEventListener('click', closeDrawer);
+    $('#formulaBtn').addEventListener('click', () => toggleFormulaDrawer());
+    $('#drawerClose').addEventListener('click', () => toggleFormulaDrawer(false));
+    $('#formulaBackdrop').addEventListener('click', () => toggleFormulaDrawer(false));
+
+    // Global Search Modal
+    const st = $('#searchTrigger');
+    if (st) st.addEventListener('click', openGlobalSearch);
+    const sc = $('#searchClose');
+    if (sc) sc.addEventListener('click', closeGlobalSearch);
+    const sm = $('#searchModal');
+    if (sm) sm.addEventListener('click', e => { if (e.target === sm) closeGlobalSearch(); });
+    const gsi = $('#globalSearchInput');
+    if (gsi) gsi.addEventListener('input', e => renderGlobalSearchResults(e.target.value));
+
+    // Help Modal
+    const hb = $('#helpBtn');
+    const hm = $('#helpModal');
+    const hc = $('#helpClose');
+    if (hb && hm) hb.addEventListener('click', () => hm.classList.remove('hidden'));
+    if (hc && hm) hc.addEventListener('click', () => hm.classList.add('hidden'));
+    if (hm) hm.addEventListener('click', e => { if (e.target === hm) hm.classList.add('hidden'); });
 
     document.addEventListener('click', e => {
       const box = e.target.closest('.circuit-box');
@@ -151,6 +229,7 @@
     app.view = viewName;
     $$('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + viewName));
     $$('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+    $$('#mobileDock button').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
     if (viewName === 'overview') renderOverview();
@@ -163,6 +242,8 @@
   function updateGlobalBadges() {
     const { questions, coreProblems } = getData();
     const stats = AnalogEngine.computeStats(app.state, questions, coreProblems);
+    const totalBadge = $('#navTotalQ');
+    if (totalBadge) totalBadge.textContent = stats.total;
     const wrongBadge = $('#navWrongCount');
     if (wrongBadge) {
       wrongBadge.textContent = stats.wrongCount;
@@ -172,7 +253,7 @@
   }
 
   /* ==========================================================================
-     VIEW 1: OVERVIEW DASHBOARD + 46 CORE HOMEWORK CLUSTERS
+     VIEW 1: OVERVIEW DASHBOARD + 72 CORE CLUSTERS
      ========================================================================== */
   function renderOverview() {
     const { chapters, coreProblems, questions } = getData();
@@ -182,6 +263,8 @@
     $('#statDoneQ').textContent = stats.attempted;
     $('#statAcc').textContent = stats.attempted ? stats.accuracy + '%' : '--';
     $('#statCores').textContent = `${stats.masteredCores}/${stats.totalCores}`;
+    const streakEl = $('#statStreak');
+    if (streakEl) streakEl.textContent = app.state.streak || 0;
 
     // Render 7 chapters
     const chGrid = $('#chapterGrid');
@@ -192,6 +275,7 @@
       const pct = cs.total ? Math.round((cs.correct / cs.total) * 100) : 0;
       return `
         <article class="ch-card">
+          <span class="ch-watermark" aria-hidden="true">0${ch.id}</span>
           <div class="ch-top">
             <span class="ch-code">${esc(ch.code)} · ${esc(ch.pageRange || '')}</span>
             <span class="tag ${ch.hwBatch === '自行练习' ? 'cobalt' : 'hw'}">${esc(ch.hwBatch)}</span>
@@ -1054,10 +1138,32 @@
 
   /* ---------- Wire Controls & Keyboard Shortcuts ---------- */
   function initNavigationAndControls() {
-    $$('.nav-tab').forEach(btn => {
+    const bindNav = btn => {
       btn.addEventListener('click', () => {
         if (btn.dataset.view === 'quiz' && !app.quizList.length) applyQuizFilters(false);
         switchView(btn.dataset.view);
+      });
+    };
+    $$('.nav-tab').forEach(bindNav);
+    $$('#mobileDock button').forEach(bindNav);
+
+    const jumpPapers = $('#navJumpPapers');
+    if (jumpPapers) {
+      jumpPapers.addEventListener('click', e => {
+        e.preventDefault();
+        if (app.view !== 'overview') switchView('overview');
+        setTimeout(() => {
+          const sec = $('#examPapersSec');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
+      });
+    }
+
+    // Hero Interactive Scope Mode Chips
+    $$('#heroScopePresets [data-hmode]').forEach(chip => {
+      chip.addEventListener('click', () => {
+        $$('#heroScopePresets [data-hmode]').forEach(c => c.classList.toggle('active', c === chip));
+        if (AnalogLabs.setHeroScopeMode) AnalogLabs.setHeroScopeMode(chip.dataset.hmode);
       });
     });
 
@@ -1116,17 +1222,36 @@
       showToast('已随机打乱题序 🔀');
     });
 
-    // Keyboard Shortcuts in Quiz View
+    // Global & Quiz Keyboard Shortcuts
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
         $('#lightbox').classList.remove('open');
-        $('#formulaBackdrop').classList.remove('open');
-        $('#formulaDrawer').classList.remove('open');
+        toggleFormulaDrawer(false);
+        closeGlobalSearch();
+        const hm = $('#helpModal');
+        if (hm) hm.classList.add('hidden');
         return;
       }
-      if (app.view !== 'quiz' || !app.quizList.length) return;
       const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
-      if (typing) return;
+      if (!typing) {
+        if (e.key === '/') {
+          e.preventDefault();
+          openGlobalSearch();
+          return;
+        }
+        if (e.key === 't' || e.key === 'T') {
+          e.preventDefault();
+          toggleFormulaDrawer();
+          return;
+        }
+        if (e.key === '?') {
+          e.preventDefault();
+          const hm = $('#helpModal');
+          if (hm) hm.classList.toggle('hidden');
+          return;
+        }
+      }
+      if (app.view !== 'quiz' || !app.quizList.length || typing) return;
 
       const q = app.quizList[app.quizIndex];
       const sess = app.quizSessionAnswers[q.id];

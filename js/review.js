@@ -33,11 +33,36 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    $('#themeBtn').addEventListener('click', () => {
-      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      try { localStorage.setItem('analog-theme', next); } catch {}
-    });
+    // 3-theme chips (Light / Sepia / Dark) aligned with prob-review/review.html
+    const applyRTheme = t => {
+      document.documentElement.dataset.theme = t;
+      $$('[data-rtheme]').forEach(b => b.classList.toggle('active', b.dataset.rtheme === t));
+      try { localStorage.setItem('analog-theme', t); } catch {}
+    };
+    applyRTheme(document.documentElement.dataset.theme || 'light');
+    $$('[data-rtheme]').forEach(b => b.addEventListener('click', () => applyRTheme(b.dataset.rtheme)));
+
+    // Font size A- / A+
+    let curFs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 15.5;
+    const setFs = v => {
+      curFs = Math.max(13, Math.min(20, v));
+      document.documentElement.style.setProperty('--fs', curFs + 'px');
+      try { localStorage.setItem('analog-review-fs', String(curFs)); } catch {}
+    };
+    const fd = $('#fontDown'), fu = $('#fontUp');
+    if (fd) fd.addEventListener('click', () => setFs(curFs - 1));
+    if (fu) fu.addEventListener('click', () => setFs(curFs + 1));
+
+    // Top reading progress bar
+    const readBar = $('#readBar');
+    if (readBar) {
+      const updateBar = () => {
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        readBar.style.width = Math.min(100, Math.max(0, (window.scrollY / max) * 100)) + '%';
+      };
+      window.addEventListener('scroll', updateBar, { passive: true });
+      updateBar();
+    }
 
     const d = window.ANALOG_DATA || {};
     const notes = d.reviewNotes || [];

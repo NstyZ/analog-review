@@ -14,14 +14,14 @@
           "variantTag": "原题重现",
           "type": "judge",
           "difficulty": 1,
-          "stem": "判断正误：在图 P7.1 所示正弦波振荡电路方块图中，只要 $\\dot{A}$ 与 $\\dot{F}$ 同符号，电路就一定能够产生正弦波振荡。",
+          "stem": "判断正误：在图 P7.1 所示方框图中，只要 $\\dot{A}$ 和 $\\dot{F}$ 同符号，就有可能产生正弦波振荡。",
           "images": [
               "assets/circuits/p7_1.png"
           ],
           "imageCaption": "图 P7.1",
-          "answer": false,
-          "explanation": "错误。$\\dot{A}$ 与 $\\dot{F}$ 同符号仅说明满足相位平衡条件（$\\varphi_A + \\varphi_F = 2n\\pi$，正反馈）；要产生正弦波振荡，还必须同时满足起振幅值条件 $|\\dot{A}\\dot{F}| > 1$（平衡时 $|\\dot{A}\\dot{F}| = 1$）以及包含选频网络（使相位条件仅在单一频率 $f_0$ 满足）。",
-          "keyFormula": "$|\\dot{A}\\dot{F}| \\ge 1,\\quad \\varphi_A + \\varphi_F = 2n\\pi$"
+          "answer": true,
+          "explanation": "正确（√）！注意题干关键词是“**就有可能**”而非“就一定能”：$\\dot{A}$ 和 $\\dot{F}$ 同符号意味着满足正反馈相位平衡条件 $\\varphi_A + \\varphi_F = 2n\\pi$；只要电路同时满足起振幅值条件 $|\\dot{A}\\dot{F}| > 1$（平衡时 $|\\dot{A}\\dot{F}| = 1$）并配合选频特性，即可起振产生正弦波振荡，故“有可能产生”是正确的。（易错对比：若题干改成“就**一定能**产生正弦波振荡”，则因漏掉起振幅值条件而为错误！）",
+          "keyFormula": "$\\varphi_A + \\varphi_F = 2n\\pi$（相位条件）；起振还需 $|\\dot{A}\\dot{F}| > 1$"
       },
       {
           "id": "c7-q02",
@@ -32,11 +32,11 @@
           "variantTag": "原题重现",
           "type": "judge",
           "difficulty": 2,
-          "stem": "判断正误：因为单管共集放大电路输入与输出同相，而 RC 串并联网络在振荡频率 $f_0$ 处相移也为 $0^\\circ$，所以二者串联闭环可以组成 RC 桥式正弦波振荡电路。",
+          "stem": "判断正误：因为 RC 串并联选频网络作为反馈网络时的 $\\varphi_F = 0^\\circ$、单管共集放大电路的 $\\varphi_A = 0^\\circ$、满足相位条件 $\\varphi_A + \\varphi_F = 2n\\pi$，故合理连接它们可以构成正弦波振荡电路。",
           "images": [],
           "imageCaption": "",
           "answer": false,
-          "explanation": "错误。虽然相位条件满足（$0^\\circ + 0^\\circ = 0^\\circ$），但单管共集放大电路的电压放大倍数 $A_u < 1$，而 RC 串并联选频网络在 $f_0$ 处的传输系数 $|\\dot{F}| = \\frac{1}{3}$，导致环路增益 $|\\dot{A}\\dot{F}| < \\frac{1}{3} < 1$，根本无法满足起振幅值条件！",
+          "explanation": "错误。虽然相位条件满足（$\\varphi_A + \\varphi_F = 0^\\circ + 0^\\circ = 0^\\circ$），但单管共集放大电路的电压放大倍数 $A_u < 1$，而 RC 串并联选频网络在 $f_0$ 处的传输系数 $|\\dot{F}| = \\frac{1}{3}$，导致环路增益 $|\\dot{A}\\dot{F}| < \\frac{1}{3} < 1$，根本无法满足起振幅值条件 $|\\dot{A}\\dot{F}| > 1$，因此不能构成正弦波振荡电路！",
           "keyFormula": "$|\\dot{A}\\dot{F}| = A_u \\cdot \\frac{1}{3} < \\frac{1}{3} < 1$"
       },
       {
@@ -82,11 +82,11 @@
           "variantTag": "原题重现",
           "type": "judge",
           "difficulty": 1,
-          "stem": "判断正误：在高频 LC 正弦波振荡电路中，一般不宜选用通用型集成运放作为放大电路。",
+          "stem": "判断正误：在 $LC$ 正弦波振荡电路中，不用通用型集成运放作放大电路的原因是其上限截止频率太低。",
           "images": [],
           "imageCaption": "",
           "answer": true,
-          "explanation": "正确。LC 正弦波振荡电路的工作频率通常高达数百 $\\text{kHz}$ 至数十 $\\text{MHz}$ 以上，而通用型集成运放的单位增益带宽积（$f_T \\approx 1\\text{ MHz}$）和压摆率过低，在高频下增益不足且附加相移过大，因此 LC 振荡电路一般采用高频晶体管或高频宽带运放。",
+          "explanation": "正确。$LC$ 正弦波振荡电路的工作频率通常高达数百 $\\text{kHz}$ 至数十 $\\text{MHz}$ 以上，而通用型集成运放的上限截止频率太低（带宽有限、压摆率较低），在高频下增益不足且附加相移过大，因此 $LC$ 振荡电路一般采用高频晶体管或高频宽带运放。",
           "keyFormula": "$f_{0(\\text{LC})} \\gg f_{H(\\text{通用运放})}$"
       },
       {
@@ -285,7 +285,7 @@
           "variantTag": "原题重现",
           "type": "single",
           "difficulty": 1,
-          "stem": "RC 串并联选频网络在特征频率 $f_0 = \\frac{1}{2\\pi RC}$ 处，其输出电压与输入电压的相移为 $0^\\circ$，此时网络总体呈现：",
+          "stem": "RC 串并联选频网络在特征频率 $f_0 = \\frac{1}{2\\pi RC}$ 处，网络总体呈现哪种性质？",
           "images": [],
           "imageCaption": "",
           "options": [
@@ -295,8 +295,8 @@
               "纯虚阻抗"
           ],
           "answer": 1,
-          "explanation": "RC 串并联网络的传输系数 $\\dot{F} = \\frac{1}{3 + \\mathrm{j}\\left(\\frac{f}{f_0} - \\frac{f_0}{f}\\right)}$。当 $f = f_0$ 时虚部为零，$\\dot{F} = \\frac{1}{3}$（相移 $0^\\circ$），此时等效呈**阻性**（无相位超前或滞后）。",
-          "keyFormula": "$\\dot{F}(f_0) = \\frac{1}{3},\\quad \\varphi_F(f_0) = 0^\\circ \\Rightarrow \\text{阻性}$"
+          "explanation": "RC 串并联网络的传输系数 $\\dot{F} = \\frac{1}{3 + \\mathrm{j}\\left(\\frac{f}{f_0} - \\frac{f_0}{f}\\right)}$。当 $f = f_0$ 时虚部为零，$\\dot{F} = \\frac{1}{3}$（相移 $\\varphi_F = 0^\\circ$），此时等效呈**阻性**（无相位超前或滞后）。",
+          "keyFormula": "$\\dot{F}(f_0) = \\frac{1}{3},\\quad \\varphi_F(f_0) = 0^\\circ \\Rightarrow$ 阻性"
       },
       {
           "id": "c7-q15",
@@ -879,14 +879,14 @@
           ],
           "imageCaption": "图 P7.17",
           "options": [
-              "电路停振：电容充至 $+6\\text{ V}$ 使输出翻转为 $-12\\text{ V}$ 后失去放电通路，$u_C$ 维持在 $+6\\text{ V}$，输出永久锁定在 $-12\\text{ V}$",
+              "电路停振：一旦输出进入 $-12\\text{ V}$ 状态（无论上电初始为 $-12\\text{ V}$，还是由 $+12\\text{ V}$ 充电至 $u_C = +6\\text{ V}$ 后翻转），电容均失去经 $D_2$ 的放电通路，输出永久锁定在 $-12\\text{ V}$",
               "电路仍能振荡，只是占空比变为 $50\\%$",
               "电路停振，输出永久锁定在 $+12\\text{ V}$",
               "振荡频率变为原来的 $2$ 倍"
           ],
           "answer": 0,
-          "explanation": "$D_2$ 负责 $u_O = -12\\text{ V}$ 时的电容放电通路。$D_2$ 开路后，无论初始状态如何，一旦 $u_O = +12\\text{ V}$，电容就会经 $D_1, R_1$ 充电至 $+6\\text{ V}$ 使运放翻转至 $u_O = -12\\text{ V}$；翻转后 $D_1$ 反偏截止而 $D_2$ 开路，理想运放反相端虚断无电流，电容失去任何放电回路，$u_C$ 保持在 $+6\\text{ V} > u_+ = -6\\text{ V}$，输出永久锁定在 $-12\\text{ V}$ 停振！",
-          "keyFormula": "$D_2\\text{ 开路} \\Rightarrow \\text{无放电回路} \\Rightarrow u_O \\equiv -12\\text{ V}$"
+          "explanation": "$D_2$ 负责 $u_O = -12\\text{ V}$ 时的电容放电通路。$D_2$ 开路后，无论上电初始状态如何，均会锁死在 $-12\\text{ V}$：① 若上电初始 $u_O = +12\\text{ V}$，电容 $C$ 经 $D_1, R_1$ 充电至 $u_C = +6\\text{ V}$ 后使运放翻转为 $u_O = -12\\text{ V}$；② 若上电初始即进入 $u_O = -12\\text{ V}$ 状态（此时 $u_C(0) = 0\\text{ V} > u_+ = -6\\text{ V}$），电路直接处于负向饱和。在这两种情形下，一旦 $u_O = -12\\text{ V}$，二极管 $D_1$ 反偏截止而 $D_2$ 开路，理想运放反相端虚断无电流，电容 $C$ 没有任何经 $D_2$ 的放电通路，$u_C$ 无法降至 $-6\\text{ V}$ 以下（始终满足 $u_- = u_C > u_+ = -6\\text{ V}$），输出因此永久锁定在 $-12\\text{ V}$ 停振！",
+          "keyFormula": "$D_2$ 开路 $\\Rightarrow$ 无放电通路 $\\Rightarrow u_O \\equiv -12\\text{ V}$"
       },
       {
           "id": "c7-q39",

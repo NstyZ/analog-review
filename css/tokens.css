@@ -1,219 +1,245 @@
 /* ==========================================================================
-   BENCH/05 — Signal Foundry Design System Tokens
-   A precision-instrument identity for 模电精研室.
-   Light: ceramic silkscreen · Dark: anodized graphite + schematic blue.
+   模电精研室 (Analog Atelier) — Swiss Editorial × Academic Monograph Tokens
+   Cohesive sibling of 刷N题 (shua-n-ti) & 概率论研习台 (prob-review)
+   3 Themes: Light (Warm Editorial Paper) · Sepia (杂志护眼) · Dark (Midnight Ink)
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Ceramic & anodized surfaces */
-  --bg: #edf0ea;
-  --bg-elev: #e3e8e0;
-  --panel: #fcfdf9;
-  --panel-2: #f5f7f2;
-  --panel-inset: #e9ede6;
-  --glass: rgba(13, 18, 15, 0.92);
+  /* Warm editorial paper surfaces (aligned with shua-n-ti & prob-review) */
+  --bg: #f6f4ef;
+  --bg-2: #ede9df;
+  --bg-elev: #ede9df;
+  --panel: #fffefb;
+  --panel-2: #faf8f2;
+  --panel-inset: #f2eee4;
 
-  /* Ink */
-  --ink: #121713;
-  --ink-2: #354139;
-  --muted: #5c6a61;
-  --faint: #8d998f;
+  /* Ink hierarchy */
+  --ink: #161922;
+  --ink-2: #2e3444;
+  --muted: #606778;
+  --faint: #8f96a6;
 
-  /* Drafting lines */
-  --line: rgba(18, 23, 19, 0.12);
-  --line-2: rgba(18, 23, 19, 0.24);
-  --grid-color: rgba(26, 58, 43, 0.055);
-  --grid-major: rgba(26, 58, 43, 0.075);
+  /* Hairlines & coordinate grid */
+  --line: rgba(22, 25, 34, 0.09);
+  --line-2: rgba(22, 25, 34, 0.16);
 
-  /* Signal colours */
-  --accent: #c63a17;           /* Test-lead vermilion */
-  --accent-hover: #a72e0f;
-  --accent-soft: rgba(198, 58, 23, 0.09);
-  --accent-border: rgba(198, 58, 23, 0.32);
+  /* Analog Signature Accent: Signal Vermilion Copper (matches shua-n-ti --analog) */
+  --primary: #c73815;
+  --primary-soft: rgba(199, 56, 21, 0.10);
+  --primary-ink: #ffffff;
+  --accent: #c73815;
+  --accent-hover: #a82d0f;
+  --accent-soft: rgba(199, 56, 21, 0.10);
+  --accent-border: rgba(199, 56, 21, 0.28);
   --on-accent: #ffffff;
 
-  --ch1: #c63a17;
-  --ch2: #2554d6;              /* Cobalt signal path */
-  --ch2-soft: rgba(37, 84, 214, 0.09);
+  /* Semantic accents */
+  --ch1: #c73815;
+  --ch2: #2b45d1;
+  --ch2-soft: rgba(43, 69, 209, 0.10);
   --on-ch2: #ffffff;
 
-  --ok: #006d58;               /* PCB emerald */
-  --ok-soft: rgba(0, 109, 88, 0.10);
+  --ok: #15805d;
+  --ok-soft: rgba(21, 128, 93, 0.11);
   --on-ok: #ffffff;
 
-  --err: #b3261b;
-  --err-soft: rgba(179, 38, 27, 0.09);
+  --err: #d9483b;
+  --err-soft: rgba(217, 72, 59, 0.11);
   --on-err: #ffffff;
 
-  --warn: #8a4f00;
-  --warn-soft: rgba(178, 105, 0, 0.11);
-
-  --lime: #d7f36b;             /* Calibration chartreuse, accent only */
-  --lime-soft: rgba(190, 230, 60, 0.16);
-
-  /* Instrument rail (deliberately dark in both themes) */
-  --topbar-bg: #111613;
-  --topbar-2: #1a211c;
-  --topbar-text: #f5f6ef;
-  --topbar-muted: #a0aca3;
-  --topbar-line: rgba(255, 255, 255, 0.13);
+  --warn: #b87614;
+  --warn-soft: rgba(184, 118, 20, 0.12);
 
   /* Elevation */
-  --shadow-sm: 0 1px 2px rgba(13, 24, 18, 0.06);
-  --shadow: 0 1px 2px rgba(13, 24, 18, 0.05), 0 18px 36px -22px rgba(13, 24, 18, 0.23);
-  --shadow-lg: 0 2px 6px rgba(13, 24, 18, 0.06), 0 34px 64px -28px rgba(13, 24, 18, 0.34);
+  --shadow-sm: 0 2px 10px -4px rgba(22, 25, 34, 0.08);
+  --shadow: 0 12px 32px -14px rgba(22, 25, 34, 0.14), 0 1px 2px rgba(22, 25, 34, 0.04);
+  --shadow-lg: 0 28px 60px -20px rgba(22, 25, 34, 0.22);
 
-  /* Schematic figure surface */
-  --circuit-bg: #fbfcf8;
-  --circuit-border: rgba(20, 50, 36, 0.16);
+  /* Schematic cards */
+  --circuit-bg: #ffffff;
+  --circuit-border: rgba(22, 25, 34, 0.12);
   --circuit-filter: none;
 
-  /* Oscilloscope glass */
-  --scope-bg: #071017;
-  --scope-grid: rgba(89, 196, 255, 0.12);
-  --scope-axis: rgba(137, 168, 178, 0.38);
-  --scope-ch1: #f4a62a;
-  --scope-ch2: #59c7ff;
-  --scope-ch3: #44d3ad;
-  --scope-danger: #ff7a6b;
-  --scope-text: #ced8db;
+  /* Oscilloscope CRT surface */
+  --scope-bg: #0b111b;
+  --scope-grid: rgba(56, 189, 248, 0.13);
+  --scope-axis: rgba(148, 163, 184, 0.36);
+  --scope-ch1: #f59e0b;
+  --scope-ch2: #38bdf8;
+  --scope-ch3: #34d399;
+  --scope-danger: #f87171;
+  --scope-text: #cbd5e1;
 
-  /* Type stacks — graceful CJK/offline fallbacks */
-  --display: "Space Grotesk", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
-  --mono: "IBM Plex Mono", "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  /* Typography */
+  --serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Source Han Sans SC", "Noto Sans SC", "Noto Sans CJK SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  --display: "Songti SC", "Source Han Serif SC", "Noto Serif SC", Georgia, serif;
+  --mono: "SF Mono", "JetBrains Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --fs: 15.5px;
 
   /* Geometry & motion */
-  --r-xs: 4px;
-  --r-sm: 7px;
-  --r-md: 10px;
-  --r-lg: 14px;
-  --r-xl: 20px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 26px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* 杂志护眼 / 羊皮纸主题 (aligned with prob-review sepia) */
+[data-theme="sepia"] {
+  color-scheme: light;
+  --bg: #f1e9d8;
+  --bg-2: #e7dcc5;
+  --bg-elev: #e7dcc5;
+  --panel: #fbf6eb;
+  --panel-2: #f4ecdb;
+  --panel-inset: #ebe1cc;
+  --ink: #2c241b;
+  --ink-2: #463a2c;
+  --muted: #726350;
+  --faint: #9b8c78;
+  --line: rgba(44, 36, 27, 0.10);
+  --line-2: rgba(44, 36, 27, 0.18);
+  --primary: #9e3b14;
+  --primary-soft: rgba(158, 59, 20, 0.11);
+  --primary-ink: #fffcf6;
+  --accent: #9e3b14;
+  --accent-hover: #812e0e;
+  --accent-soft: rgba(158, 59, 20, 0.11);
+  --accent-border: rgba(158, 59, 20, 0.30);
+  --on-accent: #fffcf6;
+  --ch2: #354fa8;
+  --ch2-soft: rgba(53, 79, 168, 0.11);
+  --ok: #1e704c;
+  --ok-soft: rgba(30, 112, 76, 0.11);
+  --err: #b83c31;
+  --err-soft: rgba(184, 60, 49, 0.11);
+  --warn: #a86b11;
+  --warn-soft: rgba(168, 107, 17, 0.12);
+  --circuit-bg: #fffdf8;
+  --circuit-border: rgba(44, 36, 27, 0.14);
+  --circuit-filter: sepia(0.08) contrast(1.02);
+}
+
+/* 深色主题 (aligned with shua-n-ti & prob-review dark) */
 [data-theme="dark"] {
   color-scheme: dark;
-
-  --bg: #080c0a;
-  --bg-elev: #111713;
-  --panel: #0f1511;
-  --panel-2: #0b110d;
-  --panel-inset: #080d0a;
-  --glass: rgba(8, 12, 10, 0.92);
-
-  --ink: #f2f5ee;
-  --ink-2: #ced7cf;
-  --muted: #a2afa6;
-  --faint: #6d7a71;
-
-  --line: rgba(220, 238, 224, 0.11);
-  --line-2: rgba(220, 238, 224, 0.21);
-  --grid-color: rgba(153, 212, 181, 0.045);
-  --grid-major: rgba(153, 212, 181, 0.075);
-
-  --accent: #ff6b45;
-  --accent-hover: #ff8462;
-  --accent-soft: rgba(255, 107, 69, 0.12);
-  --accent-border: rgba(255, 107, 69, 0.36);
-  --on-accent: #180b07;
-
-  --ch1: #ff6b45;
-  --ch2: #7fa5ff;
-  --ch2-soft: rgba(127, 165, 255, 0.13);
-  --on-ch2: #07102b;
-
-  --ok: #43d3ac;
-  --ok-soft: rgba(67, 211, 172, 0.13);
-  --on-ok: #061a15;
-
-  --err: #ff7a70;
-  --err-soft: rgba(255, 122, 112, 0.13);
-  --on-err: #200605;
-
-  --warn: #f4b64a;
-  --warn-soft: rgba(244, 182, 74, 0.12);
-
-  --lime: #d7f36b;
-  --lime-soft: rgba(215, 243, 107, 0.14);
-
-  --topbar-bg: #060a08;
-  --topbar-2: #101611;
-  --topbar-text: #f4f6f0;
-  --topbar-muted: #9ca9a0;
-  --topbar-line: rgba(255, 255, 255, 0.11);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.35), 0 20px 40px -24px rgba(0, 0, 0, 0.8);
-  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.45), 0 38px 72px -30px rgba(0, 0, 0, 0.9);
-
-  /* Dark slate-blue schematic cards; transparent PNGs invert cleanly. */
-  --circuit-bg: #0e1b22;
-  --circuit-border: rgba(111, 180, 242, 0.24);
-  --circuit-filter: invert(1) brightness(1.06) contrast(1.08);
-
-  --scope-bg: #060d13;
-  --scope-grid: rgba(89, 196, 255, 0.13);
-  --scope-axis: rgba(137, 168, 178, 0.42);
-  --scope-ch1: #f4a62a;
-  --scope-ch2: #59c7ff;
-  --scope-ch3: #44d3ad;
-  --scope-danger: #ff7a6b;
-  --scope-text: #ced8db;
+  --bg: #0d1017;
+  --bg-2: #141925;
+  --bg-elev: #141925;
+  --panel: #141925;
+  --panel-2: #192030;
+  --panel-inset: #101520;
+  --ink: #edf0f7;
+  --ink-2: #c8d0e0;
+  --muted: #8b95ab;
+  --faint: #5e677b;
+  --line: rgba(237, 240, 247, 0.08);
+  --line-2: rgba(237, 240, 247, 0.16);
+  --primary: #ff6a44;
+  --primary-soft: rgba(255, 106, 68, 0.14);
+  --primary-ink: #0b0e16;
+  --accent: #ff6a44;
+  --accent-hover: #ff8463;
+  --accent-soft: rgba(255, 106, 68, 0.14);
+  --accent-border: rgba(255, 106, 68, 0.34);
+  --on-accent: #0b0e16;
+  --ch1: #ff6a44;
+  --ch2: #6b8afd;
+  --ch2-soft: rgba(107, 138, 253, 0.14);
+  --on-ch2: #0b0e16;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.13);
+  --on-ok: #071b14;
+  --err: #f87171;
+  --err-soft: rgba(248, 113, 113, 0.14);
+  --on-err: #200909;
+  --warn: #f0b44c;
+  --warn-soft: rgba(240, 180, 76, 0.14);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow: 0 16px 38px -12px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 28px 64px -16px rgba(0, 0, 0, 0.68);
+  --circuit-bg: #171c28;
+  --circuit-border: rgba(237, 240, 247, 0.14);
+  --circuit-filter: invert(0.91) hue-rotate(180deg) contrast(1.06);
+  --scope-bg: #070b12;
+  --scope-grid: rgba(56, 189, 248, 0.14);
+  --scope-axis: rgba(148, 163, 184, 0.40);
 }
 
-/* ---------- Reset & typographic ground ---------- */
+/* ---------- Base Reset & Coordinate Paper Backdrop ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--ink);
 }
-
 body {
   margin: 0;
   min-height: 100vh;
   overflow-x: clip;
-  background-color: var(--bg);
+  background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.68;
+  font-size: var(--fs);
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* 坐标方格纸背景 (signature motif of shua-n-ti & prob-review) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 95% 70% at 50% 0%, #000 35%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 95% 70% at 50% 0%, #000 35%, transparent 90%);
+}
+body::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+  width: 58vw;
+  height: 58vw;
+  right: -18vw;
+  top: -26vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--primary-soft), transparent 66%);
 }
 
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 img { max-width: 100%; display: block; }
-::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+::selection { background: var(--primary); color: var(--primary-ink); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 6px; }
 
 kbd {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 21px;
-  padding: 0 6px;
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--muted);
-  background: var(--panel);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
   border: 1px solid var(--line-2);
   border-bottom-width: 2px;
-  border-radius: 4px;
+  background: var(--panel);
+  color: var(--muted);
 }
 
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .serif { font-family: var(--serif); }
+.hidden { display: none !important; }
 .sr-only {
   position: absolute;
   width: 1px;
@@ -223,6 +249,5 @@ kbd {
   white-space: nowrap;
 }
 
-/* KaTeX: let formulas breathe and scroll instead of breaking layout. */
 .katex { font-size: 1.03em; }
-.katex-display { margin: 0.7em 0; overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.katex-display { margin: 0.7em 0 !important; overflow-x: auto; overflow-y: hidden; padding: 6px 2px; }
